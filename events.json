@@ -1,113 +1,68 @@
 {
-  "updated_at": "07.12.2026, 20:39 Uhr",
+  "updated_at": "07.12.2026, 20:46 Uhr",
   "events": [
     {
       "date": "2026-12-11",
-      "time": "--:--",
-      "title": "EA 80",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "Post-Punk",
-      "source": "Gebäude 9"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "--:--",
-      "title": "EA 80",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "Post-Punk",
-      "source": "Gebäude 9"
-    },
-    {
-      "date": "2026-12-12",
       "time": "19:00",
-      "title": "SUICIDE COMMANDO",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Industrial",
-      "source": "Kulttempel Oberhausen"
+      "title": "SWEET DREAMS - 80s-Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "80s Wave / New Wave",
+      "source": "Blue Shell"
     },
     {
-      "date": "2026-12-12",
-      "time": "23:00",
-      "title": "EBM MEETS SYNTH & FUTURE POP",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth-Pop",
-      "source": "Kulttempel Oberhausen"
+      "date": "2026-12-11",
+      "time": "20:00",
+      "title": "XYZ: Concert & Clubnight",
+      "venue": "674FM Konzertraum",
+      "city": "Köln",
+      "tags": "Post-Punk / Electronica",
+      "source": "674FM"
     },
     {
-      "date": "2026-12-18",
-      "time": "19:30",
-      "title": "ROTERSAND .::. Heimspiel 2026 mit Future Lied To Us & SHOSTA",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Synth / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2026-12-18",
-      "time": "23:00",
-      "title": "Resisdance Noir",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "19:00",
-      "title": "NEUROTICFISH .::. Heimspiel 2026 mit HAUJOBB & SIIE",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "22:00",
-      "title": "SUNGLASSES AT NIGHT #NuWaveDisco",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "title": "3 Stündchen Da Da Dance",
       "venue": "Tsunami Club",
       "city": "Köln",
-      "tags": "Synthwave / Retrowave",
+      "tags": "NDW - NNDW - Synth Pop - Avantgarde",
       "source": "Tsunami Club"
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "title": "Drangsal: Harieschaim",
+      "venue": "zakk",
+      "city": "Düsseldorf",
+      "tags": "Darkwave / NNDW",
+      "source": "zakk Düsseldorf"
+    },
+    {
+      "date": "2026-12-18",
       "time": "23:00",
-      "title": "EBM MEETS SYNTH & FUTURE POP",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
+      "title": "Subkult Klub",
+      "venue": "zakk",
+      "city": "Düsseldorf",
+      "tags": "Goth, Wave, EBM, Electro",
+      "source": "zakk Düsseldorf"
     },
     {
-      "date": "2026-12-23",
-      "time": "21:00",
-      "title": "Tanz in den Heiligabend - EBM meets Synth & Future Pop Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
+      "date": "2026-12-19",
+      "time": "22:00",
+      "title": "#NuWaveDisco SUNGLASSES AT NIGHT",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Synthwave - Electroclash - 80s",
+      "source": "Tsunami Club"
     },
     {
       "date": "2026-12-25",
       "time": "22:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth-Pop",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2026-12-25",
-      "time": "22:00",
-      "title": "The Sisters Of Mercy & The Cure Party",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Goth Rock / Post-Punk",
-      "source": "Kulttempel Oberhausen"
+      "title": "Friday I’m in Love",
+      "venue": "zakk",
+      "city": "Düsseldorf",
+      "tags": "New Wave, Post-Punk",
+      "source": "zakk Düsseldorf"
     },
     {
       "date": "2026-12-26",
@@ -119,15 +74,6 @@
       "source": "Tsunami Club"
     },
     {
-      "date": "2026-12-26",
-      "time": "22:00",
-      "title": "NIGHT & SHADOW",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Goth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
       "date": "2027-01-07",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -137,436 +83,58 @@
       "source": "Kult41"
     },
     {
-      "date": "2027-01-09",
-      "time": "18:00",
-      "title": "AUGER // The Old Arcade Tour 2026",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Dark Rock / Industrial",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-01-09",
-      "time": "22:00",
-      "title": "Tempel of Love Party",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Goth / Wave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-01-09",
-      "time": "23:00",
-      "title": "EBM meets Synth & Future Pop",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-01-10",
-      "time": "16:30",
-      "title": "THEN COMES SILENCE & AGENT SIDE GRINDER",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Post-Punk / Darkwave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
       "date": "2027-01-16",
-      "time": "18:30",
-      "title": "DAF & Robert Görl",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / NNDW",
-      "source": "Kulttempel Oberhausen"
+      "time": "--:--",
+      "title": "SWEET DREAMS Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "80s Wave / New Wave",
+      "source": "Blue Shell"
     },
     {
-      "date": "2027-01-23",
-      "time": "21:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
+      "date": "2027-01-29",
+      "time": "--:--",
+      "title": "NEON PARADISE Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "80s Wave",
+      "source": "Blue Shell"
     },
     {
-      "date": "2027-01-23",
-      "time": "21:00",
-      "title": "VNV Nation meets Covenant Party",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "EBM / Future-Pop",
-      "source": "Kulttempel Oberhausen"
+      "date": "2027-01-29",
+      "time": "22:00",
+      "title": "Odd Planets",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "80s Indie - Post-Punk - Synthie",
+      "source": "Tsunami Club"
     },
     {
       "date": "2027-01-30",
       "time": "21:30",
       "title": "BAD TIME, CAMY HUOT",
       "venue": "Sonic Ballroom",
-      "city": "Köln-Ehrenfeld",
-      "tags": "dark wave and synth punk",
+      "city": "Köln",
+      "tags": "Dark Wave, Synth-Punk",
       "source": "punkstelle.de"
     },
     {
-      "date": "2027-01-31",
+      "date": "2027-03-06",
       "time": "--:--",
-      "title": "LEGENDARY PINK DODS",
+      "title": "NEON PARADISE",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "Darkwave / Experimental",
+      "tags": "80s Wave",
       "source": "Blue Shell"
     },
     {
-      "date": "2027-01-31",
-      "time": "14:00",
-      "title": "Dark Day Disco",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Goth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-12",
-      "time": "23:00",
-      "title": "Party Schwarz",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-20",
-      "time": "19:30",
-      "title": "SIERRA VEINS",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Coldwave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-20",
-      "time": "23:00",
-      "title": "EBM meets Synth & Future-Pop- Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-21",
-      "time": "17:00",
-      "title": "ALIENARE ..::.. We Come In Peace - Tour 2027",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Synth-Pop / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-26",
-      "time": "19:00",
-      "title": "SCHATTENSPIELE 2027",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Goth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-26",
-      "time": "23:00",
-      "title": "Party Schwarz",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-28",
-      "time": "14:00",
-      "title": "Depeche Mode Day Disco",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-02-28",
-      "time": "14:00",
-      "title": "CONCRETE EBM Day Disco",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "EBM / Industrial",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-05",
-      "time": "20:00",
-      "title": "L’ÂME IMMORTELLE - Life will never be the same again…",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Dark Electro / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-05",
-      "time": "23:00",
-      "title": "Party Schwarz",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-06",
-      "time": "20:00",
-      "title": "ZEROMANCER",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Industrial Rock / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
       "date": "2027-03-12",
-      "time": "20:00",
-      "title": "Four Imaginary Boys - The Cure Tribute Band",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Post-Punk / Wave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-12",
-      "time": "23:00",
-      "title": "Aftershowparty: The Sisters & The Cure Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Goth Rock / Post-Punk",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-13",
-      "time": "19:00",
-      "title": "KMFDM",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Industrial / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-13",
-      "time": "23:00",
-      "title": "EBM meets Synth & Future-Pop- Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-27",
-      "time": "21:00",
-      "title": "Depeche Mode Party inkl.Frühstücksbuffet",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-03-27",
-      "time": "21:00",
-      "title": "THE SISTERS und THE CURE PARTY inkl.Frühstücksbuffet",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Goth Rock / Post-Punk",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-04-02",
-      "time": "19:00",
-      "title": "CHROM supported by: JanRevolution & A Spell Inside",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Synth-Pop / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-04-10",
-      "time": "18:00",
-      "title": "DEVISION REDUX",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Synth-Pop / Wave",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-04-10",
-      "time": "23:00",
-      "title": "Aftershowparty: EBM meets Synth & Future-Pop-Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-04-24",
-      "time": "21:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-04-24",
-      "time": "21:00",
-      "title": "New Waves Day Aftershowparty",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Post-Punk",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-01",
-      "time": "21:00",
-      "title": "EBM meets Synth & Future-Pop- Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-16",
-      "time": "21:00",
-      "title": "VNV Nation meets Covenant Party am Pfingstsonntag",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "EBM / Future-Pop",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-21",
-      "time": "20:00",
-      "title": "Eisfabrik",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Electro",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-21",
-      "time": "23:00",
-      "title": "Aftershowparty: Party Schwarz",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-22",
-      "time": "21:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-22",
-      "time": "21:00",
-      "title": "CONCRETE EBM Night",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "EBM / Industrial",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-05-30",
-      "time": "14:00",
-      "title": "Dark Day Disco",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Goth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-06-12",
-      "time": "21:00",
-      "title": "EBM meets Synth & Future-Pop-Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-06-20",
-      "time": "17:30",
-      "title": "RROYCE - \"LIFE IS NOW-Tour\"",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Synth-Pop / EBM",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-06-25",
-      "time": "20:00",
-      "title": "Another Nameless Ghost",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "Darkwave / Post-Punk",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-06-26",
-      "time": "21:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-06-26",
-      "time": "21:00",
-      "title": "VNV Nation meets Covenant Party",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "EBM / Future-Pop",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-07-10",
-      "time": "21:00",
-      "title": "EBM meets Synth & Future-Pop-Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "EBM / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-07-17",
-      "time": "21:00",
-      "title": "THE SISTERS vs.THE CURE PARTY",
-      "venue": "Old Daddy Club Lounge",
-      "city": "Oberhausen",
-      "tags": "Goth Rock / Post-Punk",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2027-07-17",
-      "time": "21:00",
-      "title": "Depeche Mode Party",
-      "venue": "Kulttempel",
-      "city": "Oberhausen",
-      "tags": "80s Wave / Synth",
-      "source": "Kulttempel Oberhausen"
-    },
-    {
-      "date": "2029-01-29",
-      "time": "22:00",
-      "title": "Odd Planets",
-      "venue": "Tsunami Club",
+      "time": "--:--",
+      "title": "SWEET DREAMS",
+      "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "Post-Punk / Synthie",
-      "source": "Tsunami Club"
+      "tags": "80s Wave / New Wave",
+      "source": "Blue Shell"
     }
   ]
 }
