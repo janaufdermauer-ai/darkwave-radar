@@ -121,7 +121,6 @@ def scrape_scene_portals():
             continue
         text = clean_main_text(soup)
         if city == "Rheinland":
-            # Bei überregionalen Portalen nur Zeilenblöcke mit unseren Städten behalten
             lines = text.splitlines()
             blocks = []
             for i, line in enumerate(lines):
@@ -169,12 +168,15 @@ def scrape_clubs():
         if ok_main:
             snippets.append(f"[QUELLE: {club['name']} | STADT: {club['city']} | KEYWORDS: {', '.join(hits_main[:4])}]\n{main_text[:4000]}")
 
-        # 2. Unterseiten einsammeln (max. 15 pro Club für schnellen Lauf)
+        # 2. Unterseiten in Reihenfolge einsammeln (max. 15 pro Club)
         base_domain = urlparse(club["url"]).netloc
-        links = set()
+        links = []
+        seen_links = set()
         for a in soup.find_all("a", href=True):
             full_url = urljoin(club["url"], a["href"]).split("#")[0]
             low_url = full_url.lower()
+            if full_url in seen_links:
+                continue
             if urlparse(full_url).netloc != base_domain:
                 continue
             if full_url.rstrip("/") == club["url"].split("#")[0].rstrip("/"):
@@ -183,10 +185,11 @@ def scrape_clubs():
                 continue
             if club["hint"] and club["hint"] not in low_url:
                 continue
-            links.add(full_url)
+            seen_links.add(full_url)
+            links.append(full_url)
 
         sub_hits = 0
-        for link in list(links)[:15]:
+        for link in links[:15]:
             sub_soup = fetch_soup(link, timeout=8)
             if not sub_soup:
                 continue
@@ -197,11 +200,11 @@ def scrape_clubs():
                 snippets.append(
                     f"[QUELLE: {club['name']} | STADT: {club['city']} | KEYWORDS: {', '.join(hits[:5])}]\n{sub_text[:1200]}"
                 )
-            time.sleep(0.15)
+            time.sleep(0.3)
         log(f"  -> {club['name']}: Übersicht={'Ja' if ok_main else 'Nein'} | Unterseiten-Treffer={sub_hits}/{min(len(links), 15)}")
     return snippets
 
-# --- EINZIGER KI-AUFRUF AM ENDE ---
+# --- FINALE FORMATIERUNG IN KLEINEN PAKETEN (KEIN TIMEOUT) ---
 def format_with_gemini(snippets, today, api_key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
     res = requests.get(url, timeout=20)
@@ -214,10 +217,16 @@ def format_with_gemini(snippets, today, api_key):
         and "tts" not in m.get("name", "").lower()
     ]
     model = next((m for m in models if "lite" not in m.lower()), models[0])
-    log(f"=== FINALE FORMATIERUNG: 1 Aufruf an {model} ({len(snippets)} Blöcke) ===")
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
 
-    joined = "\n\n---\n\n".join(snippets)[:95000]
-    prompt = f"""
+    chunk_size = 10
+    chunks = [snippets[i:i + chunk_size] for i in range(0, len(snippets), chunk_size)]
+    log(f"=== FINALE FORMATIERUNG: {len(chunks)} Pakete an {model} ({len(snippets)} Blöcke gesamt) ===")
+
+    all_events = []
+    for idx, chunk in enumerate(chunks, 1):
+        joined = "\n\n---\n\n".join(chunk)[:30000]
+        prompt = f"""
 Du bist ein präziser Daten-Formatierer für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender.
 Heute ist der {today}.
 
@@ -246,17 +255,26 @@ Antworte AUSSCHLIESSLICH mit validem JSON:
 VORSELEKTIERTE TEXTE:
 {joined}
 """
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }
-    r = requests.post(api_url, json=payload, timeout=90)
-    r.raise_for_status()
-    text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
-    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
-    return json.loads(match.group(0)).get("events", []) if match else []
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json"},
+        }
+        try:
+            log(f"  -> Paket {idx}/{len(chunks)} wird formatiert...")
+            r = requests.post(api_url, json=payload, timeout=180)
+            r.raise_for_status()
+            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
+            match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+            if match:
+                chunk_events = json.loads(match.group(0)).get("events", [])
+                all_events.extend(chunk_events)
+                log(f"     {len(chunk_events)} Events extrahiert")
+        except Exception as e:
+            log(f"  [Fehler bei Paket {idx}]: {e}")
+        time.sleep(3)
+
+    return all_events
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
