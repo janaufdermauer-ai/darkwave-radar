@@ -3,57 +3,215 @@ import os
 import re
 import time
 from datetime import datetime
+from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-# Nur echte, reine HTML-DIY-Kalender (keine kaputten JavaScript-Clubseiten mehr)
-DIRECT_SOURCES = [
-    ("rhine.askapunk.de", "https://rhine.askapunk.de/"),
-    ("punkstelle.de", "https://www.punkstelle.de/"),
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
+
+# Dein Radius (für Szene-Portale & DIY-Kalender)
+ALLOWED_CITIES = [
+    "bonn", "köln", "koeln", "cologne", "düsseldorf", "duesseldorf",
+    "koblenz", "leverkusen", "siegburg", "beuel"
 ]
 
-# 7 gezielte Profi-Suchen (getrennt nach Städten, Partys, Off-Spaces & Plattformen)
-SEARCH_QUERIES = [
-    "Suche gezielt nach kommenden Terminen für 'A Night Like This' im Namenlos Bonn, 'Dark Night Awake' sowie weiteren Darkwave-, 80s-Wave-, Post-Punk- und Goth-Partys in Bonn und Köln.",
-    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten in BONN (Kult41, Brotfabrik, Namenlos, Bla, Harmonie) aus den Genres Darkwave, Post-Punk, Coldwave, Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Experimental.",
-    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten in KÖLN (MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, Privat) aus den Genres Darkwave, Post-Punk, Coldwave, Goth, EBM, Industrial, Minimal Synth, NNDW.",
-    "Suche gezielt nach kommenden Darkwave-, Post-Punk-, Wave-, Goth- und EBM-DJ-Partys / Clubnächten in KÖLN (MTC, Blue Shell, Tsunami, Privat, Luxor, Kunstbar, etc.).",
-    "Suche gezielt auf Rausgegangen, Resident Advisor und im Web nach kommenden Konzerten, DJ-Abenden und Experimental-/Wave-/Post-Punk-/Synth-Events in kleineren Kölner Off-Spaces und Bars: Asymmetric Bar, 674FM, Limes, AZ Köln, Jaki, King Georg, Bumann & Sohn.",
-    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten und Wave/Goth-Partys in DÜSSELDORF (Ratinger Hof, Zakk, Salon des Amateurs, Pitchers) und LEVERKUSEN (Shadow) für Darkwave, Post-Punk, Coldwave, EBM, Industrial, Goth.",
-    "Suche nach kommenden Konzerten und Wave/Goth/Post-Punk-Partys in KOBLENZ (z.B. Circus Maximus, Florinsmarkt, Dreams) und direkt um Bonn herum.",
+EXCLUDED_CITIES = [
+    "oberhausen", "bochum", "dortmund", "essen", "duisburg",
+    "gelsenkirchen", "münster", "bielefeld", "aachen", "wuppertal"
 ]
 
-# Harte Ausschlusswörter
+# Schlagworte für den harten Volltext-Filter auf Club-Unterseiten
+KEYWORDS = [
+    "darkwave", "dark wave", "coldwave", "cold wave", "post-punk", "postpunk",
+    "post punk", "shoegaze", "80s wave", "80er wave", "new wave", "minimal synth",
+    "synth-punk", "synthpunk", "synthwave", "ebm", "industrial", "goth", "gothic",
+    "batcave", "nndw", "no wave", "drone", "noise", "ambient", "sound art",
+    "experimental", "elektro-punk", "dark electro", "a night like this",
+    "dark night awake", "just like heaven", "gothic tumult", "spleen", "noir"
+]
+
+# Harte Ausschlusswörter (fliegt sofort raus)
 BLACKLIST = [
     "floorshaker", "mothica", "windhand", "karaoke", "pub quiz", "quiz",
     "90er", "2000er", "trash", "comedy", "poetry slam", "kabarett",
     "60s soul", "northern soul", "indie disco", "chart", "ü30", "ü40",
+    "stoner rock", "doom metal", "heavy metal", "death metal", "black metal",
+    "hip-hop", "schlager", "karneval", "flohmarkt"
 ]
 
-# Alles außerhalb deines Radius fliegt hart raus
-EXCLUDED_CITIES = [
-    "oberhausen", "bochum", "dortmund", "essen", "duisburg",
-    "gelsenkirchen", "münster", "bielefeld", "aachen", "wuppertal",
+# SÄULE 2: Clubs für Deep-Crawl (Übersicht -> einzelne Event-Links -> Volltext-Keyword-Check)
+DEEP_CRAWL_CLUBS = [
+    {"name": "Kult41", "city": "Bonn", "url": "https://www.kult41.de/programm/", "link_hint": "/event"},
+    {"name": "Brotfabrik Bonn", "city": "Bonn", "url": "https://www.brotfabrik-bonn.de/programm/", "link_hint": "/programm/"},
+    {"name": "Namenlos Bonn", "city": "Bonn", "url": "https://www.namenlos-bonn.de/", "link_hint": ""},
+    {"name": "Sonic Ballroom", "city": "Köln", "url": "https://www.sonic-ballroom.de/index.php/konzerte", "link_hint": "konzerte"},
+    {"name": "Blue Shell", "city": "Köln", "url": "https://www.blue-shell.de/programm", "link_hint": "/programm/"},
+    {"name": "Tsunami Club", "city": "Köln", "url": "https://tsunami-club.de/", "link_hint": "/event"},
+    {"name": "MTC Köln", "city": "Köln", "url": "https://www.mtcclub.de/", "link_hint": ""},
+    {"name": "Ratinger Hof", "city": "Düsseldorf", "url": "https://ratingerhof.de/", "link_hint": "/event"},
 ]
 
-GENRE_RULES = """
-ERLAUBTE GENRES (Konzerte UND DJ-Partys/Clubnächte):
-Authentischer Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+# SÄULE 3a: Off-Spaces über Rausgegangen (nutzt saubere JSON-LD Strukturdaten)
+RAUSGEGANGEN_LOCATIONS = [
+    ("Asimmetric Bar", "Köln", "https://rausgegangen.de/locations/asimmetric-bar/"),
+    ("674FM", "Köln", "https://rausgegangen.de/locations/674fm/"),
+    ("Jaki", "Köln", "https://rausgegangen.de/locations/jaki/"),
+    ("Limes", "Köln", "https://rausgegangen.de/locations/limes/"),
+    ("GOLD+BETON", "Köln", "https://rausgegangen.de/locations/gold-beton/"),
+]
 
-STRIKT AUSGESCHLOSSEN (niemals aufnehmen!):
-- Dark-Pop, Alt-Pop, Emo-Pop, Pop-Punk, Nu-Metal (z.B. Mothica)
-- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Classic Rock (z.B. Windhand)
-- Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Hip-Hop, Techno, House
-- Allgemeine Partys: 60s/70s Soul/Garage (z.B. Floorshakers), Indie-Disco, 90er/2000er, Trash-Pop, Comedy, Karaoke.
-
-RADIUS:
-NUR Bonn, Köln, Düsseldorf, Koblenz (und direktes Umland wie Leverkusen/Siegburg). Kein Ruhrgebiet!
-"""
+# SÄULE 3b: Reine HTML-DIY-Kalender
+DIY_CALENDARS = [
+    ("rhine.askapunk.de", "https://rhine.askapunk.de/"),
+    ("punkstelle.de", "https://www.punkstelle.de/"),
+]
 
 def log(msg):
     print(msg, flush=True)
 
-def get_models(api_key):
+def fetch_soup(url, timeout=15):
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=timeout)
+        r.raise_for_status()
+        return BeautifulSoup(r.text, "html.parser")
+    except Exception as e:
+        log(f"  [Fehler] {url}: {e}")
+        return None
+
+def clean_main_text(soup):
+    # Entfernt Navigation, Footer & Scripts, damit keine generischen Club-Keywords matchen
+    for tag in soup(["script", "style", "noscript", "svg", "nav", "footer", "header"]):
+        tag.decompose()
+    main = soup.find("main") or soup.find("article") or soup.body or soup
+    lines = [line.strip() for line in main.get_text("\n").splitlines() if line.strip()]
+    return "\n".join(lines)
+
+def matches_keywords(text):
+    lower = text.lower()
+    if any(bad in lower for bad in BLACKLIST):
+        return False, []
+    hits = [kw for kw in KEYWORDS if kw in lower]
+    return len(hits) > 0, hits
+
+# --- SÄULE 1: dark-party.de ---
+def scrape_dark_party():
+    log("=== SÄULE 1: dark-party.de ===")
+    snippets = []
+    soup = fetch_soup("https://dark-party.de/")
+    if not soup:
+        return snippets
+    text = clean_main_text(soup)
+    # Zeilenweise nach unseren Städten filtern (inkl. Kontextzeilen drumherum)
+    lines = text.splitlines()
+    matched_blocks = []
+    for i, line in enumerate(lines):
+        low = line.lower()
+        if any(c in low for c in ALLOWED_CITIES) and not any(ec in low for ec in EXCLUDED_CITIES):
+            block = " | ".join(lines[max(0, i - 2):min(len(lines), i + 4)])
+            if block not in matched_blocks:
+                matched_blocks.append(block)
+    log(f"  -> {len(matched_blocks)} relevante Treffer-Blöcke auf dark-party.de")
+    for b in matched_blocks[:35]:
+        snippets.append(f"[QUELLE: dark-party.de | SZENE-PORTAL]\n{b}")
+    return snippets
+
+# --- SÄULE 2: Club-Deep-Crawl + Keyword-Filter ---
+def scrape_clubs_deep():
+    log("=== SÄULE 2: Club-Deep-Crawl + Keyword-Filter ===")
+    snippets = []
+    for club in DEEP_CRAWL_CLUBS:
+        log(f"Prüfe {club['name']} ({club['city']})...")
+        soup = fetch_soup(club["url"])
+        if not soup:
+            continue
+
+        base_domain = urlparse(club["url"]).netloc
+        links = set()
+        for a in soup.find_all("a", href=True):
+            full_url = urljoin(club["url"], a["href"]).split("#")[0]
+            if urlparse(full_url).netloc != base_domain:
+                continue
+            if full_url.rstrip("/") == club["url"].rstrip("/"):
+                continue
+            if club["link_hint"] and club["link_hint"] not in full_url.lower():
+                continue
+            links.add(full_url)
+
+        # Fallback: Wenn keine Unterseiten gefunden wurden, Hauptseite direkt nach Keywords prüfen
+        if not links:
+            text = clean_main_text(soup)
+            ok, hits = matches_keywords(text)
+            if ok:
+                log(f"  -> Hauptseite matcht ({', '.join(hits[:4])})")
+                snippets.append(f"[QUELLE: {club['name']} | STADT: {club['city']}]\n{text[:4000]}")
+            else:
+                log("  -> Keine Unterseiten & keine Keyword-Treffer")
+            continue
+
+        # Maximal 25 Event-Unterseiten pro Club prüfen, damit es flott bleibt
+        club_hits = 0
+        for link in list(links)[:25]:
+            sub_soup = fetch_soup(link, timeout=10)
+            if not sub_soup:
+                continue
+            sub_text = clean_main_text(sub_soup)
+            ok, hits = matches_keywords(sub_text)
+            if ok:
+                club_hits += 1
+                snippets.append(
+                    f"[QUELLE: {club['name']} | STADT: {club['city']} | KEYWORDS: {', '.join(hits[:5])}]\n{sub_text[:1500]}"
+                )
+            time.sleep(0.3)
+        log(f"  -> {club_hits} Event-Unterseiten mit passenden Keywords gefunden (von {min(len(links), 25)} geprüft)")
+    return snippets
+
+# --- SÄULE 3a: Off-Spaces über Rausgegangen (JSON-LD) ---
+def scrape_rausgegangen():
+    log("=== SÄULE 3a: Off-Spaces über Rausgegangen (JSON-LD) ===")
+    snippets = []
+    for name, city, url in RAUSGEGANGEN_LOCATIONS:
+        soup = fetch_soup(url)
+        if not soup:
+            continue
+        found_ld = 0
+        for script in soup.find_all("script", type="application/ld+json"):
+            try:
+                data = json.loads(script.string or "")
+                items = data if isinstance(data, list) else [data]
+                for item in items:
+                    if item.get("@type") == "Event" or "Event" in str(item.get("@type", "")):
+                        title = item.get("name", "")
+                        start = item.get("startDate", "")
+                        desc = item.get("description", "")[:400]
+                        combined = f"{title} {desc}".lower()
+                        if any(bad in combined for bad in BLACKLIST):
+                            continue
+                        snippets.append(
+                            f"[QUELLE: Rausgegangen / {name} | STADT: {city}]\nDatum: {start} | Titel: {title}\nInfo: {desc}"
+                        )
+                        found_ld += 1
+            except Exception:
+                continue
+        log(f"  -> {name}: {found_ld} strukturierte Events gefunden")
+    return snippets
+
+# --- SÄULE 3b: DIY-Kalender ---
+def scrape_diy():
+    log("=== SÄULE 3b: DIY-Kalender ===")
+    snippets = []
+    for name, url in DIY_CALENDARS:
+        soup = fetch_soup(url)
+        if not soup:
+            continue
+        text = clean_main_text(soup)
+        snippets.append(f"[QUELLE: {name} | DIY-KALENDER]\n{text[:6000]}")
+        log(f"  -> {name} geladen ({len(text[:6000])} Zeichen)")
+    return snippets
+
+# --- EINZIGER KI-AUFRUF AM ENDE: Nur sauber formatieren ---
+def format_with_gemini(snippets, today, api_key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
     res = requests.get(url, timeout=20)
     res.raise_for_status()
@@ -61,63 +219,25 @@ def get_models(api_key):
         m.get("name", "")
         for m in res.json().get("models", [])
         if "generateContent" in m.get("supportedGenerationMethods", [])
+        and "flash" in m.get("name", "").lower()
         and "tts" not in m.get("name", "").lower()
     ]
-    # Bevorzuge das schlauste Modell (Pro) für die Google-Suche, Flash als schnellen Fallback
-    pro_model = next((m for m in models if "2.5-pro" in m.lower() or "pro" in m.lower()), None)
-    flash_model = next((m for m in models if "flash" in m.lower() and "lite" not in m.lower()), None)
-    lite_model = next((m for m in models if "flash-lite" in m.lower()), None)
+    model = next((m for m in models if "lite" not in m.lower()), models[0])
+    log(f"=== FINALE FORMATIERUNG: 1 Aufruf an {model} ({len(snippets)} Rohtext-Blöcke) ===")
 
-    search_model = pro_model or flash_model or lite_model
-    fallback_model = flash_model or lite_model or pro_model
-
-    if not search_model:
-        raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
-    return search_model, fallback_model
-
-def parse_json_response(text):
-    try:
-        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
-        match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
-        if not match:
-            return []
-        return json.loads(match.group(0)).get("events", [])
-    except Exception:
-        return []
-
-def call_gemini(payload, api_key, primary_model, fallback_model, timeout=55):
-    # Versucht erst das schlaue Modell; bei Limit/503/Timeout sofort Fallback auf Flash
-    for model in [primary_model, fallback_model]:
-        url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
-        try:
-            res = requests.post(url, json=payload, timeout=timeout)
-            if res.status_code in (429, 503):
-                log(f"  {model} beschäftigt ({res.status_code}), wechsle/warte...")
-                time.sleep(5)
-                continue
-            res.raise_for_status()
-            parts = res.json()["candidates"][0]["content"]["parts"]
-            text = "".join(p.get("text", "") for p in parts)
-            return parse_json_response(text)
-        except Exception as e:
-            log(f"  Fehler mit {model}: {e}")
-            time.sleep(3)
-    return []
-
-def search_events_via_google(query, today, api_key, primary_model, fallback_model):
+    joined = "\n\n---\n\n".join(snippets)[:85000]
     prompt = f"""
-Du bist ein extrem kenntnisreicher Szene-Kurator für Konzerte, DJ-Partys und Clubnächte.
+Du bist ein präziser Daten-Formatierer für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender.
 Heute ist der {today}.
 
-AUFGABE:
-{query}
+Unten findest du bereits vorselektierte Event-Texte aus Szene-Portalen, Club-Unterseiten, Off-Spaces und DIY-Kalendern.
+Deine Aufgabe:
+1. Extrahiere alle zukünftigen Events (Datum >= {today}) im Radius: Bonn, Köln, Düsseldorf, Koblenz, Leverkusen.
+2. Wirf alles aus dem Ruhrgebiet (Oberhausen, Bochum, Dortmund, Essen, Aachen) sowie offensichtlichen Mainstream/Comedy/90er-Müll raus.
+3. Behalte kleine, unbekannte Underground-Bands und Off-Space-Events (z.B. Asimmetric Bar, Kult41, 674FM) unbedingt drin!
+4. Entferne Duplikate.
 
-Zeitraum: ab {today} für die nächsten 3 Monate.
-Nutze die Google-Suche intensiv, um echte, bestätigte Termine mit konkretem Datum zu finden.
-
-{GENRE_RULES}
-
-Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt (ohne Markdown-Erklärung drumherum):
+Antworte AUSSCHLIESSLICH mit validem JSON:
 {{
   "events": [
     {{
@@ -126,126 +246,73 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt (ohne Markdown-Erklärung
       "title": "Name der Band oder Party",
       "venue": "Club / Location",
       "city": "Bonn / Köln / Düsseldorf / Koblenz / Leverkusen",
-      "tags": "Kurz-Genre, z.B. Darkwave, Post-Punk, Party",
-      "source": "Google-Suche"
-    }}
-  ]
-}}
-"""
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-    }
-    return call_gemini(payload, api_key, primary_model, fallback_model, timeout=55)
-
-def fetch_text(url):
-    try:
-        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
-        r.raise_for_status()
-        soup = BeautifulSoup(r.text, "html.parser")
-        for tag in soup(["script", "style", "noscript", "svg"]):
-            tag.decompose()
-        lines = [line.strip() for line in soup.get_text("\n").splitlines() if line.strip()]
-        return "\n".join(lines)[:18000]
-    except Exception as e:
-        log(f"  Ladefehler bei {url}: {e}")
-        return ""
-
-def extract_from_raw(name, raw_text, today, api_key, model_name, fallback_model):
-    prompt = f"""
-Du bist ein präziser Szene-Kurator für Bonn, Köln, Düsseldorf und Koblenz.
-Heute ist der {today}.
-
-Extrahiere aus dem folgenden DIY-Kalender NUR zukünftige Events (ab {today}) aus unserem Radius und unseren Genres.
-Unbekannte lokale Underground-Bands aus diesen DIY-Kalendern (Post-Punk, Wave, Noise, Experimental) unbedingt aufnehmen!
-
-{GENRE_RULES}
-
-Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
-{{
-  "events": [
-    {{
-      "date": "YYYY-MM-DD",
-      "time": "HH:MM oder --:--",
-      "title": "Name der Band oder Party",
-      "venue": "Club / Location",
-      "city": "Bonn / Köln / Düsseldorf / Koblenz",
-      "tags": "Kurz-Genre",
-      "source": "{name}"
+      "tags": "Kurz-Genre (z.B. Post-Punk, Darkwave, Party, Experimental)",
+      "source": "Quellenname"
     }}
   ]
 }}
 
-Rohtext:
-{raw_text}
+VORSELEKTIERTE TEXTE:
+{joined}
 """
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    return call_gemini(payload, api_key, model_name, fallback_model, timeout=35)
-
-def is_blacklisted(event):
-    haystack = f"{event.get('title', '')} {event.get('tags', '')}".lower()
-    if any(word in haystack for word in BLACKLIST):
-        return True
-    location = f"{event.get('city', '')} {event.get('venue', '')}".lower()
-    if any(city in location for city in EXCLUDED_CITIES):
-        return True
-    return False
+    r = requests.post(api_url, json=payload, timeout=90)
+    r.raise_for_status()
+    text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
+    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+    return json.loads(match.group(0)).get("events", []) if match else []
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
-    search_model, fallback_model = get_models(api_key)
-    log(f"Starte Profi-Suche -> Primär: {search_model} | Fallback: {fallback_model}")
-
     today = datetime.now().strftime("%Y-%m-%d")
-    all_events = []
 
-    # 1. Die 7 gezielten Google-Suchen (mit Pro + automatischem Flash-Fallback)
-    for i, query in enumerate(SEARCH_QUERIES, 1):
-        log(f"Suche {i}/{len(SEARCH_QUERIES)}...")
-        found = search_events_via_google(query, today, api_key, search_model, fallback_model)
-        log(f"  -> {len(found)} Events gefunden")
-        all_events.extend(found)
-        time.sleep(3)
+    snippets = []
+    snippets.extend(scrape_dark_party())
+    snippets.extend(scrape_clubs_deep())
+    snippets.extend(scrape_rausgegangen())
+    snippets.extend(scrape_diy())
 
-    # 2. Die 2 echten DIY-Kalender direkt auslesen
-    for name, url in DIRECT_SOURCES:
-        log(f"Lade DIY-Kalender {name}...")
-        content = fetch_text(url)
-        if not content:
-            continue
-        found = extract_from_raw(name, content, today, api_key, fallback_model, search_model)
-        log(f"  -> {len(found)} Events gefunden")
-        all_events.extend(found)
-        time.sleep(2)
+    if not snippets:
+        log("Keine Rohdaten gesammelt – bestehende events.json bleibt unangetastet.")
+        return
 
-    # 3. Blacklist, Radius & Duplikate filtern
+    events = format_with_gemini(snippets, today, api_key)
+
+    # Sicherheitsnetz: Bei 0 Events alte Datei NICHT überschreiben
+    if not events:
+        log("0 Events nach Formatierung – bestehende events.json bleibt zum Schutz unverändert.")
+        return
+
+    # Finale Bereinigung & Sortierung
     seen = set()
-    unique_events = []
-    for e in all_events:
+    final_events = []
+    for e in events:
         date = str(e.get("date", "")).strip()
         title = str(e.get("title", "")).strip()
+        loc = f"{e.get('city', '')} {e.get('venue', '')}".lower()
         if not date or not title or date < today:
             continue
-        if is_blacklisted(e):
+        if any(ec in loc for ec in EXCLUDED_CITIES):
             continue
         key = (date, re.sub(r"\W+", "", title.lower())[:16])
         if key not in seen:
             seen.add(key)
-            unique_events.append(e)
+            final_events.append(e)
 
-    unique_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    final_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
 
     output = {
         "updated_at": datetime.now().strftime("%d.%m.%Y, %H:%M Uhr"),
-        "events": unique_events,
+        "events": final_events,
     }
-
     with open("events.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    log(f"Fertig! {len(unique_events)} Events in events.json gespeichert.")
+    log(f"Fertig! {len(final_events)} Events sauber in events.json gespeichert.")
 
 if __name__ == "__main__":
     main()
