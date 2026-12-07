@@ -6,11 +6,15 @@ from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 
-# Alle Club-Websites & DIY-Kalender für direktes Auslesen
+# Club-Websites & DIY-Kalender im Radius Bonn / Köln / Düsseldorf / Koblenz
 DIRECT_SOURCES = [
-    # Szene & DIY
+    # Szene & DIY (Rheinland)
     ("rhine.askapunk.de", "https://rhine.askapunk.de/"),
     ("punkstelle.de", "https://www.punkstelle.de/"),
+    # Bonn
+    ("Kult41", "https://www.kult41.de/programm/"),
+    ("Namenlos Bonn", "https://www.namenlos-bonn.de/"),
+    ("Brotfabrik Bonn", "https://www.brotfabrik-bonn.de/programm/"),
     # Köln
     ("Sonic Ballroom", "https://www.sonic-ballroom.de/index.php/konzerte"),
     ("MTC Köln", "https://www.mtcclub.de/"),
@@ -19,24 +23,21 @@ DIRECT_SOURCES = [
     ("674FM", "https://674.fm/"),
     ("Gebäude 9", "https://www.gebaeude9.de/"),
     ("Gloria Köln", "https://gloria.koeln/programm"),
-    # Bonn
-    ("Kult41", "https://www.kult41.de/programm/"),
-    ("Namenlos Bonn", "https://www.namenlos-bonn.de/"),
-    ("Brotfabrik Bonn", "https://www.brotfabrik-bonn.de/programm/"),
-    # NRW-Umfeld
-    ("Kulttempel Oberhausen", "https://kulttempel.com/"),
-    ("Shadow Leverkusen", "https://www.shadow-lev.de/"),
-    ("Musikbunker Aachen", "https://www.musikbunker-aachen.de/"),
+    # Düsseldorf & Koblenz
+    ("Ratinger Hof Düsseldorf", "https://ratingerhof.de/"),
+    ("Zakk Düsseldorf", "https://www.zakk.de/programm"),
+    ("Circus Maximus Koblenz", "https://www.circus-maximus.org/programm/"),
 ]
 
-# Gezielte Google-Suchen, die Gemini live auswertet
+# Gezielte Google-Suchen: getrennt nach Städten + eigene Party-Suche
 SEARCH_TOPICS = [
-    "Konzerte und DJ-Partys in Köln für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk, Experimental/Sound Art (z.B. MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, 674FM, Privat, AZ Köln)",
-    "Konzerte und DJ-Partys in Bonn für Darkwave, Post-Punk, Wave, Goth, Experimental (insbesondere Namenlos Bonn wie 'A Night Like This', Kult41, Brotfabrik Bonn)",
-    "Konzerte, Festivals und Partys in NRW (Leverkusen Shadow, Oberhausen Kulttempel, Aachen Musikbunker, Düsseldorf, Ruhrgebiet) für Darkwave, Post-Punk, Coldwave, EBM, Industrial, Goth",
+    "Konzerte in Bonn für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Experimental (z.B. Kult41, Brotfabrik, Namenlos, Bla, Harmonie, Limes)",
+    "Konzerte in Köln für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk, Experimental/Sound Art (z.B. MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, 674FM, Privat, AZ Köln)",
+    "DJ-Partys und Clubnächte in Bonn und Köln für Darkwave, Post-Punk, 80s Wave, Goth, EBM, Industrial (insbesondere 'A Night Like This' im Namenlos Bonn, 'Dark Night Awake', Wave- und Goth-Partys im MTC, Blue Shell, Tsunami, Privat, Kult41)",
+    "Konzerte und DJ-Partys in Düsseldorf und Koblenz (sowie Leverkusen Shadow) für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW (z.B. Ratinger Hof, Zakk, Salon des Amateurs, Circus Maximus Koblenz)",
 ]
 
-# Harte Ausschlusswörter (werden immer rausgefiltert, egal was die KI sagt)
+# Harte Ausschlusswörter (werden immer rausgefiltert)
 BLACKLIST = [
     "floorshaker",
     "mothica",
@@ -58,20 +59,33 @@ BLACKLIST = [
     "ü40",
 ]
 
-GENRE_RULES = """
-ERLAUBTE GENRES (ausschließlich diese!):
-Authentischer Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+# Städte außerhalb deines Radius direkt aussortieren
+EXCLUDED_CITIES = [
+    "oberhausen",
+    "bochum",
+    "dortmund",
+    "essen",
+    "duisburg",
+    "gelsenkirchen",
+    "münster",
+    "bielefeld",
+    "aachen",
+    "wuppertal",
+]
 
-STRIKT AUSGESCHLOSSEN (niemals aufnehmen!):
-- Dark-Pop, Alt-Pop, Emo-Pop, Synth-Pop-Mainstream, TikTok-Pop, Pop-Punk, Nu-Metal (z.B. Mothica o.ä.)
-- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock (z.B. Windhand o.ä.)
+GENRE_RULES = """
+ERLAUBTE GENRES (Konzerte UND DJ-Partys/Clubnächte):
+Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+
+STRIKT AUSGESCHLOSSEN:
+- Dark-Pop, Alt-Pop, Emo-Pop, TikTok-Pop, Pop-Punk, Nu-Metal (z.B. Mothica)
+- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock (z.B. Windhand)
 - Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Hip-Hop, Techno, House
 - Allgemeine Club-Partys: 60s/70s Soul/Garage (z.B. Floorshakers), Indie-Disco, 90er/2000er, Trash-Pop, gemischte Silvester-Partys, Karaoke, Quiz, Comedy
 
-REGELN:
-- DJ-Partys / Clubnächte NUR aufnehmen, wenn sie eindeutig zur Wave-, Post-Punk-, Goth-, EBM- oder Industrial-Szene gehören (z.B. "A Night Like This", Darkwave/80s-Wave-Nächte).
-- Nutze "Experimental", "Drone" oder "Darkwave" NIEMALS als Ausrede, um Pop-, Metal-, Stoner- oder Rock-Acts durchzuwinken.
-- Im Zweifel: Wenn ein Act nicht eindeutig zur Szene gehört, WEGLASSEN.
+WICHTIG:
+- Szene-Partys wie "A Night Like This" oder "Dark Night Awake" UNBEDINGT aufnehmen.
+- Fokus NUR auf: Bonn, Köln, Düsseldorf, Koblenz (und direktes Umland wie Leverkusen/Siegburg). Kein Ruhrgebiet (kein Oberhausen, Bochum, Dortmund, Essen).
 """
 
 def log(msg):
@@ -124,14 +138,14 @@ def call_gemini(payload, api_key, model_name, timeout=35):
             text = "".join(p.get("text", "") for p in parts)
             return parse_json_response(text)
         except requests.exceptions.Timeout:
-            log("  Timeout, überspringe/versuche kurz erneut...")
+            log("  Timeout, versuche kurz erneut...")
             if attempt == 0:
                 time.sleep(4)
     return None
 
 def search_events_via_google(topic, today, api_key, model_name):
     prompt = f"""
-Du bist ein extrem strenger, präziser Szene-Kurator für Konzerte, DJ-Partys und Clubnächte.
+Du bist ein präziser Szene-Kurator für Konzerte, DJ-Partys und Clubnächte im Raum Bonn, Köln, Düsseldorf, Koblenz.
 Heute ist der {today}.
 
 Suche über Google nach kommenden, bestätigten Terminen (ab {today} für die nächsten 3 Monate) für folgendes Thema:
@@ -149,7 +163,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zu
       "time": "HH:MM oder --:--",
       "title": "Name der Band oder Party",
       "venue": "Club / Location",
-      "city": "Köln / Bonn / ...",
+      "city": "Bonn / Köln / Düsseldorf / Koblenz",
       "tags": "Kurz-Genre, z.B. Darkwave, Post-Punk, Party",
       "source": "Google-Suche"
     }}
@@ -177,10 +191,10 @@ def fetch_text(url):
 
 def extract_from_raw(name, raw_text, today, api_key, model_name):
     prompt = f"""
-Du bist ein extrem strenger Event-Kurator für Konzerte, Partys und Clubnächte in Köln / Bonn / NRW.
+Du bist ein präziser Event-Kurator für Konzerte, Partys und Clubnächte im Raum Bonn, Köln, Düsseldorf, Koblenz.
 Heute ist der {today}.
 
-Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die streng zu den Regeln passen:
+Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die zu den Regeln passen:
 
 {GENRE_RULES}
 
@@ -192,7 +206,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
       "time": "HH:MM oder --:--",
       "title": "Name der Band oder Party",
       "venue": "Club / Location",
-      "city": "Köln / Bonn / ...",
+      "city": "Bonn / Köln / Düsseldorf / Koblenz",
       "tags": "Kurz-Genre",
       "source": "{name}"
     }}
@@ -213,13 +227,12 @@ def gatekeeper_filter(events, api_key, model_name):
         return []
     log(f"Starte Türsteher-Check für {len(events)} Kandidaten mit {model_name}...")
     prompt = f"""
-Du bist der finale, gnadenlose Türsteher für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender in Köln/Bonn/NRW.
+Du bist der finale Filter für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender für Bonn, Köln, Düsseldorf und Koblenz.
 
-Prüfe JEDES einzelne Event in dieser JSON-Liste.
-Behalte NUR Events, die wirklich und eindeutig in diese Szene gehören.
-Wirf ALLES raus, was eigentlich Stoner/Doom/Metal, Dark-Pop/Alt-Pop, Indie-Rock, 60s Soul/Garage, 90er/2000er-Party, Mainstream-Clubnacht, Punk-Rock/Hardcore oder themenfremd ist.
-
-{GENRE_RULES}
+Prüfe jedes Event in dieser JSON-Liste nach folgenden Regeln:
+- WIRF NUR Events raus, bei denen du SICHER WEISST, dass sie zu einem ausgeschlossenen Genre gehören (z.B. bekannte Stoner/Doom/Metal-Bands wie Windhand, Pop-Acts wie Mothica, 60s-Soul/Indie-Partys wie Floorshakers, 90er/2000er-Partys, Comedy, Karaoke, Mainstream-Rock).
+- BEHALTE unbekannte, kleine oder lokale Underground-/DIY-Bands unbedingt in der Liste! Wenn du eine Band nicht kennst, lass sie DRIN.
+- BEHALTE Wave-, Post-Punk-, Goth- und Darkwave-Partys (wie "A Night Like This" oder "Dark Night Awake") unbedingt in der Liste!
 
 Gib das bereinigte Ergebnis AUSSCHLIESSLICH als JSON-Objekt mit exakt demselben Schema zurück:
 {{"events": [ ... ]}}
@@ -240,7 +253,12 @@ Kandidaten-Liste:
 
 def is_blacklisted(event):
     haystack = f"{event.get('title', '')} {event.get('tags', '')}".lower()
-    return any(word in haystack for word in BLACKLIST)
+    if any(word in haystack for word in BLACKLIST):
+        return True
+    location = f"{event.get('city', '')} {event.get('venue', '')}".lower()
+    if any(city in location for city in EXCLUDED_CITIES):
+        return True
+    return False
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
@@ -275,7 +293,7 @@ def main():
         except Exception as e:
             log(f"  Fehler bei {name}: {e}")
 
-    # 3. Blacklist & Duplikate entfernen
+    # 3. Blacklist, Radius & Duplikate entfernen
     seen = set()
     unique_events = []
     for e in all_events:
@@ -290,7 +308,7 @@ def main():
             seen.add(key)
             unique_events.append(e)
 
-    # 4. Finaler Türsteher-Check mit dem stärksten Modell
+    # 4. Finaler Türsteher-Check
     final_events = gatekeeper_filter(unique_events, api_key, gatekeeper_model)
     final_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
 
