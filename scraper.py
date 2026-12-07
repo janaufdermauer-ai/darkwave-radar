@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
@@ -14,7 +15,7 @@ SOURCES = [
     ("Blue Shell", "https://www.blue-shell.de/programm"),
     ("Tsunami Club", "https://tsunami-club.de/"),
     ("674FM", "https://674.fm/"),
-    ("Gebäude 9", "https://www.gebaeude9.de/programm"),
+    ("Gebäude 9", "https://www.gebaeude9.de/"),
     ("Gloria Köln", "https://gloria.koeln/programm"),
     # Bonn
     ("Kult41", "https://www.kult41.de/programm/"),
@@ -25,6 +26,21 @@ SOURCES = [
     ("Shadow Leverkusen", "https://www.shadow-lev.de/"),
     ("Musikbunker Aachen", "https://www.musikbunker-aachen.de/"),
 ]
+
+def get_available_model(api_key):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    res = requests.get(url, timeout=20)
+    res.raise_for_status()
+    models = res.json().get("models", [])
+    for m in models:
+        name = m.get("name", "")
+        methods = m.get("supportedGenerationMethods", [])
+        if "generateContent" in methods and "flash" in name.lower() and "lite" not in name.lower() and "tts" not in name.lower():
+            return name
+    for m in models:
+        if "generateContent" in m.get("supportedGenerationMethods", []):
+            return m.get("name")
+    raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
 
 def fetch_text(url):
     try:
@@ -39,9 +55,8 @@ def fetch_text(url):
         print(f"Fehler bei {url}: {e}")
         return ""
 
-def extract_events(raw_text, today):
-    api_key = os.environ["GEMINI_API_KEY"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+def extract_events(raw_text, today, api_key, model_name):
+    url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={api_key}"
 
     prompt = f"""
 Du bist ein präziser Konzert-Kurator für die Region Köln / Bonn / NRW.
@@ -83,6 +98,10 @@ Rohtext:
     return json.loads(text).get("events", [])
 
 def main():
+    api_key = os.environ["GEMINI_API_KEY"]
+    model_name = get_available_model(api_key)
+    print(f"Verwende Modell: {model_name}")
+
     today = datetime.now().strftime("%Y-%m-%d")
     all_events = []
 
@@ -92,8 +111,10 @@ def main():
         if not content:
             continue
         try:
-            found = extract_events(f"=== QUELLE: {name} ===\n{content}", today)
+            found = extract_events(f"=== QUELLE: {name} ===\n{content}", today, api_key, model_name)
+            print(f"  -> {len(found)} passende Events gefunden")
             all_events.extend(found)
+            time.sleep(2)
         except Exception as e:
             print(f"KI-Fehler bei {name}: {e}")
 
