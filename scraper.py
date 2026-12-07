@@ -32,14 +32,18 @@ def get_available_model(api_key):
     res = requests.get(url, timeout=20)
     res.raise_for_status()
     models = res.json().get("models", [])
+    # Zuerst nach einem schnellen Flash-Lite-Modell suchen
     for m in models:
         name = m.get("name", "")
         methods = m.get("supportedGenerationMethods", [])
-        if "generateContent" in methods and "flash" in name.lower() and "lite" not in name.lower() and "tts" not in name.lower():
+        if "generateContent" in methods and "flash-lite" in name.lower():
             return name
+    # Fallback auf normales Flash
     for m in models:
-        if "generateContent" in m.get("supportedGenerationMethods", []):
-            return m.get("name")
+        name = m.get("name", "")
+        methods = m.get("supportedGenerationMethods", [])
+        if "generateContent" in methods and "flash" in name.lower() and "tts" not in name.lower():
+            return name
     raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
 
 def fetch_text(url):
@@ -50,7 +54,7 @@ def fetch_text(url):
         for tag in soup(["script", "style", "noscript", "svg"]):
             tag.decompose()
         lines = [line.strip() for line in soup.get_text("\n").splitlines() if line.strip()]
-        return "\n".join(lines)[:25000]
+        return "\n".join(lines)[:18000]
     except Exception as e:
         print(f"Fehler bei {url}: {e}")
         return ""
@@ -92,10 +96,21 @@ Rohtext:
         "generationConfig": {"responseMimeType": "application/json"},
     }
 
-    res = requests.post(url, json=payload, timeout=60)
-    res.raise_for_status()
-    text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text).get("events", [])
+    for attempt in range(2):
+        try:
+            res = requests.post(url, json=payload, timeout=45)
+            if res.status_code in (429, 503):
+                time.sleep(10)
+                continue
+            res.raise_for_status()
+            text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text).get("events", [])
+        except requests.exceptions.Timeout:
+            if attempt == 0:
+                time.sleep(5)
+                continue
+            raise
+    return []
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
