@@ -41,7 +41,6 @@ def get_available_model(api_key):
     res = requests.get(url, timeout=20)
     res.raise_for_status()
     models = res.json().get("models", [])
-    # Für Google-Suche und präzises Kuratieren normales Flash bevorzugen
     for m in models:
         name = m.get("name", "")
         methods = m.get("supportedGenerationMethods", [])
@@ -202,4 +201,15 @@ def main():
             seen.add(key)
             unique_events.append(e)
 
-    unique_events.sort(key=lambda x: (x.get("
+    unique_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+
+    output = {
+        "updated_at": datetime.now().strftime("%d.%m.%Y, %H:%M Uhr"),
+        "events": unique_events,
+    }
+
+    with open("events.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
