@@ -1,0 +1,119 @@
+import json
+import os
+from datetime import datetime
+import requests
+from bs4 import BeautifulSoup
+
+SOURCES = [
+    # Szene & DIY
+    ("rhine.askapunk.de", "https://rhine.askapunk.de/"),
+    ("punkstelle.de", "https://www.punkstelle.de/"),
+    # Köln (Clubs, Off-Spaces & größere Venues)
+    ("Sonic Ballroom", "https://www.sonic-ballroom.de/index.php/konzerte"),
+    ("MTC Köln", "https://www.mtcclub.de/"),
+    ("Blue Shell", "https://www.blue-shell.de/programm"),
+    ("Tsunami Club", "https://tsunami-club.de/"),
+    ("674FM", "https://674.fm/"),
+    ("Gebäude 9", "https://www.gebaeude9.de/programm"),
+    ("Gloria Köln", "https://gloria.koeln/programm"),
+    # Bonn
+    ("Kult41", "https://www.kult41.de/programm/"),
+    ("Namenlos Bonn", "https://www.namenlos-bonn.de/"),
+    ("Brotfabrik Bonn", "https://www.brotfabrik-bonn.de/programm/"),
+    # NRW-Umfeld
+    ("Kulttempel Oberhausen", "https://kulttempel.com/"),
+    ("Shadow Leverkusen", "https://www.shadow-lev.de/"),
+    ("Musikbunker Aachen", "https://www.musikbunker-aachen.de/"),
+]
+
+def fetch_text(url):
+    try:
+        r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+        for tag in soup(["script", "style", "noscript", "svg"]):
+            tag.decompose()
+        lines = [line.strip() for line in soup.get_text("\n").splitlines() if line.strip()]
+        return "\n".join(lines)[:25000]
+    except Exception as e:
+        print(f"Fehler bei {url}: {e}")
+        return ""
+
+def extract_events(raw_text, today):
+    api_key = os.environ["GEMINI_API_KEY"]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+
+    prompt = f"""
+Du bist ein präziser Konzert-Kurator für die Region Köln / Bonn / NRW.
+Heute ist der {today}.
+
+Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die stilistisch zu folgenden Genres passen:
+Darkwave, Coldwave, Post-Punk, Industrial, EBM, Goth, Minimal Synth, Drone, Noise, Experimental, Sound Art, NNDW, Synth-Punk.
+
+Ignoriere reinen Mainstream-Rock, Metal, Hip-Hop, Pop, Techno oder Standard-Indie.
+Wenn ein Event im Raum Köln, Bonn, Leverkusen, Düsseldorf, Aachen oder Ruhrgebiet stattfindet und passt, nimm es auf.
+
+Gib das Ergebnis ausschließlich als JSON-Objekt mit diesem Schema zurück:
+{{
+  "events": [
+    {{
+      "date": "YYYY-MM-DD",
+      "time": "HH:MM oder --:--",
+      "title": "Name der Band oder Party",
+      "venue": "Club / Location",
+      "city": "Köln / Bonn / ...",
+      "tags": "Kurz-Genre, z.B. Darkwave, Post-Punk",
+      "source": "Name der Quelle"
+    }}
+  ]
+}}
+
+Rohtext:
+{raw_text}
+"""
+
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+
+    res = requests.post(url, json=payload, timeout=60)
+    res.raise_for_status()
+    text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+    return json.loads(text).get("events", [])
+
+def main():
+    today = datetime.now().strftime("%Y-%m-%d")
+    all_events = []
+
+    for name, url in SOURCES:
+        print(f"Lade {name}...")
+        content = fetch_text(url)
+        if not content:
+            continue
+        try:
+            found = extract_events(f"=== QUELLE: {name} ===\n{content}", today)
+            all_events.extend(found)
+        except Exception as e:
+            print(f"KI-Fehler bei {name}: {e}")
+
+    seen = set()
+    unique_events = []
+    for e in all_events:
+        key = (e.get("date", ""), e.get("title", "").lower()[:20])
+        if key not in seen and e.get("date", "") >= today:
+            seen.add(key)
+            unique_events.append(e)
+
+    unique_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+
+    output = {
+        "updated_at": datetime.now().strftime("%d.%m.%Y, %H:%M Uhr"),
+        "events": unique_events,
+    }
+
+    with open("events.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
