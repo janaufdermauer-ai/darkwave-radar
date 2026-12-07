@@ -38,6 +38,9 @@ SEARCH_TOPICS = [
 
 # Harte Ausschlusswörter (werden immer rausgefiltert, egal was die KI sagt)
 BLACKLIST = [
+    "floorshaker",
+    "mothica",
+    "windhand",
     "karaoke",
     "pub quiz",
     "quiz",
@@ -71,45 +74,60 @@ REGELN:
 - Im Zweifel: Wenn ein Act nicht eindeutig zur Szene gehört, WEGLASSEN.
 """
 
-def get_available_model(api_key):
+def log(msg):
+    print(msg, flush=True)
+
+def get_models(api_key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
     res = requests.get(url, timeout=20)
     res.raise_for_status()
-    models = res.json().get("models", [])
-    for m in models:
-        name = m.get("name", "")
-        methods = m.get("supportedGenerationMethods", [])
-        if "generateContent" in methods and "flash" in name.lower() and "lite" not in name.lower() and "tts" not in name.lower():
-            return name
-    for m in models:
-        if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in m.get("name", "").lower():
-            return m.get("name")
-    raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
+    models = [
+        m.get("name", "")
+        for m in res.json().get("models", [])
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+        and "tts" not in m.get("name", "").lower()
+    ]
+
+    lite_model = next((m for m in models if "flash-lite" in m.lower()), None)
+    flash_model = next((m for m in models if "flash" in m.lower() and "lite" not in m.lower()), None)
+    pro_model = next((m for m in models if "pro" in m.lower()), None)
+
+    fast = lite_model or flash_model
+    smart = flash_model or lite_model
+    gatekeeper = pro_model or flash_model or lite_model
+
+    if not fast:
+        raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
+    return fast, smart, gatekeeper
 
 def parse_json_response(text):
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
-    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
-    if not match:
+    try:
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.MULTILINE)
+        match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+        if not match:
+            return []
+        return json.loads(match.group(0)).get("events", [])
+    except Exception:
         return []
-    return json.loads(match.group(0)).get("events", [])
 
-def call_gemini(payload, api_key, model_name):
+def call_gemini(payload, api_key, model_name, timeout=35):
     url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={api_key}"
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            res = requests.post(url, json=payload, timeout=60)
+            res = requests.post(url, json=payload, timeout=timeout)
             if res.status_code in (429, 503):
-                print(f"  Server beschäftigt ({res.status_code}), warte 15s...")
-                time.sleep(15)
+                log(f"  Server beschäftigt ({res.status_code}), warte 8s...")
+                time.sleep(8)
                 continue
             res.raise_for_status()
             parts = res.json()["candidates"][0]["content"]["parts"]
             text = "".join(p.get("text", "") for p in parts)
             return parse_json_response(text)
         except requests.exceptions.Timeout:
-            print("  Timeout, versuche erneut...")
-            time.sleep(10)
-    return []
+            log("  Timeout, überspringe/versuche kurz erneut...")
+            if attempt == 0:
+                time.sleep(4)
+    return None
 
 def search_events_via_google(topic, today, api_key, model_name):
     prompt = f"""
@@ -142,19 +160,19 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zu
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
     }
-    return call_gemini(payload, api_key, model_name)
+    return call_gemini(payload, api_key, model_name, timeout=45) or []
 
 def fetch_text(url):
     try:
-        r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
         for tag in soup(["script", "style", "noscript", "svg"]):
             tag.decompose()
         lines = [line.strip() for line in soup.get_text("\n").splitlines() if line.strip()]
-        return "\n".join(lines)[:20000]
+        return "\n".join(lines)[:18000]
     except Exception as e:
-        print(f"Fehler bei {url}: {e}")
+        log(f"  Ladefehler bei {url}: {e}")
         return ""
 
 def extract_from_raw(name, raw_text, today, api_key, model_name):
@@ -188,7 +206,37 @@ Rohtext:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    return call_gemini(payload, api_key, model_name)
+    return call_gemini(payload, api_key, model_name, timeout=30) or []
+
+def gatekeeper_filter(events, api_key, model_name):
+    if not events:
+        return []
+    log(f"Starte Türsteher-Check für {len(events)} Kandidaten mit {model_name}...")
+    prompt = f"""
+Du bist der finale, gnadenlose Türsteher für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender in Köln/Bonn/NRW.
+
+Prüfe JEDES einzelne Event in dieser JSON-Liste.
+Behalte NUR Events, die wirklich und eindeutig in diese Szene gehören.
+Wirf ALLES raus, was eigentlich Stoner/Doom/Metal, Dark-Pop/Alt-Pop, Indie-Rock, 60s Soul/Garage, 90er/2000er-Party, Mainstream-Clubnacht, Punk-Rock/Hardcore oder themenfremd ist.
+
+{GENRE_RULES}
+
+Gib das bereinigte Ergebnis AUSSCHLIESSLICH als JSON-Objekt mit exakt demselben Schema zurück:
+{{"events": [ ... ]}}
+
+Kandidaten-Liste:
+{json.dumps(events, ensure_ascii=False)}
+"""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+    checked = call_gemini(payload, api_key, model_name, timeout=50)
+    if checked is None:
+        log("  Türsteher-Check fehlgeschlagen, behalte ungeprüfte Liste als Fallback.")
+        return events
+    log(f"  -> {len(checked)} von {len(events)} Events haben den Check bestanden.")
+    return checked
 
 def is_blacklisted(event):
     haystack = f"{event.get('title', '')} {event.get('tags', '')}".lower()
@@ -196,38 +244,38 @@ def is_blacklisted(event):
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
-    model_name = get_available_model(api_key)
-    print(f"Verwende Modell: {model_name}")
+    fast_model, smart_model, gatekeeper_model = get_models(api_key)
+    log(f"Modelle -> Websites: {fast_model} | Suche: {smart_model} | Türsteher: {gatekeeper_model}")
 
     today = datetime.now().strftime("%Y-%m-%d")
     all_events = []
 
     # 1. Live Google-Suche über Gemini
     for i, topic in enumerate(SEARCH_TOPICS, 1):
-        print(f"Google-Suche {i}/{len(SEARCH_TOPICS)}...")
+        log(f"Google-Suche {i}/{len(SEARCH_TOPICS)}...")
         try:
-            found = search_events_via_google(topic, today, api_key, model_name)
-            print(f"  -> {len(found)} Events gefunden")
+            found = search_events_via_google(topic, today, api_key, smart_model)
+            log(f"  -> {len(found)} Events gefunden")
             all_events.extend(found)
-            time.sleep(5)
+            time.sleep(2)
         except Exception as e:
-            print(f"Fehler bei Suche {i}: {e}")
+            log(f"  Fehler bei Suche {i}: {e}")
 
-    # 2. Club-Websites & DIY-Kalender direkt auslesen
+    # 2. Club-Websites & DIY-Kalender schnell mit Flash-Lite auslesen
     for name, url in DIRECT_SOURCES:
-        print(f"Lade {name}...")
+        log(f"Lade {name}...")
         content = fetch_text(url)
         if not content:
             continue
         try:
-            found = extract_from_raw(name, content, today, api_key, model_name)
-            print(f"  -> {len(found)} Events gefunden")
+            found = extract_from_raw(name, content, today, api_key, fast_model)
+            log(f"  -> {len(found)} Events gefunden")
             all_events.extend(found)
-            time.sleep(3)
+            time.sleep(1)
         except Exception as e:
-            print(f"Fehler bei {name}: {e}")
+            log(f"  Fehler bei {name}: {e}")
 
-    # Blacklist, Duplikate entfernen & sortieren
+    # 3. Blacklist & Duplikate entfernen
     seen = set()
     unique_events = []
     for e in all_events:
@@ -242,15 +290,18 @@ def main():
             seen.add(key)
             unique_events.append(e)
 
-    unique_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    # 4. Finaler Türsteher-Check mit dem stärksten Modell
+    final_events = gatekeeper_filter(unique_events, api_key, gatekeeper_model)
+    final_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
 
     output = {
         "updated_at": datetime.now().strftime("%d.%m.%Y, %H:%M Uhr"),
-        "events": unique_events,
+        "events": final_events,
     }
 
     with open("events.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+    log(f"Fertig! {len(final_events)} Events in events.json gespeichert.")
 
 if __name__ == "__main__":
     main()
