@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Radar" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <title>Darkwave Radar</title>
+  <style>
+    :root { --bg: #0d0d0d; --fg: #e5e5e5; --muted: #777; --line: #222; --accent: #fff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; line-height: 1.5;
+      padding: 20px 16px 48px; max-width: 720px; margin: 0 auto;
+    }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 16px; }
+    h1 { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+    .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    button {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: 5px 10px; font-family: inherit; font-size: 11px; cursor: pointer;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    button.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .month {
+      color: var(--muted); font-size: 11px; letter-spacing: 0.12em;
+      text-transform: uppercase; margin: 22px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px;
+    }
+    .event { padding: 10px 0; border-bottom: 1px solid #171717; }
+    .row-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
+    .title { color: var(--accent); font-weight: 600; margin: 2px 0; font-size: 13px; }
+    .details { color: #aaa; font-size: 12px; }
+    .tags { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Darkwave / Post-Punk Radar</h1>
+    <div class="meta" id="updated">Lade Termine...</div>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="active" data-city="ALL">Alle</button>
+    <button data-city="Köln">Köln</button>
+    <button data-city="Bonn">Bonn</button>
+    <button data-city="NRW">Rest NRW</button>
+  </div>
+
+  <main id="list"></main>
+
+  <script>
+    const DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    let allEvents = [];
+    let currentFilter = "ALL";
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T12:00:00");
+      return `${DAYS[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+    }
+
+    function render() {
+      const list = document.getElementById("list");
+      const filtered = allEvents.filter(e => {
+        if (currentFilter === "ALL") return true;
+        const city = (e.city || "").toLowerCase();
+        if (currentFilter === "Köln") return city.includes("köln") || city.includes("cologne");
+        if (currentFilter === "Bonn") return city.includes("bonn");
+        return !city.includes("köln") && !city.includes("cologne") && !city.includes("bonn");
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="meta">Keine Termine für diesen Filter gefunden.</div>`;
+        return;
+      }
+
+      let html = "";
+      let lastMonth = "";
+      for (const e of filtered) {
+        const d = new Date(e.date + "T12:00:00");
+        const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        if (mLabel !== lastMonth) {
+          html += `<div class="month">${mLabel}</div>`;
+          lastMonth = mLabel;
+        }
+        html += `
+          <div class="event">
+            <div class="row-top">
+              <span>${formatDate(e.date)} · ${e.time || "--:--"}</span>
+              <span>${e.city || ""}</span>
+            </div>
+            <div class="title">${e.title}</div>
+            <div class="details">${e.venue || ""}</div>
+            <div class="tags">${e.tags || ""}</div>
+          </div>`;
+      }
+      list.innerHTML = html;
+    }
+
+    document.getElementById("filters").addEventListener("click", (ev) => {
+      if (ev.target.tagName !== "BUTTON") return;
+      document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+      ev.target.classList.add("active");
+      currentFilter = ev.target.dataset.city;
+      render();
+    });
+
+    fetch("./events.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("updated").textContent = `Stand: ${data.updated_at} · ${data.events.length} Termine`;
+        allEvents = data.events || [];
+        render();
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Noch keine Daten – starte einmal die GitHub Action.";
+      });
+  </script>
+</body>
+</html>
