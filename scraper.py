@@ -31,10 +31,23 @@ DIRECT_SOURCES = [
 
 # Gezielte Google-Suchen, die Gemini live auswertet
 SEARCH_TOPICS = [
-    "Konzerte und DJ-Partys in Köln für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Experimental (z.B. MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, 674FM, Privat, AZ Köln)",
-    "Konzerte und DJ-Partys in Bonn für Darkwave, Post-Punk, Wave, Goth, Experimental, Indie-Wave (insbesondere Namenlos Bonn wie 'A Night Like This', Kult41, Brotfabrik Bonn)",
+    "Konzerte und DJ-Partys in Köln für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk, Experimental/Sound Art (z.B. MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, 674FM, Privat, AZ Köln)",
+    "Konzerte und DJ-Partys in Bonn für Darkwave, Post-Punk, Wave, Goth, Experimental (insbesondere Namenlos Bonn wie 'A Night Like This', Kult41, Brotfabrik Bonn)",
     "Konzerte, Festivals und Partys in NRW (Leverkusen Shadow, Oberhausen Kulttempel, Aachen Musikbunker, Düsseldorf, Ruhrgebiet) für Darkwave, Post-Punk, Coldwave, EBM, Industrial, Goth",
 ]
+
+GENRE_RULES = """
+ERLAUBTE GENRES (nur diese!):
+Darkwave, Coldwave, Post-Punk, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+
+STRIKT AUSGESCHLOSSEN (niemals aufnehmen, auch nicht unter "Drone" oder "Experimental"):
+Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock, Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Pop, Hip-Hop, Techno.
+
+REGELN:
+- Nimm sowohl Konzerte als auch passende DJ-Partys / Clubnächte auf (z.B. Wave-Partys, Post-Punk-Nächte).
+- Nutze "Experimental" oder "Drone" NIEMALS als Ausrede, um Metal-, Stoner-, Doom- oder Rock-Bands durchzuwinken.
+- Im Zweifel: Wenn eine Band nicht eindeutig zur Wave-/Post-Punk-/Industrial-/Avantgarde-Szene gehört, WEGLASSEN.
+"""
 
 def get_available_model(api_key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
@@ -84,10 +97,9 @@ Heute ist der {today}.
 Suche über Google nach kommenden, bestätigten Terminen (ab {today} für die nächsten 3 Monate) für folgendes Thema:
 {topic}
 
-WICHTIG:
-- Nimm sowohl Konzerte als auch passende DJ-Partys / Clubnächte auf (z.B. Wave-Partys, Post-Punk-Nächte).
-- Ignoriere reinen Mainstream-Pop, Standard-Rock, Metal, Hip-Hop oder Techno.
-- Gib NUR Events mit konkretem Datum aus (keine allgemeinen Hinweise ohne Datum).
+{GENRE_RULES}
+
+Gib NUR Events mit konkretem Datum aus (keine allgemeinen Hinweise ohne Datum).
 
 Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zusätzlichen Text):
 {{
@@ -125,11 +137,12 @@ def fetch_text(url):
 
 def extract_from_raw(name, raw_text, today, api_key, model_name):
     prompt = f"""
-Du bist ein präziser Event-Kurator für Konzerte, Partys und Clubnächte in Köln / Bonn / NRW.
+Du bist ein extrem präziser Event-Kurator für Konzerte, Partys und Clubnächte in Köln / Bonn / NRW.
 Heute ist der {today}.
 
-Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}) – sowohl Konzerte als auch DJ-Partys und Clubnächte – aus diesen Genres:
-Darkwave, Coldwave, Post-Punk, 80s Wave, Industrial, EBM, Goth, Minimal Synth, Drone, Noise, Experimental, Sound Art, NNDW, Synth-Punk.
+Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die streng zu den Regeln passen:
+
+{GENRE_RULES}
 
 Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
 {{
