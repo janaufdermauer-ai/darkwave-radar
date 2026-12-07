@@ -1,4 +1,212 @@
 {
-  "updated_at": "07.12.2026, 19:53 Uhr",
-  "events": []
+  "updated_at": "07.12.2026, 20:02 Uhr",
+  "events": [
+    {
+      "date": "2026-12-08",
+      "time": "--:--",
+      "title": "OATHBREAKER",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Post-Punk, Experimental",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "19:00",
+      "title": "soft rotation #16",
+      "venue": "674FM Basement",
+      "city": "Köln",
+      "tags": "Experimental, Ambient, Sound Art",
+      "source": "674FM"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "--:--",
+      "title": "EA 80",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Post-Punk",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "SWEET DREAMS - 80s-Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "New Wave, 80s, NDW",
+      "source": "Blue Shell"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "20:00",
+      "title": "XYZ: Concert & Clubnight",
+      "venue": "674FM Konzertraum",
+      "city": "Köln",
+      "tags": "Experimental, Post-Punk, Electronic",
+      "source": "674FM"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "--:--",
+      "title": "EA 80",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Post-Punk",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "The Moobies + Keine Faxxen",
+      "venue": "KULT41",
+      "city": "Bonn",
+      "tags": "Post-Punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "21:00",
+      "title": "Årabrot / Voices Of Metropolis",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Dark-Rock, Noise Rock, Experimental",
+      "source": "Sonic Ballroom"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "20:00",
+      "title": "3 Stündchen Da Da Dance",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "NNDW, Synth-Pop, Post-Punk, Avantgarde",
+      "source": "Tsunami Club"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "22:00",
+      "title": "SUNGLASSES AT NIGHT #NuWaveDisco",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Retrowave, Synthwave, Electroclash, Darkwave",
+      "source": "Tsunami Club"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "title": "LiViNG ON ViDEO",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Post-Punk, Wave, 80s",
+      "source": "Tsunami Club"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "--:--",
+      "title": "FLOORHAKERS SILVESTER INFERNO",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Darkwave, Post-Punk, EBM",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "KULT41",
+      "city": "Bonn",
+      "tags": "Dark Wave, EBM, Industrial, Post-Punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "--:--",
+      "title": "SWEET DREAMS Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "New Wave, 80s",
+      "source": "Blue Shell"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "07:30",
+      "title": "Im Wasser + Anorak + Artemis Jade + ShortStoryLong",
+      "venue": "UFO Jugendkulturhaus",
+      "city": "Bergisch Gladbach",
+      "tags": "Post-Punk, Post-Rock",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "22:00",
+      "title": "Odd Planets",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Post-Punk, Synthie, Alternative, 80s",
+      "source": "Tsunami Club"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "21:30",
+      "title": "BAD TIME, CAMY HUOT",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Dark Wave, Synth-Punk",
+      "source": "punkstelle.de"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "--:--",
+      "title": "LEGENDARY PINK DODS",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Experimental, Goth, Post-Punk",
+      "source": "Blue Shell"
+    },
+    {
+      "date": "2027-02-09",
+      "time": "--:--",
+      "title": "MOTHICA",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Darkwave, Synth-Punk",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2027-03-12",
+      "time": "--:--",
+      "title": "SWEET DREAMS",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "New Wave, 80s",
+      "source": "Blue Shell"
+    },
+    {
+      "date": "2027-03-13",
+      "time": "--:--",
+      "title": "THE ODES / TED MILTON (Blurt)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Experimental, Post-Punk, Art-Punk",
+      "source": "Blue Shell"
+    },
+    {
+      "date": "2027-05-18",
+      "time": "--:--",
+      "title": "WINDHAND",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Drone, Noise, Experimental",
+      "source": "Gebäude 9"
+    },
+    {
+      "date": "2027-11-01",
+      "time": "--:--",
+      "title": "BRUCHBUDE",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "NNDW, Post-Punk",
+      "source": "Gebäude 9"
+    }
+  ]
 }
