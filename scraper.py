@@ -6,86 +6,48 @@ from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 
-# Club-Websites & DIY-Kalender im Radius Bonn / Köln / Düsseldorf / Koblenz
+# Nur echte, reine HTML-DIY-Kalender (keine kaputten JavaScript-Clubseiten mehr)
 DIRECT_SOURCES = [
-    # Szene & DIY (Rheinland)
     ("rhine.askapunk.de", "https://rhine.askapunk.de/"),
     ("punkstelle.de", "https://www.punkstelle.de/"),
-    # Bonn
-    ("Kult41", "https://www.kult41.de/programm/"),
-    ("Namenlos Bonn", "https://www.namenlos-bonn.de/"),
-    ("Brotfabrik Bonn", "https://www.brotfabrik-bonn.de/programm/"),
-    # Köln
-    ("Sonic Ballroom", "https://www.sonic-ballroom.de/index.php/konzerte"),
-    ("MTC Köln", "https://www.mtcclub.de/"),
-    ("Blue Shell", "https://www.blue-shell.de/programm"),
-    ("Tsunami Club", "https://tsunami-club.de/"),
-    ("674FM", "https://674.fm/"),
-    ("Gebäude 9", "https://www.gebaeude9.de/"),
-    ("Gloria Köln", "https://gloria.koeln/programm"),
-    # Düsseldorf & Koblenz
-    ("Ratinger Hof Düsseldorf", "https://ratingerhof.de/"),
-    ("Zakk Düsseldorf", "https://www.zakk.de/programm"),
-    ("Circus Maximus Koblenz", "https://www.circus-maximus.org/programm/"),
 ]
 
-# Gezielte Google-Suchen: getrennt nach Städten + eigene Party-Suche
-SEARCH_TOPICS = [
-    "Konzerte in Bonn für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Experimental (z.B. Kult41, Brotfabrik, Namenlos, Bla, Harmonie, Limes)",
-    "Konzerte in Köln für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk, Experimental/Sound Art (z.B. MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, 674FM, Privat, AZ Köln)",
-    "DJ-Partys und Clubnächte in Bonn und Köln für Darkwave, Post-Punk, 80s Wave, Goth, EBM, Industrial (insbesondere 'A Night Like This' im Namenlos Bonn, 'Dark Night Awake', Wave- und Goth-Partys im MTC, Blue Shell, Tsunami, Privat, Kult41)",
-    "Konzerte und DJ-Partys in Düsseldorf und Koblenz (sowie Leverkusen Shadow) für Darkwave, Post-Punk, Coldwave, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW (z.B. Ratinger Hof, Zakk, Salon des Amateurs, Circus Maximus Koblenz)",
+# 7 gezielte Profi-Suchen (getrennt nach Städten, Partys, Off-Spaces & Plattformen)
+SEARCH_QUERIES = [
+    "Suche gezielt nach kommenden Terminen für 'A Night Like This' im Namenlos Bonn, 'Dark Night Awake' sowie weiteren Darkwave-, 80s-Wave-, Post-Punk- und Goth-Partys in Bonn und Köln.",
+    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten in BONN (Kult41, Brotfabrik, Namenlos, Bla, Harmonie) aus den Genres Darkwave, Post-Punk, Coldwave, Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Experimental.",
+    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten in KÖLN (MTC, Sonic Ballroom, Tsunami Club, Blue Shell, Gebäude 9, Gloria, Privat) aus den Genres Darkwave, Post-Punk, Coldwave, Goth, EBM, Industrial, Minimal Synth, NNDW.",
+    "Suche gezielt nach kommenden Darkwave-, Post-Punk-, Wave-, Goth- und EBM-DJ-Partys / Clubnächten in KÖLN (MTC, Blue Shell, Tsunami, Privat, Luxor, Kunstbar, etc.).",
+    "Suche gezielt auf Rausgegangen, Resident Advisor und im Web nach kommenden Konzerten, DJ-Abenden und Experimental-/Wave-/Post-Punk-/Synth-Events in kleineren Kölner Off-Spaces und Bars: Asymmetric Bar, 674FM, Limes, AZ Köln, Jaki, King Georg, Bumann & Sohn.",
+    "Suche auf Rausgegangen, Songkick und Clubseiten nach kommenden Konzerten und Wave/Goth-Partys in DÜSSELDORF (Ratinger Hof, Zakk, Salon des Amateurs, Pitchers) und LEVERKUSEN (Shadow) für Darkwave, Post-Punk, Coldwave, EBM, Industrial, Goth.",
+    "Suche nach kommenden Konzerten und Wave/Goth/Post-Punk-Partys in KOBLENZ (z.B. Circus Maximus, Florinsmarkt, Dreams) und direkt um Bonn herum.",
 ]
 
-# Harte Ausschlusswörter (werden immer rausgefiltert)
+# Harte Ausschlusswörter
 BLACKLIST = [
-    "floorshaker",
-    "mothica",
-    "windhand",
-    "karaoke",
-    "pub quiz",
-    "quiz",
-    "90er",
-    "2000er",
-    "trash",
-    "comedy",
-    "poetry slam",
-    "kabarett",
-    "60s soul",
-    "northern soul",
-    "indie disco",
-    "chart",
-    "ü30",
-    "ü40",
+    "floorshaker", "mothica", "windhand", "karaoke", "pub quiz", "quiz",
+    "90er", "2000er", "trash", "comedy", "poetry slam", "kabarett",
+    "60s soul", "northern soul", "indie disco", "chart", "ü30", "ü40",
 ]
 
-# Städte außerhalb deines Radius direkt aussortieren
+# Alles außerhalb deines Radius fliegt hart raus
 EXCLUDED_CITIES = [
-    "oberhausen",
-    "bochum",
-    "dortmund",
-    "essen",
-    "duisburg",
-    "gelsenkirchen",
-    "münster",
-    "bielefeld",
-    "aachen",
-    "wuppertal",
+    "oberhausen", "bochum", "dortmund", "essen", "duisburg",
+    "gelsenkirchen", "münster", "bielefeld", "aachen", "wuppertal",
 ]
 
 GENRE_RULES = """
 ERLAUBTE GENRES (Konzerte UND DJ-Partys/Clubnächte):
-Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+Authentischer Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
 
-STRIKT AUSGESCHLOSSEN:
-- Dark-Pop, Alt-Pop, Emo-Pop, TikTok-Pop, Pop-Punk, Nu-Metal (z.B. Mothica)
-- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock (z.B. Windhand)
+STRIKT AUSGESCHLOSSEN (niemals aufnehmen!):
+- Dark-Pop, Alt-Pop, Emo-Pop, Pop-Punk, Nu-Metal (z.B. Mothica)
+- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Classic Rock (z.B. Windhand)
 - Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Hip-Hop, Techno, House
-- Allgemeine Club-Partys: 60s/70s Soul/Garage (z.B. Floorshakers), Indie-Disco, 90er/2000er, Trash-Pop, gemischte Silvester-Partys, Karaoke, Quiz, Comedy
+- Allgemeine Partys: 60s/70s Soul/Garage (z.B. Floorshakers), Indie-Disco, 90er/2000er, Trash-Pop, Comedy, Karaoke.
 
-WICHTIG:
-- Szene-Partys wie "A Night Like This" oder "Dark Night Awake" UNBEDINGT aufnehmen.
-- Fokus NUR auf: Bonn, Köln, Düsseldorf, Koblenz (und direktes Umland wie Leverkusen/Siegburg). Kein Ruhrgebiet (kein Oberhausen, Bochum, Dortmund, Essen).
+RADIUS:
+NUR Bonn, Köln, Düsseldorf, Koblenz (und direktes Umland wie Leverkusen/Siegburg). Kein Ruhrgebiet!
 """
 
 def log(msg):
@@ -101,18 +63,17 @@ def get_models(api_key):
         if "generateContent" in m.get("supportedGenerationMethods", [])
         and "tts" not in m.get("name", "").lower()
     ]
-
-    lite_model = next((m for m in models if "flash-lite" in m.lower()), None)
+    # Bevorzuge das schlauste Modell (Pro) für die Google-Suche, Flash als schnellen Fallback
+    pro_model = next((m for m in models if "2.5-pro" in m.lower() or "pro" in m.lower()), None)
     flash_model = next((m for m in models if "flash" in m.lower() and "lite" not in m.lower()), None)
-    pro_model = next((m for m in models if "pro" in m.lower()), None)
+    lite_model = next((m for m in models if "flash-lite" in m.lower()), None)
 
-    fast = lite_model or flash_model
-    smart = flash_model or lite_model
-    gatekeeper = pro_model or flash_model or lite_model
+    search_model = pro_model or flash_model or lite_model
+    fallback_model = flash_model or lite_model or pro_model
 
-    if not fast:
+    if not search_model:
         raise RuntimeError("Kein passendes Gemini-Modell gefunden.")
-    return fast, smart, gatekeeper
+    return search_model, fallback_model
 
 def parse_json_response(text):
     try:
@@ -124,38 +85,39 @@ def parse_json_response(text):
     except Exception:
         return []
 
-def call_gemini(payload, api_key, model_name, timeout=35):
-    url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={api_key}"
-    for attempt in range(2):
+def call_gemini(payload, api_key, primary_model, fallback_model, timeout=55):
+    # Versucht erst das schlaue Modell; bei Limit/503/Timeout sofort Fallback auf Flash
+    for model in [primary_model, fallback_model]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
         try:
             res = requests.post(url, json=payload, timeout=timeout)
             if res.status_code in (429, 503):
-                log(f"  Server beschäftigt ({res.status_code}), warte 8s...")
-                time.sleep(8)
+                log(f"  {model} beschäftigt ({res.status_code}), wechsle/warte...")
+                time.sleep(5)
                 continue
             res.raise_for_status()
             parts = res.json()["candidates"][0]["content"]["parts"]
             text = "".join(p.get("text", "") for p in parts)
             return parse_json_response(text)
-        except requests.exceptions.Timeout:
-            log("  Timeout, versuche kurz erneut...")
-            if attempt == 0:
-                time.sleep(4)
-    return None
+        except Exception as e:
+            log(f"  Fehler mit {model}: {e}")
+            time.sleep(3)
+    return []
 
-def search_events_via_google(topic, today, api_key, model_name):
+def search_events_via_google(query, today, api_key, primary_model, fallback_model):
     prompt = f"""
-Du bist ein präziser Szene-Kurator für Konzerte, DJ-Partys und Clubnächte im Raum Bonn, Köln, Düsseldorf, Koblenz.
+Du bist ein extrem kenntnisreicher Szene-Kurator für Konzerte, DJ-Partys und Clubnächte.
 Heute ist der {today}.
 
-Suche über Google nach kommenden, bestätigten Terminen (ab {today} für die nächsten 3 Monate) für folgendes Thema:
-{topic}
+AUFGABE:
+{query}
+
+Zeitraum: ab {today} für die nächsten 3 Monate.
+Nutze die Google-Suche intensiv, um echte, bestätigte Termine mit konkretem Datum zu finden.
 
 {GENRE_RULES}
 
-Gib NUR Events mit konkretem Datum aus (keine allgemeinen Hinweise ohne Datum).
-
-Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zusätzlichen Text):
+Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt (ohne Markdown-Erklärung drumherum):
 {{
   "events": [
     {{
@@ -163,7 +125,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zu
       "time": "HH:MM oder --:--",
       "title": "Name der Band oder Party",
       "venue": "Club / Location",
-      "city": "Bonn / Köln / Düsseldorf / Koblenz",
+      "city": "Bonn / Köln / Düsseldorf / Koblenz / Leverkusen",
       "tags": "Kurz-Genre, z.B. Darkwave, Post-Punk, Party",
       "source": "Google-Suche"
     }}
@@ -174,7 +136,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt in diesem Format (ohne zu
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
     }
-    return call_gemini(payload, api_key, model_name, timeout=45) or []
+    return call_gemini(payload, api_key, primary_model, fallback_model, timeout=55)
 
 def fetch_text(url):
     try:
@@ -189,12 +151,13 @@ def fetch_text(url):
         log(f"  Ladefehler bei {url}: {e}")
         return ""
 
-def extract_from_raw(name, raw_text, today, api_key, model_name):
+def extract_from_raw(name, raw_text, today, api_key, model_name, fallback_model):
     prompt = f"""
-Du bist ein präziser Event-Kurator für Konzerte, Partys und Clubnächte im Raum Bonn, Köln, Düsseldorf, Koblenz.
+Du bist ein präziser Szene-Kurator für Bonn, Köln, Düsseldorf und Koblenz.
 Heute ist der {today}.
 
-Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die zu den Regeln passen:
+Extrahiere aus dem folgenden DIY-Kalender NUR zukünftige Events (ab {today}) aus unserem Radius und unseren Genres.
+Unbekannte lokale Underground-Bands aus diesen DIY-Kalendern (Post-Punk, Wave, Noise, Experimental) unbedingt aufnehmen!
 
 {GENRE_RULES}
 
@@ -220,36 +183,7 @@ Rohtext:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    return call_gemini(payload, api_key, model_name, timeout=30) or []
-
-def gatekeeper_filter(events, api_key, model_name):
-    if not events:
-        return []
-    log(f"Starte Türsteher-Check für {len(events)} Kandidaten mit {model_name}...")
-    prompt = f"""
-Du bist der finale Filter für einen Darkwave / Post-Punk / Wave / EBM / Industrial / Experimental Event-Kalender für Bonn, Köln, Düsseldorf und Koblenz.
-
-Prüfe jedes Event in dieser JSON-Liste nach folgenden Regeln:
-- WIRF NUR Events raus, bei denen du SICHER WEISST, dass sie zu einem ausgeschlossenen Genre gehören (z.B. bekannte Stoner/Doom/Metal-Bands wie Windhand, Pop-Acts wie Mothica, 60s-Soul/Indie-Partys wie Floorshakers, 90er/2000er-Partys, Comedy, Karaoke, Mainstream-Rock).
-- BEHALTE unbekannte, kleine oder lokale Underground-/DIY-Bands unbedingt in der Liste! Wenn du eine Band nicht kennst, lass sie DRIN.
-- BEHALTE Wave-, Post-Punk-, Goth- und Darkwave-Partys (wie "A Night Like This" oder "Dark Night Awake") unbedingt in der Liste!
-
-Gib das bereinigte Ergebnis AUSSCHLIESSLICH als JSON-Objekt mit exakt demselben Schema zurück:
-{{"events": [ ... ]}}
-
-Kandidaten-Liste:
-{json.dumps(events, ensure_ascii=False)}
-"""
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }
-    checked = call_gemini(payload, api_key, model_name, timeout=50)
-    if checked is None:
-        log("  Türsteher-Check fehlgeschlagen, behalte ungeprüfte Liste als Fallback.")
-        return events
-    log(f"  -> {len(checked)} von {len(events)} Events haben den Check bestanden.")
-    return checked
+    return call_gemini(payload, api_key, model_name, fallback_model, timeout=35)
 
 def is_blacklisted(event):
     haystack = f"{event.get('title', '')} {event.get('tags', '')}".lower()
@@ -262,38 +196,32 @@ def is_blacklisted(event):
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
-    fast_model, smart_model, gatekeeper_model = get_models(api_key)
-    log(f"Modelle -> Websites: {fast_model} | Suche: {smart_model} | Türsteher: {gatekeeper_model}")
+    search_model, fallback_model = get_models(api_key)
+    log(f"Starte Profi-Suche -> Primär: {search_model} | Fallback: {fallback_model}")
 
     today = datetime.now().strftime("%Y-%m-%d")
     all_events = []
 
-    # 1. Live Google-Suche über Gemini
-    for i, topic in enumerate(SEARCH_TOPICS, 1):
-        log(f"Google-Suche {i}/{len(SEARCH_TOPICS)}...")
-        try:
-            found = search_events_via_google(topic, today, api_key, smart_model)
-            log(f"  -> {len(found)} Events gefunden")
-            all_events.extend(found)
-            time.sleep(2)
-        except Exception as e:
-            log(f"  Fehler bei Suche {i}: {e}")
+    # 1. Die 7 gezielten Google-Suchen (mit Pro + automatischem Flash-Fallback)
+    for i, query in enumerate(SEARCH_QUERIES, 1):
+        log(f"Suche {i}/{len(SEARCH_QUERIES)}...")
+        found = search_events_via_google(query, today, api_key, search_model, fallback_model)
+        log(f"  -> {len(found)} Events gefunden")
+        all_events.extend(found)
+        time.sleep(3)
 
-    # 2. Club-Websites & DIY-Kalender schnell mit Flash-Lite auslesen
+    # 2. Die 2 echten DIY-Kalender direkt auslesen
     for name, url in DIRECT_SOURCES:
-        log(f"Lade {name}...")
+        log(f"Lade DIY-Kalender {name}...")
         content = fetch_text(url)
         if not content:
             continue
-        try:
-            found = extract_from_raw(name, content, today, api_key, fast_model)
-            log(f"  -> {len(found)} Events gefunden")
-            all_events.extend(found)
-            time.sleep(1)
-        except Exception as e:
-            log(f"  Fehler bei {name}: {e}")
+        found = extract_from_raw(name, content, today, api_key, fallback_model, search_model)
+        log(f"  -> {len(found)} Events gefunden")
+        all_events.extend(found)
+        time.sleep(2)
 
-    # 3. Blacklist, Radius & Duplikate entfernen
+    # 3. Blacklist, Radius & Duplikate filtern
     seen = set()
     unique_events = []
     for e in all_events:
@@ -308,18 +236,16 @@ def main():
             seen.add(key)
             unique_events.append(e)
 
-    # 4. Finaler Türsteher-Check
-    final_events = gatekeeper_filter(unique_events, api_key, gatekeeper_model)
-    final_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    unique_events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
 
     output = {
         "updated_at": datetime.now().strftime("%d.%m.%Y, %H:%M Uhr"),
-        "events": final_events,
+        "events": unique_events,
     }
 
     with open("events.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    log(f"Fertig! {len(final_events)} Events in events.json gespeichert.")
+    log(f"Fertig! {len(unique_events)} Events in events.json gespeichert.")
 
 if __name__ == "__main__":
     main()
