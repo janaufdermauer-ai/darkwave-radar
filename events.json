@@ -1,4 +1,104 @@
 {
-  "updated_at": "07.12.2026, 20:51 Uhr",
-  "events": []
+  "updated_at": "07.12.2026, 21:27 Uhr",
+  "events": [
+    {
+      "date": "2026-12-08",
+      "time": "20:00",
+      "title": "Oathbreaker + Portrayal of Guilt",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Post-Metal, Hardcore, Black Metal",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "--:--",
+      "title": "Mittelalterliche Nacht",
+      "venue": "Shadow Leverkusen",
+      "city": "Leverkusen",
+      "tags": "Mittelalterrock, Dark Party",
+      "source": "dark-party.de"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "20:00",
+      "title": "EA 80",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "Punk, Post-Punk",
+      "source": "punkstelle.de"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "WINSELMUTTER + NARRAT + URZIRKEL",
+      "venue": "Hinterhof",
+      "city": "Düsseldorf",
+      "tags": "Black Metal, Experimental",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:30",
+      "title": "TRAMHAUS, SCHNUPPE, GEBRETTER, KOMPARSE",
+      "venue": "Büze",
+      "city": "Köln",
+      "tags": "Post-Punk, Punk",
+      "source": "punkstelle.de"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "20:00",
+      "title": "Ancst, Untethered, Fleshformed",
+      "venue": "Privat Köln",
+      "city": "Köln",
+      "tags": "Blackened Hardcore, Post-Metal",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "20:00",
+      "title": "ÅRABROT + VOICES OF METROPOLIS",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Dark Rock, Post-Rock, Noise Rock",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:00",
+      "title": "GEBRETTER, R.C. SULLIVAN (Scene Police Xmas Bash)",
+      "venue": "Bla",
+      "city": "Bonn",
+      "tags": "Hardcore, Punk",
+      "source": "punkstelle.de"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "21:00",
+      "title": "Korte Am Nil / Octo",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Post-Punk, Noise, Slowcore",
+      "source": "Sonic Ballroom"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "19:00",
+      "title": "DE KLEINE OPSTAND, FIASCO",
+      "venue": "Kult 41",
+      "city": "Bonn",
+      "tags": "Punk, DIY",
+      "source": "punkstelle.de"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "21:30",
+      "title": "BAD TIME, CAMY HUOT",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Darkwave, Synth-Punk",
+      "source": "punkstelle.de"
+    }
+  ]
 }
