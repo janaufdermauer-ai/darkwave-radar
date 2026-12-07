@@ -36,17 +36,39 @@ SEARCH_TOPICS = [
     "Konzerte, Festivals und Partys in NRW (Leverkusen Shadow, Oberhausen Kulttempel, Aachen Musikbunker, Düsseldorf, Ruhrgebiet) für Darkwave, Post-Punk, Coldwave, EBM, Industrial, Goth",
 ]
 
-GENRE_RULES = """
-ERLAUBTE GENRES (nur diese!):
-Darkwave, Coldwave, Post-Punk, 80s Wave, Goth, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+# Harte Ausschlusswörter (werden immer rausgefiltert, egal was die KI sagt)
+BLACKLIST = [
+    "karaoke",
+    "pub quiz",
+    "quiz",
+    "90er",
+    "2000er",
+    "trash",
+    "comedy",
+    "poetry slam",
+    "kabarett",
+    "60s soul",
+    "northern soul",
+    "indie disco",
+    "chart",
+    "ü30",
+    "ü40",
+]
 
-STRIKT AUSGESCHLOSSEN (niemals aufnehmen, auch nicht unter "Drone" oder "Experimental"):
-Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock, Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Pop, Hip-Hop, Techno.
+GENRE_RULES = """
+ERLAUBTE GENRES (ausschließlich diese!):
+Authentischer Darkwave, Coldwave, Post-Punk, 80s Wave, Goth Rock, EBM, Industrial, Minimal Synth, NNDW, Synth-Punk sowie elektronischer/avantgardistischer Drone, Noise, Ambient und Sound Art.
+
+STRIKT AUSGESCHLOSSEN (niemals aufnehmen!):
+- Dark-Pop, Alt-Pop, Emo-Pop, Synth-Pop-Mainstream, TikTok-Pop, Pop-Punk, Nu-Metal (z.B. Mothica o.ä.)
+- Stoner Rock, Doom Metal, Sludge, Heavy/Black/Death Metal, Psychedelic Rock, Classic Rock (z.B. Windhand o.ä.)
+- Hardcore, Skate-Punk, Oi!, Ska, Standard-Indie, Hip-Hop, Techno, House
+- Allgemeine Club-Partys: 60s/70s Soul/Garage (z.B. Floorshakers), Indie-Disco, 90er/2000er, Trash-Pop, gemischte Silvester-Partys, Karaoke, Quiz, Comedy
 
 REGELN:
-- Nimm sowohl Konzerte als auch passende DJ-Partys / Clubnächte auf (z.B. Wave-Partys, Post-Punk-Nächte).
-- Nutze "Experimental" oder "Drone" NIEMALS als Ausrede, um Metal-, Stoner-, Doom- oder Rock-Bands durchzuwinken.
-- Im Zweifel: Wenn eine Band nicht eindeutig zur Wave-/Post-Punk-/Industrial-/Avantgarde-Szene gehört, WEGLASSEN.
+- DJ-Partys / Clubnächte NUR aufnehmen, wenn sie eindeutig zur Wave-, Post-Punk-, Goth-, EBM- oder Industrial-Szene gehören (z.B. "A Night Like This", Darkwave/80s-Wave-Nächte).
+- Nutze "Experimental", "Drone" oder "Darkwave" NIEMALS als Ausrede, um Pop-, Metal-, Stoner- oder Rock-Acts durchzuwinken.
+- Im Zweifel: Wenn ein Act nicht eindeutig zur Szene gehört, WEGLASSEN.
 """
 
 def get_available_model(api_key):
@@ -91,7 +113,7 @@ def call_gemini(payload, api_key, model_name):
 
 def search_events_via_google(topic, today, api_key, model_name):
     prompt = f"""
-Du bist ein extrem präziser Szene-Kurator für Konzerte, DJ-Partys und Clubnächte.
+Du bist ein extrem strenger, präziser Szene-Kurator für Konzerte, DJ-Partys und Clubnächte.
 Heute ist der {today}.
 
 Suche über Google nach kommenden, bestätigten Terminen (ab {today} für die nächsten 3 Monate) für folgendes Thema:
@@ -137,7 +159,7 @@ def fetch_text(url):
 
 def extract_from_raw(name, raw_text, today, api_key, model_name):
     prompt = f"""
-Du bist ein extrem präziser Event-Kurator für Konzerte, Partys und Clubnächte in Köln / Bonn / NRW.
+Du bist ein extrem strenger Event-Kurator für Konzerte, Partys und Clubnächte in Köln / Bonn / NRW.
 Heute ist der {today}.
 
 Extrahiere aus dem folgenden Rohtext NUR zukünftige Events (ab {today}), die streng zu den Regeln passen:
@@ -167,6 +189,10 @@ Rohtext:
         "generationConfig": {"responseMimeType": "application/json"},
     }
     return call_gemini(payload, api_key, model_name)
+
+def is_blacklisted(event):
+    haystack = f"{event.get('title', '')} {event.get('tags', '')}".lower()
+    return any(word in haystack for word in BLACKLIST)
 
 def main():
     api_key = os.environ["GEMINI_API_KEY"]
@@ -201,13 +227,15 @@ def main():
         except Exception as e:
             print(f"Fehler bei {name}: {e}")
 
-    # Duplikate entfernen & sortieren
+    # Blacklist, Duplikate entfernen & sortieren
     seen = set()
     unique_events = []
     for e in all_events:
         date = str(e.get("date", "")).strip()
         title = str(e.get("title", "")).strip()
         if not date or not title or date < today:
+            continue
+        if is_blacklisted(e):
             continue
         key = (date, re.sub(r"\W+", "", title.lower())[:16])
         if key not in seen:
