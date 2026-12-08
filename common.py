@@ -141,7 +141,10 @@ def save_events_json(events, filename="events.json"):
     unique = []
     seen = set()
     for ev in events:
-        key = (ev.get("date", ""), ev.get("title", "").lower())
+        ev_date = ev.get("date", "")
+        if not is_valid_event_date(ev_date):
+            continue
+        key = (ev_date, ev.get("title", "").lower())
         if key not in seen:
             seen.add(key)
             unique.append(ev)
