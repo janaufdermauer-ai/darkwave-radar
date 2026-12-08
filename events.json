@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 18:58 Uhr",
+  "updated_at": "08.12.2026, 19:07 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -12,21 +12,21 @@
     },
     {
       "date": "2026-12-12",
-      "time": "19:00",
-      "title": "1MEGA ‧ BOELL ‧ YOGA HILFT",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "ebm",
-      "source": "blue-shell.de"
-    },
-    {
-      "date": "2026-12-12",
       "time": "22:00",
       "title": "Just Like Heaven",
       "venue": "Namenlos",
       "city": "Bonn",
       "tags": "postpunk, goth, gothic, just like heaven",
       "source": "Qrush"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "19:00",
+      "title": "DER TO ‧ NEW GRAVITY ‧ ANCR TO PAST",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "noise",
+      "source": "blue-shell.de"
     },
     {
       "date": "2026-12-19",
@@ -56,6 +56,15 @@
       "source": "gebaeude9.de"
     },
     {
+      "date": "2027-01-23",
+      "time": "19:00",
+      "title": "DEAD LIGHTS - XPQ-21 (Co-Headliner)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "goth, gothic, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
       "date": "2027-02-04",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -74,12 +83,12 @@
       "source": "Kult41"
     },
     {
-      "date": "2027-03-02",
-      "time": "20:00",
-      "title": "22 Pistepirkko (fällt aus)",
+      "date": "2027-02-19",
+      "time": "19:00",
+      "title": "DARKWAYS & CULT NOIR",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "ebm",
+      "tags": "post-punk, darkwave, goth, Ref: sisters of mercy",
       "source": "blue-shell.de"
     },
     {
