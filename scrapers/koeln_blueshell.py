@@ -1,10 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import requests
 from common import (
     HEADERS,
+    NOW,
     check_match,
     clean_main_text,
     extract_date,
@@ -17,10 +19,64 @@ from common import (
 
 PROGRAMM_URL = "https://www.blue-shell.de/programm"
 SITEMAP_URLS = [
+    "https://www.blue-shell.de/events-sitemap.xml",
     "https://www.blue-shell.de/event-pages-sitemap.xml",
     "https://www.blue-shell.de/sitemap.xml",
 ]
-MAX_WORKERS = 8
+MAX_WORKERS = 10
+
+MONTHS_MAP = {
+    "januar": 1, "january": 1, "jan": 1,
+    "februar": 2, "february": 2, "feb": 2,
+    "märz": 3, "maerz": 3, "march": 3, "mär": 3, "mrz": 3, "mar": 3,
+    "april": 4, "apr": 4,
+    "mai": 5, "may": 5,
+    "juni": 6, "june": 6, "jun": 6,
+    "juli": 7, "july": 7, "jul": 7,
+    "august": 8, "aug": 8,
+    "september": 9, "sept": 9, "sep": 9,
+    "oktober": 10, "october": 10, "okt": 10, "oct": 10,
+    "november": 11, "nov": 11,
+    "dezember": 12, "december": 12, "dez": 12, "dec": 12,
+}
+
+
+def _extract_wix_date(text, raw_html):
+    d = extract_date(text)
+    if d:
+        return d
+
+    for pat in (
+        r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+        r'"start"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+        r'"date"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+    ):
+        m = re.search(pat, raw_html)
+        if m:
+            return m.group(1)
+
+    month_pat = "|".join(MONTHS_MAP.keys())
+    m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", text.lower())
+    if m1:
+        day = int(m1.group(1))
+        month = MONTHS_MAP[m1.group(2)]
+        year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
+        try:
+            return datetime(year, month, day).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+
+    m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", text.lower())
+    if m2:
+        month = MONTHS_MAP[m2.group(1)]
+        day = int(m2.group(2))
+        year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
+        try:
+            return datetime(year, month, day).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+
+    return ""
 
 
 def _collect_event_urls(session):
@@ -31,9 +87,25 @@ def _collect_event_urls(session):
             r = session.get(sm_url, headers=HEADERS, timeout=8)
             if r.status_code != 200:
                 continue
-            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
+            locs = re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE)
+            # Falls eine Sitemap-Index-Datei zurückkommt, Unter-Sitemaps mit "event" zuerst prüfen
+            sub_sitemaps = [u for u in locs if u.endswith(".xml") and "event" in u.lower()]
+            for sub_sm in sub_sitemaps[:5]:
+                try:
+                    sr = session.get(sub_sm, headers=HEADERS, timeout=8)
+                    if sr.status_code == 200:
+                        for sloc in re.findall(r"<loc>(https?://[^<]+)</loc>", sr.text, flags=re.IGNORECASE):
+                            clean = sloc.split("#")[0].split("?")[0].rstrip("/")
+                            if "/events/" in clean:
+                                slug = clean.split("/events/")[-1]
+                                if slug and "/" not in slug:
+                                    urls.add(clean)
+                except Exception:
+                    continue
+
+            for loc in locs:
                 clean = loc.split("#")[0].split("?")[0].rstrip("/")
-                if "blue-shell.de/events/" in clean:
+                if "/events/" in clean:
                     slug = clean.split("/events/")[-1]
                     if slug and "/" not in slug:
                         urls.add(clean)
@@ -47,7 +119,7 @@ def _collect_event_urls(session):
         if soup:
             for a in soup.find_all("a", href=True):
                 clean = urljoin(PROGRAMM_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-                if "blue-shell.de/events/" in clean:
+                if "/events/" in clean:
                     slug = clean.split("/events/")[-1]
                     if slug and "/" not in slug:
                         urls.add(clean)
@@ -74,10 +146,7 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    iso_m = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})', raw_html)
-    iso_date = iso_m.group(1) if iso_m else ""
-
-    date = ld_date or iso_date or extract_date(full_text) or extract_date(url)
+    date = ld_date or _extract_wix_date(full_text, raw_html)
     if not is_valid_event_date(date):
         return None
 
@@ -104,7 +173,7 @@ def scrape():
 
     with requests.Session() as session:
         event_urls = _collect_event_urls(session)
-        log(f"Gefundene Event-Seiten (Blue Shell Sitemap): {len(event_urls)}")
+        log(f"Gefundene Event-Seiten (Blue Shell): {len(event_urls)}")
         if not event_urls:
             return []
 
