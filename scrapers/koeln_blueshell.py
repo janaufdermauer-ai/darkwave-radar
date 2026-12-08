@@ -8,11 +8,49 @@ from common import (
     extract_date, extract_time, extract_json_ld_meta, check_match
 )
 
-URL = "https://www.blue-shell.de/programm"
+PROGRAMM_URL = "https://www.blue-shell.de/programm"
+SITEMAP_URLS = [
+    "https://www.blue-shell.de/event-pages-sitemap.xml",
+    "https://www.blue-shell.de/sitemap.xml",
+]
 MAX_WORKERS = 8
 
 
-def _fetch_event_detail(session, url, snippet):
+def _collect_event_urls(session):
+    urls = set()
+
+    # 1. Wix Event-Sitemap auslesen (liefert alle /events/... URLs ohne JS)
+    for sm_url in SITEMAP_URLS:
+        try:
+            r = session.get(sm_url, headers=HEADERS, timeout=8)
+            if r.status_code != 200:
+                continue
+            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
+                clean = loc.split("#")[0].split("?")[0].rstrip("/")
+                if "blue-shell.de/events/" in clean:
+                    slug = clean.split("/events/")[-1]
+                    if slug and "/" not in slug:
+                        urls.add(clean)
+            if urls:
+                break
+        except Exception:
+            continue
+
+    # 2. Fallback: falls doch Links direkt im HTML von /programm stehen
+    if not urls:
+        soup = fetch_soup(PROGRAMM_URL)
+        if soup:
+            for a in soup.find_all("a", href=True):
+                clean = urljoin(PROGRAMM_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
+                if "blue-shell.de/events/" in clean:
+                    slug = clean.split("/events/")[-1]
+                    if slug and "/" not in slug:
+                        urls.add(clean)
+
+    return sorted(urls)
+
+
+def _fetch_event_detail(session, url):
     try:
         r = session.get(url, headers=HEADERS, timeout=6)
         r.raise_for_status()
@@ -30,13 +68,13 @@ def _fetch_event_detail(session, url, snippet):
     if not title or len(title) < 2:
         return None
 
-    date = ld_date or extract_date(full_text) or extract_date(snippet)
-    time_str = ld_time or extract_time(full_text)
-    if time_str == "--:--":
-        time_str = extract_time(snippet)
+    date = ld_date or extract_date(full_text)
+    if date and date < TODAY:
+        return None
 
-    matched, hits = check_match(f"{title}\n{snippet}\n{full_text}")
-    if not matched or (date and date < TODAY):
+    time_str = ld_time or extract_time(full_text)
+    matched, hits = check_match(f"{title}\n{full_text}")
+    if not matched:
         return None
 
     display_date = date or "????-??-??"
@@ -53,48 +91,19 @@ def _fetch_event_detail(session, url, snippet):
 
 
 def scrape():
-    log(f"\n=== BLUE SHELL KÖLN ({URL}) ===")
-    soup = fetch_soup(URL)
-    if not soup:
-        return []
-
-    body_copy = BeautifulSoup(str(soup), "html.parser")
-    for tag in body_copy(["nav", "header", "footer", "script", "style"]):
-        tag.decompose()
-
-    event_links = []
-    seen_urls = set()
-    skipped_past = 0
-
-    for a in body_copy.find_all("a", href=True):
-        full_url = urljoin(URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-        if "blue-shell.de/events/" not in full_url:
-            continue
-        slug = full_url.split("/events/")[-1]
-        if not slug or "/" in slug:
-            continue
-        if full_url in seen_urls:
-            continue
-        seen_urls.add(full_url)
-
-        parent = a.find_parent(["article", "li", "div"]) or a
-        snippet = " ".join(parent.get_text(" ", strip=True).split())[:350]
-
-        pre_date = extract_date(snippet)
-        if pre_date and pre_date < TODAY:
-            skipped_past += 1
-            continue
-
-        event_links.append((full_url, snippet))
-
-    log(f"Zu prüfende Event-Seiten (Blue Shell): {len(event_links)} (vorab übersprungen: {skipped_past})")
+    log(f"\n=== BLUE SHELL KÖLN ({PROGRAMM_URL}) ===")
     results = []
 
     with requests.Session() as session:
+        event_urls = _collect_event_urls(session)
+        log(f"Gefundene Event-Seiten (Blue Shell Sitemap): {len(event_urls)}")
+        if not event_urls:
+            return []
+
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             futures = [
-                executor.submit(_fetch_event_detail, session, url, snippet)
-                for url, snippet in event_links
+                executor.submit(_fetch_event_detail, session, url)
+                for url in event_urls
             ]
             for future in as_completed(futures):
                 item = future.result()
