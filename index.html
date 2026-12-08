@@ -19,6 +19,7 @@
       --we: #c084fc;
       --soon: #34d399;
       --party: #f59e0b;
+      --star: #fbbf24;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -49,6 +50,28 @@
       color: var(--accent);
     }
     .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .sub-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .text-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px dotted #444;
+    }
+    .text-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
     .controls {
       display: flex;
       flex-direction: column;
@@ -85,6 +108,12 @@
       color: #0d0d0d;
       background: var(--we);
       border-color: var(--we);
+      font-weight: 600;
+    }
+    button.star-active {
+      color: #0d0d0d;
+      background: var(--star);
+      border-color: var(--star);
       font-weight: 600;
     }
     .search-wrap {
@@ -227,6 +256,16 @@
       letter-spacing: 0.06em;
     }
     .act-btn:hover { color: var(--accent); border-color: #555; }
+    .star-btn {
+      font-size: 12px;
+      padding: 2px 7px;
+      line-height: 1.3;
+    }
+    .star-btn.starred {
+      color: var(--star);
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+    }
     .tags {
       grid-column: 1 / -1;
       display: flex;
@@ -254,7 +293,13 @@
       <h1>Darkwave / Post-Punk Radar</h1>
       <div class="meta" id="updated">Lade Termine...</div>
     </div>
-    <div class="meta" id="count"></div>
+    <div class="header-right">
+      <div class="meta" id="count"></div>
+      <div class="sub-actions">
+        <button type="button" class="text-link" id="export-starred" style="display:none;">Gemerkt .ics</button>
+        <button type="button" class="text-link" id="toggle-all-months">Alle öffnen</button>
+      </div>
+    </div>
   </header>
 
   <div class="controls">
@@ -269,6 +314,8 @@
       <button class="active" data-type="ALL">Live & DJ</button>
       <button data-type="LIVE">Nur Live</button>
       <button data-type="PARTY">Party / DJ</button>
+      <span class="sep">|</span>
+      <button id="star-toggle" type="button">★ 0</button>
     </div>
     <div class="search-wrap">
       <input type="text" id="search" placeholder="Suche nach Band, Club (Tsunami, Asimmetric…) oder Tag (Taste /)" />
@@ -286,14 +333,37 @@
       "just like heaven", "da da dance", "depeche mode special", "tanz den gummitwist",
       "party", "dj-set", "dj set", "clubnacht", "aftershow"
     ];
+    const STORAGE_KEY = "darkwave_radar_starred_v1";
 
     let allEvents = [];
     let currentCity = "ALL";
     let currentType = "ALL";
     let onlyWeekend = false;
+    let onlyStarred = false;
     let searchQuery = "";
     let expandedMonths = new Set();
     let initializedMonths = false;
+    let starredIds = loadStarred();
+
+    function loadStarred() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveStarred() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredIds]));
+      } catch {}
+    }
+
+    function eventId(e) {
+      return `${e.date}|${(e.title || "").trim().toLowerCase()}|${(e.venue || "").trim().toLowerCase()}`;
+    }
 
     function esc(str) {
       return String(str ?? "")
@@ -353,37 +423,98 @@
       return `https://duckduckgo.com/?q=${q}`;
     }
 
-    function downloadIcs(idx) {
-      const e = window.__renderedEvents[idx];
-      if (!e) return;
-      const cleanDate = e.date.replace(/-/g, "");
-      const hasTime = e.time && /^\d{2}:\d{2}$/.test(e.time);
-      const startTime = hasTime ? e.time.replace(":", "") + "00" : "200000";
-      const endHour = hasTime ? String((parseInt(e.time.slice(0, 2), 10) + 3) % 24).padStart(2, "0") : "23";
-      const endTime = endHour + (hasTime ? e.time.slice(3, 5) : "00") + "00";
-
-      const ics = [
+    function buildIcsContent(events) {
+      const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Darkwave Radar//DE",
-        "BEGIN:VEVENT",
-        `UID:${cleanDate}-${idx}@darkwave-radar`,
-        `DTSTART:${cleanDate}T${startTime}`,
-        `DTEND:${cleanDate}T${endTime}`,
-        `SUMMARY:${e.title}`,
-        `LOCATION:${[e.venue, e.city].filter(Boolean).join(", ")}`,
-        `DESCRIPTION:Tags: ${e.tags || ""} (${e.source || ""})`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
+        "PRODID:-//Darkwave Radar//DE"
+      ];
+      events.forEach((e, i) => {
+        const cleanDate = e.date.replace(/-/g, "");
+        const hasTime = e.time && /^\d{2}:\d{2}$/.test(e.time);
+        const startTime = hasTime ? e.time.replace(":", "") + "00" : "200000";
+        const endHour = hasTime ? String((parseInt(e.time.slice(0, 2), 10) + 3) % 24).padStart(2, "0") : "23";
+        const endTime = endHour + (hasTime ? e.time.slice(3, 5) : "00") + "00";
 
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:${cleanDate}-${i}@darkwave-radar`,
+          `DTSTART:${cleanDate}T${startTime}`,
+          `DTEND:${cleanDate}T${endTime}`,
+          `SUMMARY:${e.title}`,
+          `LOCATION:${[e.venue, e.city].filter(Boolean).join(", ")}`,
+          `DESCRIPTION:Tags: ${e.tags || ""} (${e.source || ""})`,
+          "END:VEVENT"
+        );
+      });
+      lines.push("END:VCALENDAR");
+      return lines.join("\r\n");
+    }
+
+    function triggerIcsDownload(events, filename) {
+      if (!events.length) return;
+      const blob = new Blob([buildIcsContent(events)], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}.ics`;
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    function downloadIcs(idx) {
+      const e = window.__renderedEvents[idx];
+      if (!e) return;
+      const slug = e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
+      triggerIcsDownload([e], `${e.date}-${slug}.ics`);
+    }
+
+    function toggleStar(idx) {
+      const e = window.__renderedEvents[idx];
+      if (!e) return;
+      const id = eventId(e);
+      if (starredIds.has(id)) {
+        starredIds.delete(id);
+      } else {
+        starredIds.add(id);
+      }
+      saveStarred();
+      render();
+    }
+
+    function syncHashFromState() {
+      const params = new URLSearchParams();
+      if (currentCity !== "ALL") params.set("city", currentCity);
+      if (currentType !== "ALL") params.set("type", currentType);
+      if (onlyWeekend) params.set("we", "1");
+      if (onlyStarred) params.set("star", "1");
+      if (searchQuery) params.set("q", searchQuery);
+      const next = params.toString();
+      const target = next ? `#${next}` : window.location.pathname + window.location.search;
+      history.replaceState(null, "", target);
+    }
+
+    function applyStateFromHash() {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (!raw) return;
+      const params = new URLSearchParams(raw);
+      if (params.get("city")) currentCity = params.get("city");
+      if (params.get("type")) currentType = params.get("type");
+      onlyWeekend = params.get("we") === "1";
+      onlyStarred = params.get("star") === "1";
+      searchQuery = (params.get("q") || "").trim().toLowerCase();
+
+      document.querySelectorAll("#filters button[data-city]").forEach(b => {
+        b.classList.toggle("active", b.dataset.city === currentCity);
+      });
+      document.querySelectorAll("#filters button[data-type]").forEach(b => {
+        b.classList.toggle("active", b.dataset.type === currentType);
+      });
+      document.getElementById("we-toggle").classList.toggle("we-active", onlyWeekend);
+      document.getElementById("star-toggle").classList.toggle("star-active", onlyStarred);
+      const searchInput = document.getElementById("search");
+      searchInput.value = params.get("q") || "";
+      updateClearBtn();
     }
 
     function toggleSearch(val) {
@@ -399,7 +530,20 @@
       document.getElementById("clear-search").classList.toggle("visible", searchQuery.length > 0);
     }
 
+    function updateStarControls() {
+      const validStarCount = allEvents.filter(e => starredIds.has(eventId(e))).length;
+      const starBtn = document.getElementById("star-toggle");
+      starBtn.textContent = `★ ${validStarCount}`;
+      starBtn.classList.toggle("star-active", onlyStarred);
+
+      const exportBtn = document.getElementById("export-starred");
+      exportBtn.style.display = validStarCount > 0 ? "inline" : "none";
+    }
+
     function render() {
+      syncHashFromState();
+      updateStarControls();
+
       const list = document.getElementById("list");
       const filtered = allEvents.filter(e => {
         const city = (e.city || "").toLowerCase();
@@ -418,6 +562,8 @@
           if (currentType === "PARTY" && !party) return false;
         }
 
+        if (onlyStarred && !starredIds.has(eventId(e))) return false;
+
         if (searchQuery) {
           const hay = `${e.title || ""} ${e.venue || ""} ${e.city || ""} ${e.tags || ""}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
@@ -428,7 +574,10 @@
       window.__renderedEvents = filtered;
       document.getElementById("count").textContent = `${filtered.length} von ${allEvents.length} angezeigt`;
 
+      const toggleAllBtn = document.getElementById("toggle-all-months");
+
       if (!filtered.length) {
+        toggleAllBtn.style.display = "none";
         list.innerHTML = `<div class="meta">Keine Termine für diesen Filter gefunden.</div>`;
         return;
       }
@@ -448,9 +597,19 @@
         groupMap.get(mKey).events.push(e);
       }
 
+      const forceExpandAll = searchQuery.length > 0 || onlyStarred;
+
       if (!initializedMonths && monthGroups.length > 0) {
         expandedMonths = new Set([monthGroups[0].key]);
         initializedMonths = true;
+      }
+
+      if (monthGroups.length <= 1 || forceExpandAll) {
+        toggleAllBtn.style.display = "none";
+      } else {
+        toggleAllBtn.style.display = "inline";
+        const allOpen = monthGroups.every(g => expandedMonths.has(g.key));
+        toggleAllBtn.textContent = allOpen ? "Alle zuklappen" : "Alle öffnen";
       }
 
       let globalIdx = 0;
@@ -458,7 +617,7 @@
 
       for (let gIdx = 0; gIdx < monthGroups.length; gIdx++) {
         const grp = monthGroups[gIdx];
-        const isOpen = searchQuery.length > 0 || expandedMonths.has(grp.key);
+        const isOpen = forceExpandAll || expandedMonths.has(grp.key);
         const caret = isOpen ? "▾" : "▸";
         const countText = `${grp.events.length} ${grp.events.length === 1 ? "Termin" : "Termine"}`;
 
@@ -474,6 +633,7 @@
 
         for (const e of grp.events) {
           const idx = globalIdx++;
+          const isStarred = starredIds.has(eventId(e));
           const tags = cleanTags(e.tags);
           const tagPills = tags
             .map(t => {
@@ -497,6 +657,7 @@
                 </div>
               </div>
               <div class="actions">
+                <button class="act-btn star-btn ${isStarred ? "starred" : ""}" type="button" onclick="toggleStar(${idx})" title="Auf Merkliste">${isStarred ? "★" : "☆"}</button>
                 <a class="act-btn" href="${esc(getInfoUrl(e))}" target="_blank" rel="noopener noreferrer" title="Infos & Tickets suchen">↗</a>
                 <button class="act-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
               </div>
@@ -508,7 +669,22 @@
       }
 
       list.innerHTML = html;
+      window.__currentMonthKeys = monthGroups.map(g => g.key);
     }
+
+    document.getElementById("toggle-all-months").addEventListener("click", () => {
+      const keys = window.__currentMonthKeys || [];
+      if (!keys.length) return;
+      const allOpen = keys.every(k => expandedMonths.has(k));
+      expandedMonths = allOpen ? new Set([keys[0]]) : new Set(keys);
+      initializedMonths = true;
+      render();
+    });
+
+    document.getElementById("export-starred").addEventListener("click", () => {
+      const starredEvents = allEvents.filter(e => starredIds.has(eventId(e)));
+      triggerIcsDownload(starredEvents, "darkwave-radar-gemerkt.ics");
+    });
 
     document.getElementById("list").addEventListener("click", (ev) => {
       const mEl = ev.target.closest(".month");
@@ -537,6 +713,12 @@
       if (btn.id === "we-toggle") {
         onlyWeekend = !onlyWeekend;
         btn.classList.toggle("we-active", onlyWeekend);
+        initializedMonths = false;
+        render();
+        return;
+      }
+      if (btn.id === "star-toggle") {
+        onlyStarred = !onlyStarred;
         initializedMonths = false;
         render();
         return;
@@ -574,7 +756,7 @@
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "/" && document.activeElement !== searchInput) {
-        ev.preventDefault();
+        ev.preventDefault();https://github.com/janaufdermauer-ai/darkwave-radar/blob/main/index.html
         searchInput.focus();
       } else if (ev.key === "Escape" && searchQuery) {
         searchInput.value = "";
@@ -583,6 +765,8 @@
         render();
       }
     });
+
+    applyStateFromHash();
 
     fetch("./events.json?t=" + Date.now())
       .then(r => r.json())
