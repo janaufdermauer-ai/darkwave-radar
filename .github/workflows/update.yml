@@ -21,8 +21,9 @@ jobs:
       - name: Pakete installieren
         run: pip install requests beautifulsoup4
        
-      - name: Abhängigkeiten installieren
-        run: pip install requests beautifulsoup4 cloudscraper
+       - name: Abhängigkeiten installieren
+        run: pip install requests beautifulsoup4 playwright
+          playwright install chromium
 
       - name: Scraper starten
         env:
