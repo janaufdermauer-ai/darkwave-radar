@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta
+from datetime import datetime
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -37,9 +37,14 @@ MONTHS_DE = {
     "dezember": 12, "dez": 12,
 }
 
+_MONTH_PAT = "|".join(MONTHS_DE.keys())
+_DATE_LINE_RE = re.compile(
+    rf"^(?:HEUTE|(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*,?\s*\d{{1,2}}\.\s*(?:{_MONTH_PAT}))\b",
+    flags=re.IGNORECASE,
+)
+
 
 def _extract_sonic_date(text):
-    """Findet DD.MM.YYYY, 'HEUTE' oder deutsche Daten ohne Jahr wie 'Donnerstag, 10. Dezember'."""
     d = extract_date(text)
     if d and is_valid_event_date(d):
         return d
@@ -49,9 +54,8 @@ def _extract_sonic_date(text):
         if is_valid_event_date(today_str):
             return today_str
 
-    month_pat = "|".join(MONTHS_DE.keys())
     m = re.search(
-        rf"\b(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*,?\s*)?(\d{{1,2}})\.\s+({month_pat})\b(?:\s+(20\d{{2}}))?",
+        rf"\b(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*,?\s*)?(\d{{1,2}})\.\s+({_MONTH_PAT})\b(?:\s+(20\d{{2}}))?",
         text,
         flags=re.IGNORECASE,
     )
@@ -64,7 +68,6 @@ def _extract_sonic_date(text):
         year = int(m.group(3))
     else:
         year = NOW.year
-        # Wenn der Monat mehr als 2 Monate vor dem aktuellen Monat liegt, gehört er zum nächsten Jahr
         if month < NOW.month - 2:
             year += 1
 
@@ -81,7 +84,7 @@ def _extract_sonic_time(text):
         return t
 
     m = re.search(
-        r"(?:Beginn|Einlass)\s*:\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:h|uhr)?",
+        r"(?:Beginn|Einlass)\s*:?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:h|uhr)?",
         text,
         flags=re.IGNORECASE,
     )
@@ -97,7 +100,7 @@ def _extract_sonic_time(text):
 def _clean_title(raw_title):
     t = raw_title.replace("\ufffd", "")
     t = re.sub(
-        r"^(?:HEUTE|(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*,?\s*\d{1,2}\.\s*[A-Za-zäöüÄÖÜ]+)\s*[-–—:|]?\s*",
+        rf"^(?:HEUTE|(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*,?\s*\d{{1,2}}\.\s*(?:{_MONTH_PAT}))\s*[-–—:|]?\s*",
         "",
         t,
         flags=re.IGNORECASE,
@@ -124,47 +127,49 @@ def _parse_sonic_soup(soup):
     events = []
     seen = set()
 
-    # Einzelne Event-Blöcke über Datumsmarker / Überschriften / Artikel greifen
-    candidates = soup.find_all(["article", "div", "tr", "li", "p", "h2", "h3", "h4"])
-    for el in candidates:
-        # Größere Container mit mehreren verschachtelten Datums-Blöcken überspringen
-        block_text = " ".join(el.get_text(" ", strip=True).split())
-        if len(block_text) < 10 or len(block_text) > 3000:
-            continue
+    # Hauptinhalt isolieren, falls vorhanden (verhindert Menüs/Footer/Seitenleisten)
+    root = soup.find(["main", "section"]) or soup.body or soup
+    raw_lines = [
+        " ".join(line.split())
+        for line in root.get_text("\n", strip=True).splitlines()
+        if " ".join(line.split())
+    ]
 
-        date = _extract_sonic_date(block_text)
+    # Blöcke anhand von Datumszeilen ("Donnerstag, 10. Dezember", "HEUTE" etc.) schneiden
+    blocks = []
+    current = []
+    for line in raw_lines:
+        if _DATE_LINE_RE.match(line):
+            if current:
+                blocks.append(current)
+            current = [line]
+        elif current:
+            # Footer/Pagination am Ende abschneiden
+            if re.match(r"^(?:←\s*Zurück|Sonic Ballroom\s*\||Impressum\b)", line, re.I):
+                blocks.append(current)
+                current = []
+                break
+            current.append(line)
+    if current:
+        blocks.append(current)
+
+    for lines in blocks:
+        header_line = lines[0]
+        date = _extract_sonic_date(header_line)
         if not date:
             continue
 
-        # Falls es ein reiner Datumskopf ist, nachfolgende Geschwister-Elemente mit einsammeln
-        context_parts = [block_text]
-        sib = el.find_next_sibling()
-        steps = 0
-        while sib and steps < 6:
-            sib_text = " ".join(sib.get_text(" ", strip=True).split())
-            if sib_text and _extract_sonic_date(sib_text) and len(sib_text) < 90:
-                break
-            if sib_text:
-                context_parts.append(sib_text)
-            sib = sib.find_next_sibling()
-            steps += 1
+        title = _clean_title(header_line)
+        body_lines = lines[1:]
 
-        full_event_text = "\n".join(context_parts)
-
-        # Titel aus Überschrift oder erster Zeile nach dem Datum extrahieren
-        heading = el.find(["h1", "h2", "h3", "h4", "strong", "b", "a"])
-        raw_title = heading.get_text(" ", strip=True) if heading else ""
-        title = _clean_title(raw_title)
-
-        if not title or len(title) < 2 or _extract_sonic_date(title) == date:
-            lines = [ln.strip() for ln in full_event_text.splitlines() if ln.strip()]
-            for ln in lines:
+        if not title or len(title) < 2:
+            for ln in body_lines:
                 cleaned_ln = _clean_title(ln)
                 if (
                     cleaned_ln
                     and len(cleaned_ln) >= 3
                     and not _extract_sonic_date(cleaned_ln)
-                    and not re.match(r"^(einlass|beginn|eintritt|links)\b", cleaned_ln, re.I)
+                    and not re.match(r"^(?:einlass|beginn|eintritt|links|#)\b", cleaned_ln, re.I)
                 ):
                     title = cleaned_ln[:140]
                     break
@@ -175,7 +180,8 @@ def _parse_sonic_soup(soup):
         if any(w in title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
             continue
 
-        matched, hits = check_match(f"{title}\n{full_event_text}")
+        block_text = "\n".join(lines)
+        matched, hits = check_match(block_text)
         if not matched:
             continue
 
@@ -188,7 +194,7 @@ def _parse_sonic_soup(soup):
             continue
         seen.add(key)
 
-        time_str = _extract_sonic_time(full_event_text)
+        time_str = _extract_sonic_time(block_text)
         events.append({
             "date": date,
             "time": time_str,
