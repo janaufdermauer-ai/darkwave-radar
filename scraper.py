@@ -2,7 +2,7 @@ import json
 import re
 import time
 from datetime import datetime
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
@@ -10,9 +10,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 }
 
-KULT41_URL = "https://kult41.de/veranstaltungen/konzerte"
+KULT41_URL = "https://kult41.de/veranstaltungen/alle-termine"
 
-# 1. Genre- & Szene-Keywords (für Übersicht-Tags UND Volltext auf der Unterseite)
 KEYWORDS = [
     "post-punk", "postpunk", "post punk",
     "darkwave", "dark wave", "coldwave", "cold wave",
@@ -20,23 +19,16 @@ KEYWORDS = [
     "synth-punk", "synthpunk", "synthwave",
     "shoegaze", "goth", "gothic", "batcave",
     "ebm", "industrial", "nndw", "no wave",
-    "drone", "noise", "experimental", "elektro-punk", "dark electro"
+    "drone", "noise", "experimental", "elektro-punk", "dark electro",
+    "gothic tumult", "a night like this", "dark night awake", "spleen"
 ]
 
-# 2. Referenz-Bands & Vorbilder im Beschreibungstext ("klingt wie...")
 BAND_WHITELIST = [
     "and the banshees", "siouxsie",
     "joy division", "the cure", "bauhaus", "sisters of mercy",
     "molchat doma", "lebanon hanover", "she past away", "boy harsher",
     "killing joke", "gang of four", "wire", "christian death",
     "clan of xymox", "front 242", "daf", "grauzone", "malaria!", "xmal deutschland"
-]
-
-# 3. Harte Ausschlusswörter
-BLACKLIST = [
-    "ska", "pop-punk", "poppunk", "karaoke", "pub quiz",
-    "comedy", "poetry slam", "kabarett", "schlager", "karneval",
-    "flohmarkt", "repair café", "heavy metal", "death metal", "black metal"
 ]
 
 MONTHS = {
@@ -64,25 +56,22 @@ def fetch_soup(url, timeout=12):
 
 def clean_main_text(soup):
     copy = BeautifulSoup(str(soup), "html.parser")
-    for tag in copy(["script", "style", "noscript", "svg", "nav", "footer", "header"]):
+    for tag in copy(["script", "style", "noscript", "svg", "nav", "footer", "header", "aside"]):
         tag.decompose()
     main = copy.find("main") or copy.find("article") or copy.body or copy
     lines = [line.strip() for line in main.get_text("\n").splitlines() if line.strip()]
     return "\n".join(lines)
 
 def extract_date(text):
-    # 1. ISO: 2026-12-15
     m = re.search(r"\b(202[5-9])-(\d{2})-(\d{2})\b", text)
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-    # 2. Ausgeschriebener Monat: 15. Dezember 2026 oder 15. Dez
     m = re.search(r"\b(\d{1,2})\.?\s+([a-zäöü]{3,9})\.?(?:\s+(202[5-9]))?\b", text.lower())
     if m and m.group(2) in MONTHS:
         d, mo = int(m.group(1)), MONTHS[m.group(2)]
         y = int(m.group(3)) if m.group(3) else NOW.year + (1 if mo < NOW.month else 0)
         if 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}"
-    # 3. Numerisch mit Jahr: 15.12.2026 oder 15.12.26
     m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(202[5-9]|2[5-9])\b", text)
     if m:
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -90,7 +79,6 @@ def extract_date(text):
             y += 2000
         if 1 <= mo <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}"
-    # 4. Numerisch ohne Jahr: 15.12.
     m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(?!\d)", text)
     if m:
         d, mo = int(m.group(1)), int(m.group(2))
@@ -108,43 +96,59 @@ def extract_time(text):
         return f"{int(m.group(1)):02d}:{m.group(2) or '00'}"
     return "--:--"
 
+def extract_json_ld_meta(soup):
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else data.get("@graph", [data])
+        for item in items:
+            if isinstance(item, dict) and "Event" in str(item.get("@type", "")):
+                start = str(item.get("startDate", ""))
+                date = extract_date(start)
+                time_str = extract_time(start[11:16]) if len(start) >= 16 else ""
+                title = re.sub(r"\s+", " ", str(item.get("name", ""))).strip()
+                return title, date, time_str
+    return "", "", ""
+
 def check_match(text):
     low = text.lower()
-    if any(bad in low for bad in BLACKLIST):
-        return False, []
     kw_hits = [kw for kw in KEYWORDS if kw in low]
     band_hits = [f"Ref: {b}" for b in BAND_WHITELIST if b in low]
     all_hits = kw_hits + band_hits
-    return len(all_hits) > 0, all_hits
+    if all_hits:
+        return True, all_hits
+    return False, []
 
 def scrape_kult41():
-    log(f"=== KULT41 KONZERTE CHECK ({KULT41_URL}) ===")
+    log(f"=== KULT41 ALLE TERMINE CHECK ({KULT41_URL}) ===")
     soup = fetch_soup(KULT41_URL)
     if not soup:
         return []
 
-    # Alle einzelnen Event-Links auf der Konzerte-Übersichtsseite einsammeln
+    body_copy = BeautifulSoup(str(soup), "html.parser")
+    for tag in body_copy(["nav", "header", "footer"]):
+        tag.decompose()
+
     event_links = []
     seen_urls = set()
-    skip_slugs = ("alle-termine", "konzerte", "partys", "sonstiges", "archiv")
 
-    for a in soup.find_all("a", href=True):
+    for a in body_copy.find_all("a", href=True):
         full_url = urljoin(KULT41_URL, a["href"]).split("#")[0].rstrip("/")
-        if "/veranstaltungen/" not in full_url:
+        if urlparse(full_url).netloc != "kult41.de":
             continue
-        slug = full_url.split("/veranstaltungen/")[-1].strip("/")
-        if not slug or slug in skip_slugs or "/" in slug:
+        if "/events/" not in full_url:
             continue
-        if full_url in seen_urls:
+        if full_url.endswith("/events") or full_url in seen_urls:
             continue
         seen_urls.add(full_url)
 
-        # Kontext auf der Übersichtsseite (Karte/Container um den Link) mitnehmen
         parent = a.find_parent(["article", "li", "div"]) or a
         overview_snippet = parent.get_text(" ", strip=True)
         event_links.append((full_url, overview_snippet))
 
-    log(f"Gefundene Konzert-Seiten in der Übersicht: {len(event_links)}")
+    log(f"Gefundene Event-Seiten in der Übersicht: {len(event_links)}")
 
     results = []
     for idx, (url, overview_text) in enumerate(event_links, 1):
@@ -153,15 +157,15 @@ def scrape_kult41():
             continue
 
         full_text = clean_main_text(sub_soup)
-        # Übersicht + Unterseite zusammen prüfen (fängt Tags aus der Übersicht UND Text/Bands auf der Unterseite)
         combined_text = f"{overview_text}\n{full_text}"
 
+        ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
         h1 = sub_soup.find("h1") or sub_soup.find("h2")
-        title = h1.get_text(" ", strip=True) if h1 else url.split("/")[-1]
+        title = ld_title or (h1.get_text(" ", strip=True) if h1 else url.split("/")[-1])
         title = re.sub(r"\s+", " ", title).strip()
 
-        date = extract_date(combined_text)
-        time_str = extract_time(full_text)
+        date = ld_date or extract_date(combined_text)
+        time_str = ld_time or extract_time(full_text)
         matched, hits = check_match(combined_text)
 
         status = f"TREFFER ({', '.join(hits)})" if matched else "übersprungen"
