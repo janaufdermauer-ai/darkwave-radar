@@ -19,7 +19,7 @@ BASE_URLS = [
     "https://www.sonic-ballroom.de/index.php/konzerte",
     "https://www.sonic-ballroom.de/index.php/parties",
 ]
-MAX_PAGES_PER_SECTION = 4
+MAX_PAGES_PER_SECTION = 10
 MAX_WORKERS = 4
 
 MONTHS_DE = {
@@ -111,15 +111,18 @@ def _clean_title(raw_title):
 
 def _collect_pagination_urls(soup, base_url):
     pages = [base_url]
-    for a in soup.find_all("a", href=True):
-        href = a["href"].strip()
-        if not href or href.startswith("#") or href.lower().startswith("javascript"):
-            continue
-        full = urljoin(base_url, href)
-        if full.startswith(base_url) and full not in pages:
-            pages.append(full)
-        if len(pages) >= MAX_PAGES_PER_SECTION:
-            break
+    pag_containers = soup.find_all(["ul", "div", "nav"], class_=re.compile(r"paginat", re.I))
+    search_roots = pag_containers if pag_containers else [soup]
+
+    for root in search_roots:
+        for a in root.find_all("a", href=True):
+            href = a["href"].strip()
+            if not href or href.startswith("#") or href.lower().startswith("javascript"):
+                continue
+            full = urljoin(base_url, href).split("#")[0]
+            if full.startswith(base_url) and full != base_url and full not in pages:
+                pages.append(full)
+
     return pages[:MAX_PAGES_PER_SECTION]
 
 
@@ -127,7 +130,6 @@ def _parse_sonic_soup(soup):
     events = []
     seen = set()
 
-    # Hauptinhalt isolieren, falls vorhanden (verhindert Menüs/Footer/Seitenleisten)
     root = soup.find(["main", "section"]) or soup.body or soup
     raw_lines = [
         " ".join(line.split())
@@ -135,7 +137,6 @@ def _parse_sonic_soup(soup):
         if " ".join(line.split())
     ]
 
-    # Blöcke anhand von Datumszeilen ("Donnerstag, 10. Dezember", "HEUTE" etc.) schneiden
     blocks = []
     current = []
     for line in raw_lines:
@@ -144,7 +145,6 @@ def _parse_sonic_soup(soup):
                 blocks.append(current)
             current = [line]
         elif current:
-            # Footer/Pagination am Ende abschneiden
             if re.match(r"^(?:←\s*Zurück|Sonic Ballroom\s*\||Impressum\b)", line, re.I):
                 blocks.append(current)
                 current = []
