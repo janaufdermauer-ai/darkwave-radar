@@ -1,7 +1,7 @@
 import json
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
@@ -25,10 +25,11 @@ KEYWORDS = [
 
 BAND_WHITELIST = [
     "and the banshees", "siouxsie",
-    "joy division", "the cure", "bauhaus", "sisters of mercy", "depeche mode",
+    "joy division", "the cure", "bauhaus", "sisters of mercy",
     "molchat doma", "lebanon hanover", "she past away", "boy harsher",
     "killing joke", "gang of four", "christian death",
-    "clan of xymox", "front 242", "grauzone", "malaria!", "xmal deutschland"
+    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
+    "grauzone", "malaria!", "xmal deutschland"
 ]
 
 MONTHS = {
@@ -40,6 +41,7 @@ MONTHS = {
 
 NOW = datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
+MAX_DATE = (NOW + timedelta(days=90)).strftime("%Y-%m-%d")
 
 def log(msg):
     print(msg, flush=True)
@@ -63,15 +65,18 @@ def clean_main_text(soup):
     return "\n".join(lines)
 
 def extract_date(text):
+    # 1. ISO: 2026-12-15
     m = re.search(r"\b(202[5-9])-(\d{2})-(\d{2})\b", text)
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    # 2. Ausgeschriebener Monat: 15. Dezember 2026
     m = re.search(r"\b(\d{1,2})\.?\s+([a-zäöü]{3,9})\.?(?:\s+(202[5-9]))?\b", text.lower())
     if m and m.group(2) in MONTHS:
         d, mo = int(m.group(1)), MONTHS[m.group(2)]
         y = int(m.group(3)) if m.group(3) else NOW.year + (1 if mo < NOW.month else 0)
         if 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}"
+    # 3. Numerisch mit Jahr: 15.12.2026 oder 15.12.26
     m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(202[5-9]|2[5-9])\b", text)
     if m:
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -79,6 +84,7 @@ def extract_date(text):
             y += 2000
         if 1 <= mo <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}"
+    # 4. Numerisch ohne Jahr: 15.12.
     m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(?!\d)", text)
     if m:
         d, mo = int(m.group(1)), int(m.group(2))
@@ -122,7 +128,7 @@ def check_match(text):
     return False, []
 
 def scrape_kult41():
-    log(f"=== KULT41 ALLE TERMINE CHECK ({KULT41_URL}) ===")
+    log(f"=== KULT41 CHECK ({TODAY} bis {MAX_DATE}) ===")
     soup = fetch_soup(KULT41_URL)
     if not soup:
         return []
@@ -135,43 +141,45 @@ def scrape_kult41():
     seen_urls = set()
 
     for a in body_copy.find_all("a", href=True):
-        full_url = urljoin(KULT41_URL, a["href"]).split("#")[0].rstrip("/")
-        if urlparse(full_url).netloc != "kult41.de":
+        full_url = urljoin(KULT41_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
+        parsed = urlparse(full_url)
+        if parsed.netloc != "kult41.de":
             continue
-        if "/events/" not in full_url:
+
+        # Nur echte Einzel-Events (/events/<slug>), KEINE Tag- oder Kategorie-Seiten
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) != 2 or parts[0] != "events":
             continue
-        if full_url.endswith("/events") or full_url in seen_urls:
+        if parts[1] in ("tags", "tag", "kategorie", "category", "archiv"):
+            continue
+
+        if full_url in seen_urls:
             continue
         seen_urls.add(full_url)
+        event_links.append(full_url)
 
-        parent = a.find_parent(["article", "li", "div"]) or a
-        overview_snippet = parent.get_text(" ", strip=True)
-        event_links.append((full_url, overview_snippet))
-
-    log(f"Gefundene Event-Seiten in der Übersicht: {len(event_links)}")
+    log(f"Gefundene echte Event-Seiten: {len(event_links)}")
 
     results = []
-    for idx, (url, overview_text) in enumerate(event_links, 1):
+    for idx, url in enumerate(event_links, 1):
         sub_soup = fetch_soup(url, timeout=10)
         if not sub_soup:
             continue
 
         full_text = clean_main_text(sub_soup)
-        combined_text = f"{overview_text}\n{full_text}"
+        header_block = "\n".join(full_text.splitlines()[:25])
 
         ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
         h1 = sub_soup.find("h1") or sub_soup.find("h2")
         title = ld_title or (h1.get_text(" ", strip=True) if h1 else url.split("/")[-1])
         title = re.sub(r"\s+", " ", title).strip()
 
-        date = ld_date or extract_date(combined_text)
-        time_str = ld_time or extract_time(full_text)
-        matched, hits = check_match(combined_text)
+        date = ld_date or extract_date(header_block)
+        time_str = ld_time or extract_time(header_block)
+        matched, hits = check_match(full_text)
 
-        status = f"TREFFER ({', '.join(hits)})" if matched else "übersprungen"
-        log(f"  [{idx:02d}] {date or '????-??-??'} | {title} -> {status}")
-
-        if matched and date and date >= TODAY:
+        if matched and date and (TODAY <= date <= MAX_DATE):
+            log(f"  [{idx:02d}] {date} | {title} -> TREFFER ({', '.join(hits)})")
             results.append({
                 "date": date,
                 "time": time_str,
@@ -181,6 +189,11 @@ def scrape_kult41():
                 "tags": ", ".join(hits[:4]),
                 "source": "Kult41",
             })
+        elif matched and date and date > MAX_DATE:
+            log(f"  [{idx:02d}] {date} | {title} -> außerhalb 3-Monats-Fenster")
+        else:
+            log(f"  [{idx:02d}] {date or '????-??-??'} | {title} -> übersprungen")
+
         time.sleep(0.25)
 
     return results
