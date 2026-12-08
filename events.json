@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 20:14 Uhr",
+  "updated_at": "08.12.2026, 20:23 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -29,15 +29,6 @@
       "source": "tsunami-club.de"
     },
     {
-      "date": "2026-12-17",
-      "time": "20:00",
-      "title": "Oiro [Düsseldorf] / Kommando Marlies [Bochum]",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
-    },
-    {
       "date": "2026-12-19",
       "time": "21:00",
       "title": "DEVOTIONAL Depeche Mode Special",
@@ -45,24 +36,6 @@
       "city": "Bonn",
       "tags": "dark wave, new wave, ebm",
       "source": "Qrush"
-    },
-    {
-      "date": "2026-12-23",
-      "time": "20:00",
-      "title": "MODERN LOVE Homecoming Special",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "80s wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
-      "source": "tsunami-club.de"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "21:00",
-      "title": "Silvester im Tsunami Club - Modern Love Special",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "new wave",
-      "source": "tsunami-club.de"
     },
     {
       "date": "2027-01-07",
@@ -101,15 +74,6 @@
       "source": "sonic-ballroom.de"
     },
     {
-      "date": "2027-01-29",
-      "time": "22:00",
-      "title": "Odd Planets",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "post-punk, new wave, shoegaze, goth",
-      "source": "tsunami-club.de"
-    },
-    {
       "date": "2027-01-30",
       "time": "20:00",
       "title": "Badtime [Antwerp] / Camy Huot [Rotterdam]",
@@ -134,15 +98,6 @@
       "venue": "Kult41",
       "city": "Bonn",
       "tags": "postpunk, darkwave, goth",
-      "source": "Kult41"
-    },
-    {
-      "date": "2027-02-12",
-      "time": "19:00",
-      "title": "Lizzie and the Banshees",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "Ref: and the banshees, Ref: siouxsie",
       "source": "Kult41"
     },
     {
@@ -179,15 +134,6 @@
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "tags": "post-punk, postpunk, industrial",
-      "source": "sonic-ballroom.de"
-    },
-    {
-      "date": "2027-02-24",
-      "time": "20:00",
-      "title": "Eyesores [Harderwijk] / Kleine Scherben [Düsseldorf/Hochdahl]",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "experimental",
       "source": "sonic-ballroom.de"
     },
     {
