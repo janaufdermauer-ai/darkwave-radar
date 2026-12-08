@@ -1,11 +1,18 @@
-import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import re
 from urllib.parse import urljoin
-import requests
 from bs4 import BeautifulSoup
+import requests
 from common import (
-    HEADERS, TODAY, log, fetch_soup, clean_main_text,
-    extract_date, extract_time, extract_json_ld_meta, check_match
+    HEADERS,
+    check_match,
+    clean_main_text,
+    extract_date,
+    extract_json_ld_meta,
+    extract_time,
+    fetch_soup,
+    is_valid_event_date,
+    log,
 )
 
 PROGRAMM_URL = "https://www.blue-shell.de/programm"
@@ -19,7 +26,6 @@ MAX_WORKERS = 8
 def _collect_event_urls(session):
     urls = set()
 
-    # 1. Wix Event-Sitemap auslesen (liefert alle /events/... URLs ohne JS)
     for sm_url in SITEMAP_URLS:
         try:
             r = session.get(sm_url, headers=HEADERS, timeout=8)
@@ -36,7 +42,6 @@ def _collect_event_urls(session):
         except Exception:
             continue
 
-    # 2. Fallback: falls doch Links direkt im HTML von /programm stehen
     if not urls:
         soup = fetch_soup(PROGRAMM_URL)
         if soup:
@@ -55,7 +60,8 @@ def _fetch_event_detail(session, url):
         r = session.get(url, headers=HEADERS, timeout=6)
         r.raise_for_status()
         r.encoding = "utf-8"
-        sub_soup = BeautifulSoup(r.text, "html.parser")
+        raw_html = r.text
+        sub_soup = BeautifulSoup(raw_html, "html.parser")
     except Exception:
         return None
 
@@ -68,8 +74,11 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    date = ld_date or extract_date(full_text)
-    if date and date < TODAY:
+    iso_m = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})', raw_html)
+    iso_date = iso_m.group(1) if iso_m else ""
+
+    date = ld_date or iso_date or extract_date(full_text)
+    if not is_valid_event_date(date):
         return None
 
     time_str = ld_time or extract_time(full_text)
@@ -77,9 +86,8 @@ def _fetch_event_detail(session, url):
     if not matched:
         return None
 
-    display_date = date or "????-??-??"
     return {
-        "date": display_date,
+        "date": date,
         "time": time_str,
         "title": title,
         "venue": "Blue Shell",
