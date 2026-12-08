@@ -1,29 +1,49 @@
 import re
 import time
 from urllib.parse import urljoin
+import cloudscraper
 from bs4 import BeautifulSoup
 from common import (
-    TODAY, log, fetch_soup, clean_main_text,
+    TODAY, log, clean_main_text,
     extract_date, extract_time, extract_json_ld_meta, check_match
 )
 
 URL = "https://www.regioactive.de/location/bonn/namenlos-lJmncPFdnK"
 
 
+def create_scraper():
+    return cloudscraper.create_scraper(
+        browser={"browser": "chrome", "platform": "windows", "desktop": True}
+    )
+
+
+def fetch_html(scraper, url, timeout=15):
+    try:
+        r = scraper.get(url, timeout=timeout)
+        if r.status_code == 200 and len(r.text) > 500:
+            r.encoding = "utf-8"
+            return r.text
+        log(f"  [Warnung] Status {r.status_code} bei {url}")
+    except Exception as e:
+        log(f"  [Fehler] {url}: {e}")
+    return ""
+
+
 def scrape():
     log(f"\n=== NAMENLOS / REGIOACTIVE ({URL}) ===")
-    soup = fetch_soup(URL)
-    if not soup:
+    scraper = create_scraper()
+    raw = fetch_html(scraper, URL)
+    if not raw:
         return []
 
-    body_copy = BeautifulSoup(str(soup), "html.parser")
-    for tag in body_copy(["nav", "header", "footer"]):
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup(["nav", "header", "footer"]):
         tag.decompose()
 
     event_links = []
     seen_urls = set()
 
-    for a in body_copy.find_all("a", href=True):
+    for a in soup.find_all("a", href=True):
         full_url = urljoin(URL, a["href"]).split("#")[0].split("?")[0]
         if "regioactive.de/" not in full_url:
             continue
@@ -41,10 +61,11 @@ def scrape():
     results = []
 
     for url, snippet in event_links:
-        sub_soup = fetch_soup(url, timeout=10)
-        if not sub_soup:
+        sub_raw = fetch_html(scraper, url, timeout=12)
+        if not sub_raw:
             continue
 
+        sub_soup = BeautifulSoup(sub_raw, "html.parser")
         full_text = clean_main_text(sub_soup)
         ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
         h1 = sub_soup.find("h1") or sub_soup.find("h2")
@@ -74,6 +95,6 @@ def scrape():
             "tags": ", ".join(hits[:4]),
             "source": "Regioactive",
         })
-        time.sleep(0.25)
+        time.sleep(0.3)
 
     return results
