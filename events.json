@@ -1,32 +1,14 @@
 {
-  "updated_at": "08.12.2026, 17:53 Uhr",
+  "updated_at": "08.12.2026, 18:16 Uhr",
   "events": [
-    {
-      "date": "2026-12-11",
-      "time": "21:00",
-      "title": "Glitter Funk",
-      "venue": "Namenlos",
-      "city": "Bonn",
-      "tags": "80s",
-      "source": "Qrush"
-    },
     {
       "date": "2026-12-12",
       "time": "19:00",
       "title": "The Moobies + Keine Faxxen",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "post-punk, indie, alternative",
+      "tags": "post-punk",
       "source": "Kult41"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "19:00",
-      "title": "1MEGA ‧ BOELL ‧ YOGA HILFT",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "indie",
-      "source": "blue-shell.de"
     },
     {
       "date": "2026-12-12",
@@ -34,26 +16,8 @@
       "title": "Just Like Heaven",
       "venue": "Namenlos",
       "city": "Bonn",
-      "tags": "postpunk, wave, goth, gothic",
+      "tags": "postpunk, goth, gothic, just like heaven",
       "source": "Qrush"
-    },
-    {
-      "date": "2026-12-18",
-      "time": "21:00",
-      "title": "DJ Rinc & DJ Slim: Back to Back - Vinyl Bash",
-      "venue": "Namenlos",
-      "city": "Bonn",
-      "tags": "indie, alternative, garage",
-      "source": "Qrush"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "19:12",
-      "title": "HALLER Sa. 19.12.2026 Einlass 19 Uhr, Beginn 20 Uhr Vvk 30  + Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "indie",
-      "source": "gebaeude9.de"
     },
     {
       "date": "2026-12-19",
@@ -61,7 +25,7 @@
       "title": "DEVOTIONAL Depeche Mode Special",
       "venue": "Namenlos",
       "city": "Bonn",
-      "tags": "dark wave, new wave, wave, ebm",
+      "tags": "dark wave, new wave, ebm",
       "source": "Qrush"
     },
     {
@@ -70,43 +34,16 @@
       "title": "Gothic Tumult",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "postpunk, dark wave, wave, goth",
+      "tags": "postpunk, dark wave, goth, ebm",
       "source": "Kult41"
-    },
-    {
-      "date": "2027-01-09",
-      "time": "19:00",
-      "title": "KULT NACHT BONN 2027 – präsentiert von TAKTART",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "alternative",
-      "source": "Kult41"
-    },
-    {
-      "date": "2027-01-22",
-      "time": "19:00",
-      "title": "Area South (Alternative-Metal/Bonn) + Small Strides (Alternative-Rock/Düsseldorf)",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "indie, alternative",
-      "source": "Kult41"
-    },
-    {
-      "date": "2027-01-22",
-      "time": "22:01",
-      "title": "SLOW PULP Fr. 22.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 26  + Gebühren (nur bei ticket",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "wave, indie",
-      "source": "gebaeude9.de"
     },
     {
       "date": "2027-01-23",
-      "time": "23:01",
-      "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22  + Gebühre",
+      "time": "19:00",
+      "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
       "venue": "Gebäude 9",
       "city": "Köln",
-      "tags": "post-punk, ebm, industrial, minimal synth",
+      "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de"
     },
     {
@@ -115,62 +52,17 @@
       "title": "Gothic Tumult",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "postpunk, darkwave, goth, gothic",
+      "tags": "postpunk, darkwave, goth",
       "source": "Kult41"
     },
     {
-      "date": "2027-02-10",
-      "time": "10:02",
-      "title": "ONE STEP CLOSER Mi. 10.02.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 29,20  inkl. Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "alternative",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-02-15",
-      "time": "15:02",
-      "title": "MC WINDHUND Mo. 15.02.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28  + Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "indie, alternative",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-02-17",
-      "time": "17:02",
-      "title": "SEAFRET Celebrating 10 years of 'Tell Me Its Real' Mi. 17.02.2027 Einlass 19 Uhr, Beginn",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "indie",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-02-25",
-      "time": "22:10",
-      "title": "OCEAN GROVE Do. 25.02.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28  + Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "alternative",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-03-21",
-      "time": "21:03",
-      "title": "MALLORY KNOX So. 21.03.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 29  + Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "alternative",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-03-25",
-      "time": "--:--",
-      "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "alternative",
-      "source": "gebaeude9.de"
+      "date": "2027-02-12",
+      "time": "19:00",
+      "title": "Lizzie and the Banshees",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "Ref: and the banshees, Ref: siouxsie",
+      "source": "Kult41"
     },
     {
       "date": "2027-04-01",
@@ -178,43 +70,7 @@
       "title": "Gothic Tumult",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "post-punk, darkwave, new wave, wave",
-      "source": "Kult41"
-    },
-    {
-      "date": "2027-04-03",
-      "time": "03:04",
-      "title": "CHARLOTTE SANDS Sa. 03.04.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28  + Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "alternative",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-04-14",
-      "time": "14:04",
-      "title": "SAY YES DOG Soft Error Tour 2027 Mi. 14.04.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 27  + G",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "indie",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-04-18",
-      "time": "18:04",
-      "title": "WREST So. 18.04.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 29,95  inkl. Gebühren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "indie",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-05-03",
-      "time": "20:00",
-      "title": "Gyogun Rend’s",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "garage",
+      "tags": "post-punk, darkwave, new wave, goth",
       "source": "Kult41"
     },
     {
@@ -223,7 +79,7 @@
       "title": "JOSEPH BOYS + ILLEGALE FARBEN",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "post-punk, indie",
+      "tags": "post-punk",
       "source": "Kult41"
     }
   ]
