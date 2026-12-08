@@ -27,18 +27,17 @@ MONTHS_DE = {
 }
 
 _MONTH_PAT = "|".join(MONTHS_DE.keys())
-_EVENT_START_RE = re.compile(
+_SINGLE_LINE_DATE_RE = re.compile(
     rf"^(\d{{1,2}})\.\s*({_MONTH_PAT})\.?(?:\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\w*)?$",
     flags=re.IGNORECASE,
 )
+_DAY_ONLY_RE = re.compile(r"^(\d{1,2})\.$")
+_MONTH_ONLY_RE = re.compile(rf"^({_MONTH_PAT})\.?$", flags=re.IGNORECASE)
+_WEEKDAY_ONLY_RE = re.compile(r"^(?:Mo|Di|Mi|Do|Fr|Sa|So)$", flags=re.IGNORECASE)
 
 
-def _parse_asimmetric_date(line):
-    m = _EVENT_START_RE.match(line.strip())
-    if not m:
-        return ""
-    day = int(m.group(1))
-    month = MONTHS_DE[m.group(2).lower()]
+def _build_iso_date(day, month_str):
+    month = MONTHS_DE[month_str.lower()]
     year = NOW.year
     if month < NOW.month - 2:
         year += 1
@@ -51,7 +50,8 @@ def _parse_asimmetric_date(line):
 
 def _extract_title(body_lines):
     for ln in body_lines:
-        # Uhrzeit-/Kategoriezeile ("20:00 Uhr", "17:00 Uhr KONZERT", "21:00 Uhr DJ") überspringen
+        if _WEEKDAY_ONLY_RE.match(ln):
+            continue
         if re.match(r"^\d{1,2}:\d{2}\s*Uhr\b", ln, re.I):
             continue
         if ln.startswith("Details anzeigen zu "):
@@ -74,39 +74,60 @@ def scrape():
         if " ".join(ln.split())
     ]
 
-    # Event-Blöcke exakt an Datumszeilen ("21. Dez Mo") schneiden, Footer abschneiden
+    # Event-Blöcke an einzeiligen ("21. Dez") ODER zweizeiligen ("21." + "Dez") Datumsangaben schneiden
     blocks = []
-    current = []
-    for line in raw_lines:
-        if _EVENT_START_RE.match(line):
-            if current:
-                blocks.append(current)
-            current = [line]
-        elif current:
-            if line.startswith("Konzertanfragen:") or line.startswith("ASIMMETRIC BAR"):
-                blocks.append(current)
-                current = []
-                break
-            current.append(line)
-    if current:
-        blocks.append(current)
+    current_date = ""
+    current_lines = []
+    i = 0
+
+    while i < len(raw_lines):
+        line = raw_lines[i]
+
+        if line.startswith("Konzertanfragen:") or line.startswith("ASIMMETRIC BAR"):
+            if current_date and current_lines:
+                blocks.append((current_date, current_lines))
+            break
+
+        m_single = _SINGLE_LINE_DATE_RE.match(line)
+        m_day = _DAY_ONLY_RE.match(line)
+        m_month = _MONTH_ONLY_RE.match(raw_lines[i + 1]) if (m_day and i + 1 < len(raw_lines)) else None
+
+        if m_single:
+            if current_date and current_lines:
+                blocks.append((current_date, current_lines))
+            current_date = _build_iso_date(int(m_single.group(1)), m_single.group(2))
+            current_lines = []
+            i += 1
+            continue
+
+        if m_day and m_month:
+            if current_date and current_lines:
+                blocks.append((current_date, current_lines))
+            current_date = _build_iso_date(int(m_day.group(1)), m_month.group(1))
+            current_lines = []
+            i += 2
+            continue
+
+        if current_date:
+            current_lines.append(line)
+        i += 1
+
+    if current_date and current_lines:
+        blocks.append((current_date, current_lines))
 
     results = []
     seen = set()
 
-    for lines in blocks:
-        date_str = _parse_asimmetric_date(lines[0])
-        if not date_str:
-            continue
-
+    for date_str, lines in blocks:
         body_lines = [
-            ln for ln in lines[1:]
-            if not ln.startswith("Details anzeigen zu ")
+            ln for ln in lines
+            if not _WEEKDAY_ONLY_RE.match(ln)
+            and not ln.startswith("Details anzeigen zu ")
             and "Kalenderdatei herunterladen" not in ln
             and "Google Kalender" not in ln
         ]
 
-        title = _extract_title(lines[1:])
+        title = _extract_title(lines)
         if not title or any(w in title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
             continue
 
