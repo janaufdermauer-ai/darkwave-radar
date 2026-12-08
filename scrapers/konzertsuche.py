@@ -19,9 +19,10 @@ from common import (
 )
 
 BASE_URL = "https://www.konzertsuche.de"
-REQUEST_DELAY = (2.2, 3.2)
+REQUEST_DELAY = (1.8, 2.6)
+MAX_NEW_PER_RUN = 35  # Begrenzt Kaltstart-Läufe auf ~90s; Rest folgt im nächsten Lauf aus Cache
 CACHE_PATH = Path("cache/konzertsuche_checked.json")
-CACHE_TTL_SECONDS = 14 * 86400  # Bereits geprüfte URLs 14 Tage merken
+CACHE_TTL_SECONDS = 14 * 86400
 
 TARGETS = [
     ("https://www.konzertsuche.de/koeln/die-kantine", "Die Kantine", "Köln"),
@@ -31,7 +32,6 @@ TARGETS = [
     ("https://www.konzertsuche.de/koeln/club-bahnhof-ehrenfeld", "Club Bahnhof Ehrenfeld", "Köln"),
 ]
 
-# Zusätzliche schnelle Slug-/Titel-Ausschlüsse vor dem Detail-Request
 PREFILTER_SKIP = (
     "soul-weekender", "soul weekender", "funk", "hip-hop", "hiphop", "rap",
     "brass", "jazz", "comedy", "poetry-slam", "poetry slam", "kabarett",
@@ -81,13 +81,13 @@ def _save_cache(cache):
         log(f"  [Konzertsuche Cache-Warnung] {e}")
 
 
-def _polite_get_soup(url, timeout=12, retries=3):
+def _polite_get_soup(url, timeout=12, retries=2):
     for attempt in range(retries + 1):
         time.sleep(random.uniform(*REQUEST_DELAY))
         try:
             r = _SESSION.get(url, timeout=timeout)
             if r.status_code == 429:
-                wait = int(r.headers.get("Retry-After", 30 + attempt * 20))
+                wait = int(r.headers.get("Retry-After", 25))
                 log(f"  [Konzertsuche] 429 Rate-Limit bei {url} – pausiere {wait}s...")
                 time.sleep(wait)
                 continue
@@ -99,7 +99,7 @@ def _polite_get_soup(url, timeout=12, retries=3):
         except Exception as e:
             log(f"  [Konzertsuche Fehler] {url}: {e}")
             if attempt < retries:
-                time.sleep(4)
+                time.sleep(3)
     return None
 
 
@@ -125,7 +125,7 @@ def _collect_konzert_candidates(soup):
     main = soup.find("main") or soup
 
     for a in main.find_all("a", href=True):
-        if a.find_parent(attrs={"data-placement": ["event-recommend", "event-history"]}):
+        if a.find_parent(attrs={"data-placement": ["event-recommend", "event-history", "sold-out-timeline"]}):
             continue
         href = a["href"].strip()
         if "/konzert/" not in href:
@@ -236,7 +236,6 @@ def scrape():
     seen = set()
     to_fetch = []
 
-    # Bereits gecachte Treffer direkt übernehmen, bekannte Nicht-Treffer überspringen
     for k_url, preview, venue_name, city_name in all_targets:
         cached = cache.get(k_url)
         if cached:
@@ -249,14 +248,23 @@ def scrape():
             continue
         to_fetch.append((k_url, preview, venue_name, city_name))
 
-    log(f"  [Konzertsuche] {len(all_targets)} Links gesamt | {len(results)} aus Cache | {len(to_fetch)} neu zu prüfen...")
+    batch = to_fetch[:MAX_NEW_PER_RUN]
+    log(
+        f"  [Konzertsuche] {len(all_targets)} Links | {len(results)} aus Cache | "
+        f"prüfe {len(batch)} von {len(to_fetch)} neuen..."
+    )
 
-    for k_url, preview, venue_name, city_name in to_fetch:
+    consecutive_errors = 0
+    for k_url, preview, venue_name, city_name in batch:
         ev = _parse_konzert_detail(k_url, preview, venue_name, city_name)
         if ev == "ERROR":
-            # Bei temporärem Fehler (z. B. 429) nicht negativ cachen, damit nächster Lauf es erneut versucht
+            consecutive_errors += 1
+            if consecutive_errors >= 3:
+                log("  [Konzertsuche] Mehrfach 429 – beende Batch sauber, Rest folgt im nächsten Lauf.")
+                break
             continue
 
+        consecutive_errors = 0
         cache[k_url] = {"ts": time.time(), "event": ev}
         _save_cache(cache)
 
