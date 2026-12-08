@@ -9,8 +9,8 @@ HEADERS = {
 }
 
 KEYWORDS = [
-    "post-punk", "postpunk", "post punk",
-    "darkwave", "dark wave", "coldwave", "cold wave",
+    "post-punk", "postpunk", "post punk", "avantgarde", "avantgarde", "avant-garde", "dark folk", "experimental",
+    "darkwave", "dark wave", "coldwave", "cold wave", "drone",
     "new wave", "minimal synth",
     "synth-punk", "synthpunk", "synthwave",
     "shoegaze", "goth", "gothic", "batcave",
@@ -61,7 +61,7 @@ CORE_SCENE_TERMS = {
     "just like heaven",
 }
 
-WEAK_ONLY_TERMS = {"noise", "new wave", "experimental", "drone"}
+WEAK_ONLY_TERMS = {"new wave, "noise",}
 
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
