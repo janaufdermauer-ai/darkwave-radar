@@ -13,6 +13,13 @@ from common import (
 )
 
 BASE_URL = "https://www.konzertsuche.de"
+MAX_WORKERS = 5
+
+TARGETS = [
+    ("https://www.konzertsuche.de/koeln/die-kantine", "Die Kantine", "Köln"),
+    ("https://www.konzertsuche.de/koeln/yard-club", "Yard Club (Kantine)", "Köln"),
+    ("https://www.konzertsuche.de/koeln/em-druegge-pitter", "Em Drügge Pitter", "Köln"),
+]
 
 _MONTH_MAP = {
     "januar": "01", "jan": "01",
@@ -66,25 +73,6 @@ def _collect_konzert_links(soup):
     return links
 
 
-def _extract_city(info_text, url, default_city):
-    combined = f"{info_text} {url}".lower()
-    for city_name, needles in (
-        ("Köln", ("köln", "koeln")),
-        ("Bonn", ("bonn",)),
-        ("Düsseldorf", ("düsseldorf", "duesseldorf")),
-        ("Oberhausen", ("oberhausen",)),
-        ("Bochum", ("bochum",)),
-        ("Dortmund", ("dortmund",)),
-        ("Essen", ("essen",)),
-        ("Münster", ("münster", "muenster")),
-        ("Wuppertal", ("wuppertal",)),
-        ("Aachen", ("aachen",)),
-    ):
-        if any(n in combined for n in needles):
-            return city_name
-    return default_city
-
-
 def _parse_konzert_detail(url, default_venue, default_city):
     soup = fetch_soup(url, timeout=10)
     if not soup:
@@ -94,6 +82,9 @@ def _parse_konzert_detail(url, default_venue, default_city):
     info_box = soup.find(attrs={"data-placement": "event-info"})
     info_text = " ".join(info_box.get_text(" ", strip=True).split()) if info_box else ""
     main_text = clean_main_text(soup)
+
+    if info_text and default_city.lower() not in info_text.lower() and "koeln" not in info_text.lower():
+        return None
 
     date_str = (
         json_date
@@ -132,7 +123,6 @@ def _parse_konzert_detail(url, default_venue, default_city):
 
     time_str = json_time if (json_time and json_time != "--:--") else extract_time(info_text or main_text)
     venue = "Yard Club (Kantine)" if "yard club" in f"{info_text}\n{url}".lower() else default_venue
-    city = _extract_city(info_text, url, default_city)
     tags_str = ", ".join(dict.fromkeys(hits))[:120]
 
     return {
@@ -140,22 +130,19 @@ def _parse_konzert_detail(url, default_venue, default_city):
         "time": time_str,
         "title": title[:160],
         "venue": venue,
-        "city": city,
+        "city": default_city,
         "tags": tags_str,
         "source": "konzertsuche.de",
         "url": url,
     }
 
 
-def scrape_konzertsuche_targets(targets, header_title, prefix="KS", max_workers=5):
-    """
-    targets: Liste aus (page_url, default_venue, default_city)
-    """
-    log(f"\n=== {header_title} (konzertsuche.de) ===")
+def scrape():
+    log("\n=== KONZERTSUCHE.DE (Kantine / Yard Club / Em Drügge Pitter) ===")
     all_targets = []
     seen_urls = set()
 
-    for page_url, venue_name, city_name in targets:
+    for page_url, venue_name, city_name in TARGETS:
         soup = fetch_soup(page_url, timeout=12)
         if not soup:
             continue
@@ -165,14 +152,14 @@ def scrape_konzertsuche_targets(targets, header_title, prefix="KS", max_workers=
                 all_targets.append((k_url, venue_name, city_name))
 
     if not all_targets:
-        log(f"  [{prefix}] Keine /konzert/-Links gefunden.")
+        log("  [Konzertsuche] Keine /konzert/-Links gefunden.")
         return []
 
-    log(f"  [{prefix}] {len(all_targets)} Konzert-Seiten gefunden, prüfe Details...")
+    log(f"  [Konzertsuche] {len(all_targets)} Konzert-Seiten gefunden, prüfe Details...")
     results = []
     seen = set()
 
-    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futures = [ex.submit(_parse_konzert_detail, u, v, c) for u, v, c in all_targets]
         for fut in as_completed(futures):
             ev = fut.result()
@@ -182,7 +169,7 @@ def scrape_konzertsuche_targets(targets, header_title, prefix="KS", max_workers=
             if key in seen:
                 continue
             seen.add(key)
-            log(f"  [{prefix}] {ev['date']} | {ev['title']} ({ev['venue']}, {ev['city']}) -> TREFFER ({ev['tags']})")
+            log(f"  [Konzertsuche] {ev['date']} | {ev['title']} ({ev['venue']}) -> TREFFER ({ev['tags']})")
             results.append(ev)
 
     results.sort(key=lambda x: (x["date"], x["time"]))
