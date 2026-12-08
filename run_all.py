@@ -1,11 +1,11 @@
 from common import log, save_events_json
-from scrapers import bonn_kult41, bonn_namenlos, bonn_rpz, alte_vhs
+from scrapers import bonn_kult41, bonn_namenlos, bonn_rpz, bonn_alte_vhs
 
 SCRAPERS = [
     bonn_kult41.scrape,
     bonn_namenlos.scrape,
     bonn_rpz.scrape,
-    alte_vhs.scrape
+    bonn_alte_vhs.scrape
 ]
 
 
