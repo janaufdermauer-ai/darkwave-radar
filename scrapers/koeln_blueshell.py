@@ -1,248 +1,244 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+import json
 import re
-import time
 from urllib.parse import urljoin
-from bs4 import BeautifulSoup
 import requests
+from bs4 import BeautifulSoup
 from common import (
     HEADERS,
-    NOW,
     check_match,
-    clean_main_text,
     extract_date,
-    extract_json_ld_meta,
     extract_time,
-    fetch_soup,
     is_valid_event_date,
     log,
 )
 
-PROGRAMM_URL = "https://www.blue-shell.de/programm"
-SITEMAP_INDEX_URLS = [
-    "https://www.blue-shell.de/sitemap.xml",
-    "https://www.blue-shell.de/event-pages-sitemap.xml",
-]
-MAX_WORKERS = 4
+URL = "https://www.blue-shell.de/programm"
 
-MONTHS_MAP = {
-    "januar": 1, "january": 1, "jan": 1,
-    "februar": 2, "february": 2, "feb": 2,
-    "märz": 3, "maerz": 3, "march": 3, "mär": 3, "mrz": 3, "mar": 3,
-    "april": 4, "apr": 4,
-    "mai": 5, "may": 5,
-    "juni": 6, "june": 6, "jun": 6,
-    "juli": 7, "july": 7, "jul": 7,
-    "august": 8, "aug": 8,
-    "september": 9, "sept": 9, "sep": 9,
-    "oktober": 10, "october": 10, "okt": 10, "oct": 10,
-    "november": 11, "nov": 11,
-    "dezember": 12, "december": 12, "dez": 12, "dec": 12,
+_MONTHS = {
+    "jan": "01", "januar": "01",
+    "feb": "02", "februar": "02",
+    "mär": "03", "maerz": "03", "märz": "03",
+    "apr": "04", "april": "04",
+    "mai": "05",
+    "jun": "06", "juni": "06",
+    "jul": "07", "juli": "07",
+    "aug": "08", "august": "08",
+    "sep": "09", "sept": "09", "september": "09",
+    "okt": "10", "oktober": "10",
+    "nov": "11", "november": "11",
+    "dez": "12", "dezember": "12",
 }
 
+# Erkennt z. B. "10. Dez. 2026, 19:00"
+_WIX_DATE_RE = re.compile(
+    r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.?\s*(20\d{2})(?:,\s*(\d{1,2}:\d{2}))?",
+    re.I,
+)
 
-def _parse_full_date_string(raw_str):
-    if not raw_str:
-        return "", "--:--"
-
-    cleaned = re.sub(r"\s+", " ", raw_str).strip()
-    date_str = extract_date(cleaned)
-    time_str = extract_time(cleaned)
-
-    if not date_str:
-        month_pat = "|".join(MONTHS_MAP.keys())
-        low = cleaned.lower()
-        m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", low)
-        if m1:
-            day = int(m1.group(1))
-            month = MONTHS_MAP[m1.group(2)]
-            year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
-            try:
-                date_str = datetime(year, month, day).strftime("%Y-%m-%d")
-            except ValueError:
-                date_str = ""
-        else:
-            m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", low)
-            if m2:
-                month = MONTHS_MAP[m2.group(1)]
-                day = int(m2.group(2))
-                year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
-                try:
-                    date_str = datetime(year, month, day).strftime("%Y-%m-%d")
-                except ValueError:
-                    date_str = ""
-
-    return date_str, time_str
+# Erkennt Zeilen in der VORSCHAU wie "31.01. LEGENDARY PINK DODS" oder "13.03. THE ODES/TED MILTON (Blurt)"
+_PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
 
 
-def _extract_rescheduled_date(title_text):
-    m = re.search(r"verlegt\s+auf\s+(?:den\s+)?([^\)\n]+)", title_text, flags=re.IGNORECASE)
-    if not m:
-        return ""
-    resched_date, _ = _parse_full_date_string(m.group(1))
-    return resched_date
-
-
-def _clean_title(raw_title):
-    t = raw_title.replace("\ufffd", "")
-    t = re.sub(
-        r"\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?\s+\d{1,2}\.\d{1,2}\.\d{2,4}\b.*$",
-        "",
-        t,
-        flags=re.IGNORECASE,
-    )
-    t = re.sub(r"\s+Einlass\s+\d{1,2}(?::\d{2})?\s*Uhr.*$", "", t, flags=re.IGNORECASE)
-    t = re.sub(r"\s+", " ", t).strip(" -–—|")
-    return t
-
-
-def _collect_event_urls(session):
-    urls = set()
-    xml_queue = list(SITEMAP_INDEX_URLS)
-    visited_xml = set()
-
-    while xml_queue:
-        sm_url = xml_queue.pop(0)
-        if sm_url in visited_xml:
+def _parse_json_ld(soup):
+    found = []
+    for sc in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        raw = (sc.string or "").strip()
+        if not raw:
             continue
-        visited_xml.add(sm_url)
-
         try:
-            r = session.get(sm_url, headers=HEADERS, timeout=10)
-            if r.status_code != 200:
-                continue
-
-            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
-                clean = loc.split("#")[0].split("?")[0].rstrip("/")
-                if clean.endswith(".xml") and "event" in clean.lower():
-                    xml_queue.append(clean)
-                elif "blue-shell.de/events/" in clean:
-                    slug = clean.split("/events/")[-1]
-                    if slug and "/" not in slug:
-                        urls.add(clean)
+            data = json.loads(raw)
         except Exception:
             continue
 
-    if not urls:
-        soup = fetch_soup(PROGRAMM_URL)
-        if soup:
-            for a in soup.find_all("a", href=True):
-                clean = urljoin(PROGRAMM_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-                if "blue-shell.de/events/" in clean:
-                    slug = clean.split("/events/")[-1]
-                    if slug and "/" not in slug:
-                        urls.add(clean)
-
-    return sorted(urls)
-
-
-def _fetch_event_detail(session, url):
-    is_target = "this-eternal-decay" in url.lower()
-    html_text = ""
-    last_status = 0
-
-    for attempt in range(3):
-        try:
-            r = session.get(url, headers=HEADERS, timeout=8)
-            last_status = r.status_code
-            if r.status_code == 429:
-                time.sleep(1.5 * (attempt + 1))
+        stack = data if isinstance(data, list) else [data]
+        while stack:
+            node = stack.pop(0)
+            if isinstance(node, list):
+                stack.extend(node)
                 continue
-            r.raise_for_status()
-            r.encoding = "utf-8"
-            html_text = r.text
-            time.sleep(0.08)
+            if not isinstance(node, dict):
+                continue
+            if "@graph" in node:
+                g = node["@graph"]
+                stack.extend(g if isinstance(g, list) else [g])
+
+            if "Event" not in str(node.get("@type", "")):
+                continue
+
+            title = " ".join(str(node.get("name", "")).split())
+            start = str(node.get("startDate", ""))
+            date_str = extract_date(start)
+            if not title or not is_valid_event_date(date_str):
+                continue
+
+            desc = " ".join(str(node.get("description", "")).split())
+            ev_url = urljoin(URL, str(node.get("url", "")).strip()) if node.get("url") else URL
+            matched, hits = check_match(f"{title}\n{desc}")
+            if not matched:
+                continue
+
+            found.append({
+                "date": date_str,
+                "time": extract_time(start),
+                "title": title[:160],
+                "venue": "Blue Shell",
+                "city": "Köln",
+                "tags": ", ".join(dict.fromkeys(hits))[:120],
+                "source": "blue-shell.de",
+                "url": ev_url,
+            })
+    return found
+
+
+def _parse_wix_cards(soup):
+    """Parst die Wix-Events-Karten im oberen Programm-Block."""
+    found = []
+    # Wix Events nutzt [data-hook="events-card"] oder li-Items mit /event-details/
+    cards = soup.select('[data-hook="events-card"], li[data-hook*="event"]')
+    if not cards:
+        # Fallback: Eltern-Container rund um /event-details/-Links
+        seen_parents = set()
+        for a in soup.select('a[href*="/event-details/"]'):
+            box = a.find_parent(["li", "article", "section"]) or a.parent
+            if box and id(box) not in seen_parents:
+                seen_parents.add(id(box))
+                cards.append(box)
+
+    for card in cards:
+        text = "\n".join(line.strip() for line in card.get_text("\n").splitlines() if line.strip())
+        m = _WIX_DATE_RE.search(text)
+        if not m:
+            continue
+
+        day = int(m.group(1))
+        month = _MONTHS.get(m.group(2).lower().rstrip("."))
+        year = int(m.group(3))
+        if not month or not (1 <= day <= 31):
+            continue
+        date_str = f"{year}-{month}-{day:02d}"
+        if not is_valid_event_date(date_str):
+            continue
+
+        time_str = m.group(4) or extract_time(text)
+
+        # Titel aus Link oder erstem nicht-Datums-Block
+        title_el = card.select_one('[data-hook="title"], a[href*="/event-details/"], h2, h3')
+        title = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else ""
+        if not title or title.upper() in ("DETAILS", "TEILEN"):
+            lines = [
+                ln for ln in text.splitlines()
+                if not _WIX_DATE_RE.search(ln)
+                and ln.upper() not in ("DETAILS", "TEILEN", "MEHR LADEN")
+                and not re.match(r"^(Mo|Di|Mi|Do|Fr|Sa|So)\.,", ln)
+            ]
+            title = lines[0] if lines else ""
+
+        if not title or any(w in title.lower() for w in ("verlegt auf", "abgesagt", "cancelled")):
+            continue
+
+        link_el = card.select_one('a[href*="/event-details/"]')
+        ev_url = urljoin(URL, link_el["href"].strip()) if link_el else URL
+
+        matched, hits = check_match(f"{title}\n{text}")
+        if not matched:
+            continue
+
+        found.append({
+            "date": date_str,
+            "time": time_str,
+            "title": title[:160],
+            "venue": "Blue Shell",
+            "city": "Köln",
+            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "source": "blue-shell.de",
+            "url": ev_url,
+        })
+
+    return found
+
+
+def _parse_preview_list(soup):
+    """Parst den unteren Textblock 'VORSCHAU 2026/27' (z. B. '31.01. LEGENDARY PINK DODS')."""
+    found = []
+    lines = [ln.strip() for ln in soup.get_text("\n").splitlines() if ln.strip()]
+
+    in_preview = False
+    current_year = 2026
+
+    for ln in lines:
+        if "VORSCHAU 2026/27" in ln.upper() or ln.upper() == "VORSCHAU":
+            in_preview = True
+            continue
+        if not in_preview:
+            continue
+        if ln.startswith("Bei uns im Club erhältlich") or ln.startswith("Gefördert von"):
             break
-        except Exception:
-            time.sleep(0.5)
 
-    if not html_text:
-        if is_target:
-            log(f"  [DEBUG TED] ABBRUCH: kein HTML geladen (status={last_status})")
-        return None
+        if re.fullmatch(r"20\d{2}", ln):
+            current_year = int(ln)
+            continue
 
-    sub_soup = BeautifulSoup(html_text, "html.parser")
-    full_text = clean_main_text(sub_soup)
+        m = _PREVIEW_LINE_RE.match(ln)
+        if not m:
+            continue
 
-    ricos_text = "\n".join(
-        p.get_text(" ", strip=True)
-        for p in sub_soup.find_all(attrs={"data-ricos-paragraph": True})
-    )
-    meta_text = "\n".join(
-        (m.get("content") or "").strip()
-        for m in sub_soup.find_all("meta")
-        if m.get("content")
-    )
-    ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
+        day = int(m.group(1))
+        month = int(m.group(2))
+        title = " ".join(m.group(3).split())
+        if not (1 <= day <= 31 and 1 <= month <= 12):
+            continue
 
-    h1 = sub_soup.find("h1") or sub_soup.find("h2")
-    raw_title = ld_title or (h1.get_text(" ", strip=True) if h1 else "")
-    title = _clean_title(raw_title)
+        date_str = f"{current_year}-{month:02d}-{day:02d}"
+        if not is_valid_event_date(date_str):
+            continue
 
-    hook_el = sub_soup.find(attrs={"data-hook": "event-full-date"})
-    hook_text = hook_el.get_text(" ", strip=True) if hook_el else ""
-    hook_date, hook_time = _parse_full_date_string(hook_text)
+        # Schreibfehler auf der Blue-Shell-Seite für Legendary Pink Dots beim Matching mit abdecken
+        match_blob = title
+        if "legendary pink dods" in title.lower():
+            match_blob += " Legendary Pink Dots"
 
-    resched_date = _extract_rescheduled_date(raw_title) or _extract_rescheduled_date(full_text)
-    date = resched_date or hook_date or ld_date or extract_date(full_text)
+        matched, hits = check_match(match_blob)
+        if not matched:
+            continue
 
-    searchable = f"{title}\n{ricos_text}\n{full_text}\n{meta_text}"
-    matched, hits = check_match(searchable)
-    filtered_hits = [h for h in hits if h.lower() != "noise"]
+        found.append({
+            "date": date_str,
+            "time": "",
+            "title": title[:160],
+            "venue": "Blue Shell",
+            "city": "Köln",
+            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "source": "blue-shell.de",
+            "url": URL,
+        })
 
-    if is_target:
-        log(
-            f"  [DEBUG TED] status={last_status} len={len(html_text)} | "
-            f"title={title!r} | hook={hook_text!r} -> date={date!r} (valid={is_valid_event_date(date)}) | "
-            f"ricos={ricos_text[:150]!r} | hits={filtered_hits}"
-        )
-
-    if not title or len(title) < 2:
-        return None
-    if any(w in raw_title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
-        return None
-    if not is_valid_event_date(date):
-        return None
-    if not matched or not filtered_hits:
-        return None
-
-    time_str = hook_time if (hook_time and hook_time != "--:--") else (
-        ld_time if (ld_time and ld_time != "--:--") else extract_time(searchable)
-    )
-
-    return {
-        "date": date,
-        "time": time_str,
-        "title": title,
-        "venue": "Blue Shell",
-        "city": "Köln",
-        "tags": ", ".join(filtered_hits[:4]),
-        "source": "blue-shell.de",
-        "_hits_preview": ", ".join(filtered_hits[:3]),
-    }
+    return found
 
 
 def scrape():
-    log(f"\n=== BLUE SHELL KÖLN ({PROGRAMM_URL}) ===")
-    results = []
-
-    with requests.Session() as session:
-        event_urls = _collect_event_urls(session)
-        log(f"Gefundene Event-Seiten (Blue Shell): {len(event_urls)}")
-        if not event_urls:
+    log("\n=== BLUE SHELL KÖLN (blue-shell.de) ===")
+    try:
+        r = requests.get(URL, headers=HEADERS, timeout=15)
+        if not r.ok:
+            log(f"  [Blue Shell] HTTP {r.status_code} bei {URL}")
             return []
+        r.encoding = "utf-8"
+    except Exception as e:
+        log(f"  [Blue Shell Fehler] {e}")
+        return []
 
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-            futures = [
-                executor.submit(_fetch_event_detail, session, url)
-                for url in event_urls
-            ]
-            for future in as_completed(futures):
-                item = future.result()
-                if item:
-                    preview = item.pop("_hits_preview", "")
-                    log(f"  [Blue Shell] {item['date']} | {item['title']} -> TREFFER ({preview})")
-                    results.append(item)
+    soup = BeautifulSoup(r.text, "html.parser")
+    items = (_parse_json_ld(soup) or _parse_wix_cards(soup)) + _parse_preview_list(soup)
+
+    results = []
+    seen = set()
+    for ev in items:
+        key = (ev["date"], ev["title"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        log(f"  [Blue Shell] {ev['date']} | {ev['title']} -> TREFFER ({ev['tags']})")
+        results.append(ev)
 
     results.sort(key=lambda x: (x["date"], x["time"]))
     return results
