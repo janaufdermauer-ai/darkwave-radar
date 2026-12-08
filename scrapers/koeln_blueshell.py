@@ -77,7 +77,7 @@ def _fetch_event_detail(session, url):
     iso_m = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})', raw_html)
     iso_date = iso_m.group(1) if iso_m else ""
 
-    date = ld_date or iso_date or extract_date(full_text)
+    date = ld_date or iso_date or extract_date(full_text) or extract_date(url)
     if not is_valid_event_date(date):
         return None
 
