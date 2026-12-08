@@ -7,7 +7,6 @@ import requests
 from common import (
     HEADERS,
     NOW,
-    TODAY,
     check_match,
     clean_main_text,
     extract_date,
@@ -23,7 +22,7 @@ SITEMAP_URLS = [
     "https://www.blue-shell.de/event-pages-sitemap.xml",
     "https://www.blue-shell.de/sitemap.xml",
 ]
-MAX_WORKERS = 8
+MAX_WORKERS = 10
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
@@ -41,51 +40,44 @@ MONTHS_MAP = {
 }
 
 
-def _fallback_date(soup, text, raw_html):
-    date = extract_date(text)
-    if date:
-        return date
+def _parse_full_date_string(raw_str):
+    """Parst z.B. '27. Feb. 2027, 19:00 – 22:30' -> ('2027-02-27', '19:00')."""
+    if not raw_str:
+        return "", "--:--"
 
-    for t in soup.find_all("time"):
-        dt_attr = (t.get("datetime") or "").strip()
-        m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})", dt_attr)
-        if m_iso:
-            return m_iso.group(1)
+    cleaned = re.sub(r"\s+", " ", raw_str).strip()
+    date_str = extract_date(cleaned)
+    time_str = extract_time(cleaned)
 
-    m_json = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})', raw_html)
-    if m_json:
-        return m_json.group(1)
+    if not date_str:
+        month_pat = "|".join(MONTHS_MAP.keys())
+        low = cleaned.lower()
+        m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", low)
+        if m1:
+            day = int(m1.group(1))
+            month = MONTHS_MAP[m1.group(2)]
+            year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
+            try:
+                date_str = datetime(year, month, day).strftime("%Y-%m-%d")
+            except ValueError:
+                date_str = ""
+        else:
+            m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", low)
+            if m2:
+                month = MONTHS_MAP[m2.group(1)]
+                day = int(m2.group(2))
+                year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
+                try:
+                    date_str = datetime(year, month, day).strftime("%Y-%m-%d")
+                except ValueError:
+                    date_str = ""
 
-    month_pat = "|".join(MONTHS_MAP.keys())
-    low = text.lower()
-
-    m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", low)
-    if m1:
-        day = int(m1.group(1))
-        month = MONTHS_MAP[m1.group(2)]
-        year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
-        try:
-            return datetime(year, month, day).strftime("%Y-%m-%d")
-        except ValueError:
-            pass
-
-    m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", low)
-    if m2:
-        month = MONTHS_MAP[m2.group(1)]
-        day = int(m2.group(2))
-        year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
-        try:
-            return datetime(year, month, day).strftime("%Y-%m-%d")
-        except ValueError:
-            pass
-
-    return ""
+    return date_str, time_str
 
 
 def _collect_event_urls(session):
     urls = set()
 
-    # 1. Wix Event-Sitemap auslesen (liefert alle /events/... URLs ohne JS)
     for sm_url in SITEMAP_URLS:
         try:
             r = session.get(sm_url, headers=HEADERS, timeout=8)
@@ -102,7 +94,6 @@ def _collect_event_urls(session):
         except Exception:
             continue
 
-    # 2. Fallback: falls doch Links direkt im HTML von /programm stehen
     if not urls:
         soup = fetch_soup(PROGRAMM_URL)
         if soup:
@@ -121,8 +112,7 @@ def _fetch_event_detail(session, url):
         r = session.get(url, headers=HEADERS, timeout=6)
         r.raise_for_status()
         r.encoding = "utf-8"
-        raw_html = r.text
-        sub_soup = BeautifulSoup(raw_html, "html.parser")
+        sub_soup = BeautifulSoup(r.text, "html.parser")
     except Exception:
         return None
 
@@ -135,15 +125,18 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    date = ld_date or _fallback_date(sub_soup, full_text, raw_html)
-    if date and date < TODAY:
-        return None
-    if date and not is_valid_event_date(date):
-        return None
-    if not date:
+    hook_el = sub_soup.find(attrs={"data-hook": "event-full-date"})
+    hook_text = hook_el.get_text(" ", strip=True) if hook_el else ""
+    hook_date, hook_time = _parse_full_date_string(hook_text)
+
+    date = ld_date or hook_date or extract_date(full_text)
+    if not is_valid_event_date(date):
         return None
 
-    time_str = ld_time or extract_time(full_text)
+    time_str = ld_time if (ld_time and ld_time != "--:--") else (
+        hook_time if (hook_time and hook_time != "--:--") else extract_time(full_text)
+    )
+
     matched, hits = check_match(f"{title}\n{full_text}")
     if not matched:
         return None
