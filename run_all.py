@@ -6,7 +6,7 @@ SCRAPERS = [
     bonn_namenlos.scrape,
     bonn_rpz.scrape,
     bonn_alte_vhs.scrape,
-    bonn_bla.scrape
+    bonn_bla.scrape,
     bonn_darkparty.scrape
 ]
 
