@@ -2,8 +2,8 @@ name: Update Events
 
 on:
   schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
+    - cron: '0 6 * * *' # Läuft automatisch jeden Morgen um 06:00 UTC (07:00/08:00 Uhr deutscher Zeit)
+  workflow_dispatch:    # Ermöglicht das manuelle Starten über den Tab "Actions"
 
 permissions:
   contents: write
@@ -11,28 +11,27 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Repository auschecken
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Python einrichten
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Pakete installieren
-        run: pip install requests beautifulsoup4
-       
-       - name: Abhängigkeiten installieren
-        run: pip install requests beautifulsoup4 playwright
-          playwright install chromium
+      - name: Abhängigkeiten installieren
+        run: |
+          pip install requests beautifulsoup4 playwright
+          playwright install --with-deps chromium
 
       - name: Scraper starten
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python run_all.py
 
-      - name: Änderungen speichern
+      - name: events.json speichern (falls geändert)
         run: |
-          git config user.name "Event Bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add events.json
-          git diff --staged --quiet || (git commit -m "Update events" && git push)
+          git diff --staged --quiet || (git commit -m "Auto-Update events.json" && git push)
