@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
+import html
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -40,21 +41,33 @@ MONTHS_MAP = {
 }
 
 
+def _extract_wix_embedded_text(soup):
+    chunks = []
+    for script in soup.find_all("script"):
+        sid = (script.get("id") or "").lower()
+        stype = (script.get("type") or "").lower()
+        if "wix-warmup-data" in sid or "ld+json" in stype:
+            raw = script.string or script.get_text() or ""
+            if raw:
+                # JSON-Escapes und HTML-Tags aus dem eingebetteten Text bereinigen
+                unescaped = html.unescape(raw.replace("\\n", " ").replace("\\/", "/"))
+                cleaned = re.sub(r"<[^>]+>", " ", unescaped)
+                chunks.append(cleaned)
+    return "\n".join(chunks)
+
+
 def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
-    # 1. <time datetime="..."> Tags prüfen (nutzt Wix Events sehr häufig)
     for t in soup.find_all("time"):
         dt_attr = (t.get("datetime") or "").strip()
         m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?", dt_attr)
         if m_iso:
             return m_iso.group(1), (m_iso.group(2) or "")
 
-    # 2. Sichtbarer Text + Meta-Tags (og:description / description)
     combined = f"{text}\n{meta_text}"
     d = extract_date(combined)
     if d:
         return d, ""
 
-    # 3. Wix JSON / State im HTML-Quelltext
     for pat in (
         r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
         r'"start"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
@@ -71,7 +84,6 @@ def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
             if parsed:
                 return parsed, ""
 
-    # 4. Deutsche & englische Monatsnamen ("19. Dezember 2026", "Dec 19, 2026", "19 Dec 2026")
     month_pat = "|".join(MONTHS_MAP.keys())
     low = combined.lower()
 
@@ -140,6 +152,7 @@ def _fetch_event_detail(session, url):
     except Exception:
         return None
 
+    wix_embedded = _extract_wix_embedded_text(sub_soup)
     full_text = clean_main_text(sub_soup)
     meta_parts = [
         (m.get("content") or "").strip()
@@ -156,18 +169,17 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    matched, hits = check_match(f"{title}\n{full_text}\n{meta_text}")
+    searchable = f"{title}\n{full_text}\n{meta_text}\n{wix_embedded}"
+    matched, hits = check_match(searchable)
     if not matched:
         return None
 
-    wix_date, wix_time = _extract_wix_date_and_time(sub_soup, full_text, meta_text, raw_html)
+    wix_date, wix_time = _extract_wix_date_and_time(sub_soup, searchable, meta_text, raw_html)
     date = ld_date or wix_date
     if not is_valid_event_date(date):
-        # Falls kein Datum gefunden wurde, im Log sichtbar machen statt still zu verschlucken
-        log(f"  [Blue Shell Debug] Treffer ohne gültiges Datum ({date or 'leer'}): {title} ({url})")
         return None
 
-    time_str = ld_time or wix_time or extract_time(f"{full_text}\n{meta_text}")
+    time_str = ld_time or wix_time or extract_time(searchable)
 
     return {
         "date": date,
