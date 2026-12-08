@@ -11,7 +11,7 @@ HEADERS = {
 KEYWORDS = [
     "post-punk", "postpunk", "post punk",
     "darkwave", "dark wave", "coldwave", "cold wave",
-    "new wave", "80s wave", "80er wave", "minimal synth",
+    "new wave", "minimal synth",
     "synth-punk", "synthpunk", "synthwave",
     "shoegaze", "goth", "gothic", "batcave",
     "ebm", "industrial", "nndw", "no wave",
@@ -20,20 +20,31 @@ KEYWORDS = [
     "just like heaven",
 ]
 
-HARD_EXCLUDE_TERMS = (
-    # Hardcore / Metal / Emo (immer raus, außer echtes Darkwave/Goth/EBM)
+BAND_WHITELIST = [
+    "and the banshees", "siouxsie",
+    "joy division", "the cure", "bauhaus", "sisters of mercy",
+    "molchat doma", "lebanon hanover", "she past away", "boy harsher",
+    "killing joke", "gang of four", "christian death",
+    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
+    "grauzone", "malaria!", "xmal deutschland",
+]
+
+# Absolute K.-o.-Begriffe: fliegen immer raus (auch wenn "post-punk" im Pressetext steht)
+STRICT_BLACKLIST = (
     "post-hardcore", "post hardcore", "melodic hardcore",
-    "metalcore", "deathcore", "screamo", "emocore",
-    # Fun- / Skate- / Ska- / Pop- / Deutschpunk
+    "metalcore", "deathcore", "screamo",
+    "take me out", "modern love", "king kong kicks",
+)
+
+# Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre dabei ist
+HARD_EXCLUDE_TERMS = (
+    "emocore",
     "pop-punk", "pop punk", "skate-punk", "skate punk",
     "ska-punk", "ska punk", "folk-punk", "folk punk",
     "deutschpunk", "oi!", "streetpunk", "hardcore punk",
     "power-pop", "power pop",
-    # Indie / Britpop / Mainstream-Partyreihen
-    "take me out", "modern love", "king kong kicks",
     "indie party", "indie-party", "indie disco", "indie-disco",
     "britpop", "80s party", "80er party", "90s party", "90er party",
-    # Sonstige Fremdgenres
     "hip-hop", "hip hop", "freestyle", "rap",
     "reggae", "rocksteady", "dancehall",
     "rockabilly", "psychobilly", "bluesrock",
@@ -50,12 +61,7 @@ CORE_SCENE_TERMS = {
     "just like heaven",
 }
 
-STRICT_BLACKLIST = (
-    "post-hardcore", "post hardcore", "melodic hardcore",
-    "metalcore", "deathcore", "screamo",
-    "take me out", "modern love", "king kong kicks",
-)
-WEAK_ONLY_TERMS = {"noise"}
+WEAK_ONLY_TERMS = {"noise", "new wave", "experimental", "drone"}
 
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
@@ -154,25 +160,26 @@ def extract_json_ld_meta(soup):
 
 def check_match(text):
     low = text.lower()
+
+    # Absolute K.-o.-Begriffe (z. B. Post-Hardcore, Metalcore, Indie-Partyreihen)
+    if any(b in low for b in STRICT_BLACKLIST):
+        return False, []
+
     kw_hits = [kw for kw in KEYWORDS if kw in low]
     band_hits = [f"Ref: {b}" for b in BAND_WHITELIST if b in low]
-    all_hits = kw_hits + band_hits
 
-    if not all_hits:
+    strong_kw_hits = [kw for kw in kw_hits if kw.lower() not in WEAK_ONLY_TERMS]
+    if not strong_kw_hits:
         return False, []
 
-    cleaned_hits = [h for h in all_hits if h.lower() not in WEAK_ONLY_TERMS]
-    if not cleaned_hits:
-        return False, []
-
-    has_core_scene = any(
-        h.lower() in CORE_SCENE_TERMS for h in cleaned_hits
-    ) or any(core in low for core in CORE_SCENE_TERMS)
+    has_core_scene = any(kw.lower() in CORE_SCENE_TERMS for kw in strong_kw_hits) or any(
+        core in low for core in CORE_SCENE_TERMS
+    )
 
     if any(bad in low for bad in HARD_EXCLUDE_TERMS) and not has_core_scene:
         return False, []
 
-    return True, cleaned_hits
+    return True, kw_hits + band_hits
 
 
 def save_events_json(events, filename="events.json"):
