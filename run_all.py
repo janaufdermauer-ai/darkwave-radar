@@ -1,10 +1,9 @@
 from common import log, save_events_json
-from scrapers import bonn_kult41, bonn_namenlos, koeln_regioactive
+from scrapers import bonn_kult41, bonn_namenlos
 
 SCRAPERS = [
     bonn_kult41.scrape,
     bonn_namenlos.scrape,
-    koeln_regioactive.scrape,
 ]
 
 
@@ -18,7 +17,7 @@ def main():
         return
 
     saved = save_events_json(all_events, "events.json")
-    log(f"\nFertig! {len(saved)} Events (Bonn & Köln) in events.json gespeichert.")
+    log(f"\nFertig! {len(saved)} Events in events.json gespeichert.")
 
 
 if __name__ == "__main__":
