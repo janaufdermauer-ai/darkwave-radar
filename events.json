@@ -1,6 +1,24 @@
 {
-  "updated_at": "08.12.2026, 16:37 Uhr",
+  "updated_at": "08.12.2026, 17:19 Uhr",
   "events": [
+    {
+      "date": "2026-12-11",
+      "time": "18:30",
+      "title": "What are you looking for?",
+      "venue": "RPZ Bonn",
+      "city": "Bonn",
+      "tags": "shoegaze",
+      "source": "RPZ Bonn"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:00",
+      "title": "What are you looking for?",
+      "venue": "RPZ Bonn",
+      "city": "Bonn",
+      "tags": "goth, gothic",
+      "source": "RPZ Bonn"
+    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -72,6 +90,15 @@
       "city": "Bonn",
       "tags": "post-punk",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-11-14",
+      "time": "06:00",
+      "title": "Disturbance presents: BLACK SQUARE und NEONNEON am 14.11.26!",
+      "venue": "Alte VHS",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "flyinghigh-bonn.org"
     }
   ]
 }
