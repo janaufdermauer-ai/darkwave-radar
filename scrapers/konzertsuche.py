@@ -1,19 +1,27 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
+from pathlib import Path
+import random
 import re
+import time
 from urllib.parse import urljoin
+import requests
+from bs4 import BeautifulSoup
 from common import (
+    HEADERS,
+    STRICT_BLACKLIST,
     check_match,
     clean_main_text,
     extract_date,
     extract_json_ld_meta,
     extract_time,
-    fetch_soup,
     is_valid_event_date,
     log,
 )
 
 BASE_URL = "https://www.konzertsuche.de"
-MAX_WORKERS = 5
+REQUEST_DELAY = (2.2, 3.2)
+CACHE_PATH = Path("cache/konzertsuche_checked.json")
+CACHE_TTL_SECONDS = 14 * 86400  # Bereits geprüfte URLs 14 Tage merken
 
 TARGETS = [
     ("https://www.konzertsuche.de/koeln/die-kantine", "Die Kantine", "Köln"),
@@ -22,6 +30,16 @@ TARGETS = [
     ("https://www.konzertsuche.de/koeln/stadtgarten", "Stadtgarten", "Köln"),
     ("https://www.konzertsuche.de/koeln/club-bahnhof-ehrenfeld", "Club Bahnhof Ehrenfeld", "Köln"),
 ]
+
+# Zusätzliche schnelle Slug-/Titel-Ausschlüsse vor dem Detail-Request
+PREFILTER_SKIP = (
+    "soul-weekender", "soul weekender", "funk", "hip-hop", "hiphop", "rap",
+    "brass", "jazz", "comedy", "poetry-slam", "poetry slam", "kabarett",
+    "karneval", "schlager", "reggea", "reggae", "afrobeat", "k-pop", "kpop",
+)
+
+_SESSION = requests.Session()
+_SESSION.headers.update(HEADERS)
 
 _MONTH_MAP = {
     "januar": "01", "jan": "01",
@@ -41,6 +59,50 @@ _MONTH_MAP = {
 _SLUG_DATE_RE = re.compile(r"-(\d{1,2})-([a-zäöüß]+)(?:-(\d{4}))?$", re.I)
 
 
+def _load_cache():
+    if not CACHE_PATH.exists():
+        return {}
+    try:
+        data = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        now = time.time()
+        return {
+            k: v for k, v in data.items()
+            if isinstance(v, dict) and (now - v.get("ts", 0)) < CACHE_TTL_SECONDS
+        }
+    except Exception:
+        return {}
+
+
+def _save_cache(cache):
+    try:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:
+        log(f"  [Konzertsuche Cache-Warnung] {e}")
+
+
+def _polite_get_soup(url, timeout=12, retries=3):
+    for attempt in range(retries + 1):
+        time.sleep(random.uniform(*REQUEST_DELAY))
+        try:
+            r = _SESSION.get(url, timeout=timeout)
+            if r.status_code == 429:
+                wait = int(r.headers.get("Retry-After", 30 + attempt * 20))
+                log(f"  [Konzertsuche] 429 Rate-Limit bei {url} – pausiere {wait}s...")
+                time.sleep(wait)
+                continue
+            if not r.ok:
+                log(f"  [Konzertsuche] HTTP {r.status_code} bei {url}")
+                return None
+            r.encoding = "utf-8"
+            return BeautifulSoup(r.text, "html.parser")
+        except Exception as e:
+            log(f"  [Konzertsuche Fehler] {url}: {e}")
+            if attempt < retries:
+                time.sleep(4)
+    return None
+
+
 def _date_from_konzert_slug(url, ref_year=2026):
     slug = url.rstrip("/").rsplit("/", 1)[-1].lower()
     m = _SLUG_DATE_RE.search(slug)
@@ -57,8 +119,8 @@ def _date_from_konzert_slug(url, ref_year=2026):
     return candidate if is_valid_event_date(candidate) else ""
 
 
-def _collect_konzert_links(soup):
-    links = []
+def _collect_konzert_candidates(soup):
+    candidates = []
     seen = set()
     main = soup.find("main") or soup
 
@@ -69,16 +131,25 @@ def _collect_konzert_links(soup):
         if "/konzert/" not in href:
             continue
         full = urljoin(BASE_URL, href).split("#")[0].split("?")[0].rstrip("/")
-        if full not in seen:
-            seen.add(full)
-            links.append(full)
-    return links
+        if full in seen:
+            continue
+        seen.add(full)
+        preview = " ".join(a.get_text(" ", strip=True).split())
+        candidates.append((full, preview))
+    return candidates
 
 
-def _parse_konzert_detail(url, default_venue, default_city):
-    soup = fetch_soup(url, timeout=10)
+def _is_obviously_irrelevant(preview_text, url):
+    blob = f"{preview_text} {url}".lower()
+    if any(bad in blob for bad in STRICT_BLACKLIST):
+        return True
+    return any(skip in blob for skip in PREFILTER_SKIP)
+
+
+def _parse_konzert_detail(url, preview_text, default_venue, default_city):
+    soup = _polite_get_soup(url, timeout=12)
     if not soup:
-        return None
+        return "ERROR"
 
     json_title, json_date, json_time = extract_json_ld_meta(soup)
     info_box = soup.find(attrs={"data-placement": "event-info"})
@@ -105,7 +176,7 @@ def _parse_konzert_detail(url, default_venue, default_city):
                 artists.append(name)
 
     h1 = soup.select_one("h1.page-title") or soup.find("h1")
-    h1_text = " ".join(h1.get_text(" ", strip=True).split()) if h1 else json_title
+    h1_text = " ".join(h1.get_text(" ", strip=True).split()) if h1 else (json_title or preview_text)
 
     if artists and h1_text and artists[0].lower() not in h1_text.lower():
         title = f"{', '.join(artists)} – {h1_text}"
@@ -140,39 +211,64 @@ def _parse_konzert_detail(url, default_venue, default_city):
 
 
 def scrape():
-    log("\n=== KONZERTSUCHE.DE (Kantine / Yard Club / Em Drügge Pitter) ===")
+    log("\n=== KONZERTSUCHE.DE (Köln Venues) ===")
+    cache = _load_cache()
     all_targets = []
     seen_urls = set()
 
     for page_url, venue_name, city_name in TARGETS:
-        soup = fetch_soup(page_url, timeout=12)
+        soup = _polite_get_soup(page_url, timeout=12)
         if not soup:
             continue
-        for k_url in _collect_konzert_links(soup):
-            if k_url not in seen_urls:
-                seen_urls.add(k_url)
-                all_targets.append((k_url, venue_name, city_name))
+        for k_url, preview in _collect_konzert_candidates(soup):
+            if k_url in seen_urls:
+                continue
+            seen_urls.add(k_url)
+            if _is_obviously_irrelevant(preview, k_url):
+                continue
+            all_targets.append((k_url, preview, venue_name, city_name))
 
     if not all_targets:
         log("  [Konzertsuche] Keine /konzert/-Links gefunden.")
         return []
 
-    log(f"  [Konzertsuche] {len(all_targets)} Konzert-Seiten gefunden, prüfe Details...")
     results = []
     seen = set()
+    to_fetch = []
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futures = [ex.submit(_parse_konzert_detail, u, v, c) for u, v, c in all_targets]
-        for fut in as_completed(futures):
-            ev = fut.result()
-            if not ev:
-                continue
-            key = (ev["date"], ev["title"].lower())
-            if key in seen:
-                continue
-            seen.add(key)
-            log(f"  [Konzertsuche] {ev['date']} | {ev['title']} ({ev['venue']}) -> TREFFER ({ev['tags']})")
-            results.append(ev)
+    # Bereits gecachte Treffer direkt übernehmen, bekannte Nicht-Treffer überspringen
+    for k_url, preview, venue_name, city_name in all_targets:
+        cached = cache.get(k_url)
+        if cached:
+            ev = cached.get("event")
+            if ev and is_valid_event_date(ev.get("date", "")):
+                key = (ev["date"], ev["title"].lower())
+                if key not in seen:
+                    seen.add(key)
+                    results.append(ev)
+            continue
+        to_fetch.append((k_url, preview, venue_name, city_name))
+
+    log(f"  [Konzertsuche] {len(all_targets)} Links gesamt | {len(results)} aus Cache | {len(to_fetch)} neu zu prüfen...")
+
+    for k_url, preview, venue_name, city_name in to_fetch:
+        ev = _parse_konzert_detail(k_url, preview, venue_name, city_name)
+        if ev == "ERROR":
+            # Bei temporärem Fehler (z. B. 429) nicht negativ cachen, damit nächster Lauf es erneut versucht
+            continue
+
+        cache[k_url] = {"ts": time.time(), "event": ev}
+        _save_cache(cache)
+
+        if not ev:
+            continue
+
+        key = (ev["date"], ev["title"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        log(f"  [Konzertsuche] {ev['date']} | {ev['title']} ({ev['venue']}) -> TREFFER ({ev['tags']})")
+        results.append(ev)
 
     results.sort(key=lambda x: (x["date"], x["time"]))
     return results
