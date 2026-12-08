@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 17:28 Uhr",
+  "updated_at": "08.12.2026, 17:35 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -38,6 +38,15 @@
       "source": "Kult41"
     },
     {
+      "date": "2027-01-23",
+      "time": "19:00",
+      "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "post-punk, minimal synth, synth-punk, ebm",
+      "source": "gebaeude9.de"
+    },
+    {
       "date": "2027-02-04",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -72,6 +81,15 @@
       "city": "Bonn",
       "tags": "post-punk",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-07-01",
+      "time": "19:00",
+      "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "postpunk",
+      "source": "gebaeude9.de"
     }
   ]
 }
