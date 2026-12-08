@@ -25,10 +25,10 @@ KEYWORDS = [
 
 BAND_WHITELIST = [
     "and the banshees", "siouxsie",
-    "joy division", "the cure", "bauhaus", "sisters of mercy",
+    "joy division", "the cure", "bauhaus", "sisters of mercy", "depeche mode",
     "molchat doma", "lebanon hanover", "she past away", "boy harsher",
-    "killing joke", "gang of four", "wire", "christian death",
-    "clan of xymox", "front 242", "daf", "grauzone", "malaria!", "xmal deutschland"
+    "killing joke", "gang of four", "christian death",
+    "clan of xymox", "front 242", "grauzone", "malaria!", "xmal deutschland"
 ]
 
 MONTHS = {
