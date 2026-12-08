@@ -50,7 +50,6 @@ def _parse_wix_date_parts(raw_text, fallback_year=2026):
     if is_valid_event_date(iso):
         return iso, extract_time(raw_text)
 
-    # Kurzdatum wie "Fr., 11. Dez." ohne Jahreszahl
     short_m = re.search(r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.", raw_text)
     if short_m:
         day = int(short_m.group(1))
@@ -122,9 +121,10 @@ def _parse_wix_event_list(soup):
         if not is_valid_event_date(date_str):
             continue
 
+        log(f"  [Blue Shell Item] {date_str} {time_str} | {title} | {desc}")
+
         matched, hits = check_match(f"{title}\n{desc}")
         if not matched and ev_url != URL:
-            # Falls auf der Liste nur ein knapper Titel steht, Detailseite nachziehen
             title, desc, date_str, time_str = _enrich_from_event_page(
                 ev_url, title, desc, date_str, time_str
             )
