@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
+import html
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -40,8 +41,18 @@ MONTHS_MAP = {
 }
 
 
+def _extract_script_text(soup):
+    parts = []
+    for s in soup.find_all("script"):
+        raw = s.string or s.get_text() or ""
+        if len(raw) > 20 and ("post" in raw.lower() or "wave" in raw.lower() or "goth" in raw.lower() or "punk" in raw.lower() or "joke" in raw.lower() or "event" in raw.lower()):
+            unescaped = html.unescape(raw.replace("\\n", " ").replace("\\/", "/"))
+            cleaned = re.sub(r"<[^>]+>", " ", unescaped)
+            parts.append(cleaned)
+    return "\n".join(parts)
+
+
 def _parse_full_date_string(raw_str):
-    """Parst z.B. '27. Feb. 2027, 19:00 – 22:30' -> ('2027-02-27', '19:00')."""
     if not raw_str:
         return "", "--:--"
 
@@ -116,7 +127,13 @@ def _fetch_event_detail(session, url):
     except Exception:
         return None
 
+    script_text = _extract_script_text(sub_soup)
     full_text = clean_main_text(sub_soup)
+    meta_text = "\n".join(
+        (m.get("content") or "").strip()
+        for m in sub_soup.find_all("meta")
+        if m.get("content")
+    )
     ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
 
     h1 = sub_soup.find("h1") or sub_soup.find("h2")
@@ -125,21 +142,23 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
+    combined_text = f"{title}\n{full_text}\n{meta_text}\n{script_text}"
+    matched, hits = check_match(combined_text)
+    if not matched:
+        return None
+
     hook_el = sub_soup.find(attrs={"data-hook": "event-full-date"})
     hook_text = hook_el.get_text(" ", strip=True) if hook_el else ""
     hook_date, hook_time = _parse_full_date_string(hook_text)
 
-    date = ld_date or hook_date or extract_date(full_text)
+    date = ld_date or hook_date or extract_date(combined_text)
     if not is_valid_event_date(date):
+        log(f"  [Blue Shell Skip] '{title}' -> Keyword-Treffer {hits[:2]}, aber Datum='{date}' (hook='{hook_text}')")
         return None
 
     time_str = ld_time if (ld_time and ld_time != "--:--") else (
-        hook_time if (hook_time and hook_time != "--:--") else extract_time(full_text)
+        hook_time if (hook_time and hook_time != "--:--") else extract_time(combined_text)
     )
-
-    matched, hits = check_match(f"{title}\n{full_text}")
-    if not matched:
-        return None
 
     return {
         "date": date,
