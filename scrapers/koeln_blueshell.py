@@ -40,42 +40,62 @@ MONTHS_MAP = {
 }
 
 
-def _extract_wix_date(text, raw_html):
-    d = extract_date(text)
-    if d:
-        return d
+def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
+    # 1. <time datetime="..."> Tags prüfen (nutzt Wix Events sehr häufig)
+    for t in soup.find_all("time"):
+        dt_attr = (t.get("datetime") or "").strip()
+        m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?", dt_attr)
+        if m_iso:
+            return m_iso.group(1), (m_iso.group(2) or "")
 
+    # 2. Sichtbarer Text + Meta-Tags (og:description / description)
+    combined = f"{text}\n{meta_text}"
+    d = extract_date(combined)
+    if d:
+        return d, ""
+
+    # 3. Wix JSON / State im HTML-Quelltext
     for pat in (
-        r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})',
-        r'"start"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+        r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
+        r'"start"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
         r'"date"\s*:\s*"(\d{4}-\d{2}-\d{2})',
+        r'"formattedDate"\s*:\s*"([^"]+)"',
     ):
         m = re.search(pat, raw_html)
         if m:
-            return m.group(1)
+            val = m.group(1)
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", val):
+                tm = m.group(2) if m.lastindex and m.lastindex >= 2 and m.group(2) else ""
+                return val, tm
+            parsed = extract_date(val)
+            if parsed:
+                return parsed, ""
 
+    # 4. Deutsche & englische Monatsnamen ("19. Dezember 2026", "Dec 19, 2026", "19 Dec 2026")
     month_pat = "|".join(MONTHS_MAP.keys())
-    m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", text.lower())
+    low = combined.lower()
+
+    m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", low)
     if m1:
         day = int(m1.group(1))
         month = MONTHS_MAP[m1.group(2)]
         year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
         try:
-            return datetime(year, month, day).strftime("%Y-%m-%d")
+            return datetime(year, month, day).strftime("%Y-%m-%d"), ""
         except ValueError:
             pass
 
-    m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", text.lower())
+    m2 = re.search(rf"\b({month_pat})\.?\s+(\d{{1,2}}),?\s*(20\d{{2}})?\b", low)
     if m2:
         month = MONTHS_MAP[m2.group(1)]
         day = int(m2.group(2))
         year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
         try:
-            return datetime(year, month, day).strftime("%Y-%m-%d")
+            return datetime(year, month, day).strftime("%Y-%m-%d"), ""
         except ValueError:
             pass
 
-    return ""
+    return "", ""
 
 
 def _collect_event_urls(session):
@@ -121,6 +141,13 @@ def _fetch_event_detail(session, url):
         return None
 
     full_text = clean_main_text(sub_soup)
+    meta_parts = [
+        (m.get("content") or "").strip()
+        for m in sub_soup.find_all("meta")
+        if m.get("content")
+    ]
+    meta_text = "\n".join(meta_parts)
+
     ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
 
     h1 = sub_soup.find("h1") or sub_soup.find("h2")
@@ -129,14 +156,18 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    date = ld_date or _extract_wix_date(full_text, raw_html)
-    if not is_valid_event_date(date):
-        return None
-
-    time_str = ld_time or extract_time(full_text)
-    matched, hits = check_match(f"{title}\n{full_text}")
+    matched, hits = check_match(f"{title}\n{full_text}\n{meta_text}")
     if not matched:
         return None
+
+    wix_date, wix_time = _extract_wix_date_and_time(sub_soup, full_text, meta_text, raw_html)
+    date = ld_date or wix_date
+    if not is_valid_event_date(date):
+        # Falls kein Datum gefunden wurde, im Log sichtbar machen statt still zu verschlucken
+        log(f"  [Blue Shell Debug] Treffer ohne gültiges Datum ({date or 'leer'}): {title} ({url})")
+        return None
+
+    time_str = ld_time or wix_time or extract_time(f"{full_text}\n{meta_text}")
 
     return {
         "date": date,
