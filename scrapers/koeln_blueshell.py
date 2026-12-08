@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timedelta
+from datetime import datetime
 import re
 import time
 from urllib.parse import urljoin
@@ -19,12 +19,11 @@ from common import (
 )
 
 PROGRAMM_URL = "https://www.blue-shell.de/programm"
-SITEMAP_URLS = [
-    "https://www.blue-shell.de/event-pages-sitemap.xml",
+SITEMAP_INDEX_URLS = [
     "https://www.blue-shell.de/sitemap.xml",
+    "https://www.blue-shell.de/event-pages-sitemap.xml",
 ]
-MAX_WORKERS = 3
-MIN_LASTMOD = (NOW - timedelta(days=270)).strftime("%Y-%m-%d")
+MAX_WORKERS = 4
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
@@ -76,35 +75,51 @@ def _parse_full_date_string(raw_str):
     return date_str, time_str
 
 
+def _extract_rescheduled_date(title_text):
+    m = re.search(r"verlegt\s+auf\s+(?:den\s+)?([^\)\n]+)", title_text, flags=re.IGNORECASE)
+    if not m:
+        return ""
+    resched_date, _ = _parse_full_date_string(m.group(1))
+    return resched_date
+
+
+def _clean_title(raw_title):
+    t = raw_title.replace("\ufffd", "")
+    t = re.sub(
+        r"\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?\s+\d{1,2}\.\d{1,2}\.\d{2,4}\b.*$",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = re.sub(r"\s+Einlass\s+\d{1,2}(?::\d{2})?\s*Uhr.*$", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+", " ", t).strip(" -–—|")
+    return t
+
+
 def _collect_event_urls(session):
     urls = set()
+    xml_queue = list(SITEMAP_INDEX_URLS)
+    visited_xml = set()
 
-    for sm_url in SITEMAP_URLS:
+    while xml_queue:
+        sm_url = xml_queue.pop(0)
+        if sm_url in visited_xml:
+            continue
+        visited_xml.add(sm_url)
+
         try:
             r = session.get(sm_url, headers=HEADERS, timeout=10)
             if r.status_code != 200:
                 continue
 
-            url_blocks = re.findall(r"<url>(.*?)</url>", r.text, flags=re.IGNORECASE | re.DOTALL)
-            for block in url_blocks:
-                loc_m = re.search(r"<loc>(https?://[^<]+)</loc>", block, flags=re.IGNORECASE)
-                if not loc_m:
-                    continue
-                clean = loc_m.group(1).split("#")[0].split("?")[0].rstrip("/")
-                if "blue-shell.de/events/" not in clean:
-                    continue
-                slug = clean.split("/events/")[-1]
-                if not slug or "/" not in slug:
-                    continue
-
-                mod_m = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})", block, flags=re.IGNORECASE)
-                if mod_m and mod_m.group(1) < MIN_LASTMOD:
-                    continue
-
-                urls.add(clean)
-
-            if urls:
-                break
+            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
+                clean = loc.split("#")[0].split("?")[0].rstrip("/")
+                if clean.endswith(".xml") and "event" in clean.lower():
+                    xml_queue.append(clean)
+                elif "blue-shell.de/events/" in clean:
+                    slug = clean.split("/events/")[-1]
+                    if slug and "/" not in slug:
+                        urls.add(clean)
         except Exception:
             continue
 
@@ -122,22 +137,28 @@ def _collect_event_urls(session):
 
 
 def _fetch_event_detail(session, url):
+    is_target = "this-eternal-decay" in url.lower()
     html_text = ""
+    last_status = 0
+
     for attempt in range(3):
         try:
             r = session.get(url, headers=HEADERS, timeout=8)
+            last_status = r.status_code
             if r.status_code == 429:
                 time.sleep(1.5 * (attempt + 1))
                 continue
             r.raise_for_status()
             r.encoding = "utf-8"
             html_text = r.text
-            time.sleep(0.1)
+            time.sleep(0.08)
             break
         except Exception:
             time.sleep(0.5)
 
     if not html_text:
+        if is_target:
+            log(f"  [DEBUG TED] ABBRUCH: kein HTML geladen (status={last_status})")
         return None
 
     sub_soup = BeautifulSoup(html_text, "html.parser")
@@ -156,24 +177,33 @@ def _fetch_event_detail(session, url):
 
     h1 = sub_soup.find("h1") or sub_soup.find("h2")
     raw_title = ld_title or (h1.get_text(" ", strip=True) if h1 else "")
-    title = re.sub(r"\s+", " ", raw_title).strip()
-    if not title or len(title) < 2:
-        return None
-
-    if any(w in title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
-        return None
+    title = _clean_title(raw_title)
 
     hook_el = sub_soup.find(attrs={"data-hook": "event-full-date"})
     hook_text = hook_el.get_text(" ", strip=True) if hook_el else ""
     hook_date, hook_time = _parse_full_date_string(hook_text)
 
-    date = hook_date or ld_date or extract_date(full_text)
-    if not is_valid_event_date(date):
-        return None
+    resched_date = _extract_rescheduled_date(raw_title) or _extract_rescheduled_date(full_text)
+    date = resched_date or hook_date or ld_date or extract_date(full_text)
 
     searchable = f"{title}\n{ricos_text}\n{full_text}\n{meta_text}"
     matched, hits = check_match(searchable)
-    if not matched:
+    filtered_hits = [h for h in hits if h.lower() != "noise"]
+
+    if is_target:
+        log(
+            f"  [DEBUG TED] status={last_status} len={len(html_text)} | "
+            f"title={title!r} | hook={hook_text!r} -> date={date!r} (valid={is_valid_event_date(date)}) | "
+            f"ricos={ricos_text[:150]!r} | hits={filtered_hits}"
+        )
+
+    if not title or len(title) < 2:
+        return None
+    if any(w in raw_title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
+        return None
+    if not is_valid_event_date(date):
+        return None
+    if not matched or not filtered_hits:
         return None
 
     time_str = hook_time if (hook_time and hook_time != "--:--") else (
@@ -186,9 +216,9 @@ def _fetch_event_detail(session, url):
         "title": title,
         "venue": "Blue Shell",
         "city": "Köln",
-        "tags": ", ".join(hits[:4]),
+        "tags": ", ".join(filtered_hits[:4]),
         "source": "blue-shell.de",
-        "_hits_preview": ", ".join(hits[:3]),
+        "_hits_preview": ", ".join(filtered_hits[:3]),
     }
 
 
@@ -198,7 +228,7 @@ def scrape():
 
     with requests.Session() as session:
         event_urls = _collect_event_urls(session)
-        log(f"Gefundene aktuelle Event-Seiten (Blue Shell): {len(event_urls)}")
+        log(f"Gefundene Event-Seiten (Blue Shell): {len(event_urls)}")
         if not event_urls:
             return []
 
