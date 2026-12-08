@@ -4,6 +4,7 @@ from scrapers import bonn_kult41, bonn_namenlos
 SCRAPERS = [
     bonn_kult41.scrape,
     bonn_namenlos.scrape,
+    bonn_rpz.scrape,
 ]
 
 
