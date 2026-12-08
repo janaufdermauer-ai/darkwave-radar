@@ -33,7 +33,7 @@ BAND_WHITELIST = [
 STRICT_BLACKLIST = (
     "post-hardcore", "post hardcore", "melodic hardcore",
     "metalcore", "deathcore", "screamo",
-    "take me out", "modern love", "king kong kicks",
+    "take me out", "modern love", "king kong kicks", "dada dance",
 )
 
 # Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre dabei ist
