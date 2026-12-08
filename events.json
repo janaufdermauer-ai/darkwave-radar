@@ -1,33 +1,6 @@
 {
-  "updated_at": "08.12.2026, 19:52 Uhr",
+  "updated_at": "08.12.2026, 19:58 Uhr",
   "events": [
-    {
-      "date": "2026-12-08",
-      "time": "20:00",
-      "title": "Dachshund [UK] / Overpace [Rhein/Ruhr] Garage-Punk The kids are alright! Noone needs Oasis anymore. Overpace sind eine dreiköpfige Punk Rock",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
-    },
-    {
-      "date": "2026-12-10",
-      "time": "20:00",
-      "title": "Suecide High [Brüssel] / Holz [Kassel] 70s-Heavy-Rock Suecide High is a raw heavy rock band from the Benelux underground. Formed just a year",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:00",
-      "title": "Detlef [Köln] / Ernte 77 [Köln] AUSVERKAUFT! Aus den Trümmern der Kölner Urbaner-Asipop-Bewegung entstand im November 2017 Detlef. Detlef is",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
-    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -39,30 +12,12 @@
     },
     {
       "date": "2026-12-12",
-      "time": "20:00",
-      "title": "The Clerks [Köln] THE CLERKS – 26 YEARS OF SKA! Seit 2000 stehen The Clerks für treibenden Ska, Rocksteady, Reggae und eine gehörige Portion",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
-    },
-    {
-      "date": "2026-12-12",
       "time": "22:00",
       "title": "Just Like Heaven",
       "venue": "Namenlos",
       "city": "Bonn",
       "tags": "postpunk, goth, gothic, just like heaven",
       "source": "Qrush"
-    },
-    {
-      "date": "2026-12-15",
-      "time": "20:00",
-      "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen] Dark-Rock Kjetil Nernes is a survivor. He is, for all intents and purposes, the Norwegia",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "Ref: the cure",
-      "source": "sonic-ballroom.de"
     },
     {
       "date": "2026-12-16",
@@ -72,6 +27,15 @@
       "city": "Köln",
       "tags": "post-punk, nndw",
       "source": "tsunami-club.de"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:00",
+      "title": "Oiro [Düsseldorf] / Kommando Marlies [Bochum]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "Ref: the cure",
+      "source": "sonic-ballroom.de"
     },
     {
       "date": "2026-12-19",
@@ -130,7 +94,7 @@
     {
       "date": "2027-01-14",
       "time": "20:00",
-      "title": "Korte Am Nil [Köln] / Octo [Köln] Slowcore, Dream Rock, Post Punk, Psychedelic-Gaze Korte am Nil klingen wie ein Tagtraum, der plötzlich sei",
+      "title": "Korte Am Nil [Köln] / Octo [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "tags": "post punk, drone",
