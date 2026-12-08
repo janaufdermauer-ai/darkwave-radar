@@ -1,6 +1,15 @@
 {
-  "updated_at": "08.12.2026, 21:06 Uhr",
+  "updated_at": "08.12.2026, 21:15 Uhr",
   "events": [
+    {
+      "date": "2026-12-12",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Green Lung // 12.12.2026",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "carlswerk-victoria.com"
+    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -74,6 +83,15 @@
       "source": "sonic-ballroom.de"
     },
     {
+      "date": "2027-01-20",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Black Veil Brides // 20.01.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "carlswerk-victoria.com"
+    },
+    {
       "date": "2027-01-23",
       "time": "19:00",
       "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
@@ -84,12 +102,39 @@
     },
     {
       "date": "2027-01-27",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Anne Clark & Band // 27.01.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-27",
       "time": "20:00",
       "title": "Whippets [Wisconsin] / Brave Men Run [Mönchengladbach/Neuss]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "tags": "post-punk, experimental, experimental, Ref: christian death",
       "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "--:--",
+      "title": "Club Volta // Fake Names // 29.01.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "--:--",
+      "title": "Club Volta // Dina Summer & Die Selektion // 30.01.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "new wave, goth, ebm, elektro-punk",
+      "source": "carlswerk-victoria.com"
     },
     {
       "date": "2027-01-30",
@@ -108,6 +153,15 @@
       "city": "Köln",
       "tags": "post-punk, new wave, goth, Ref: and the banshees",
       "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // She Wants Revenge // 03.02.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "post-punk, darkwave, goth, gothic",
+      "source": "carlswerk-victoria.com"
     },
     {
       "date": "2027-02-04",
@@ -155,6 +209,15 @@
       "source": "sonic-ballroom.de"
     },
     {
+      "date": "2027-02-21",
+      "time": "--:--",
+      "title": "Club Volta // CHARLOTTE ADIGÉRY & BOLIS PUPUL // 21.02.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
       "date": "2027-02-24",
       "time": "20:00",
       "title": "Eyesores [Harderwijk] / Kleine Scherben [Düsseldorf/Hochdahl]",
@@ -173,6 +236,24 @@
       "source": "sonic-ballroom.de"
     },
     {
+      "date": "2027-03-13",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Trentemøller // 13.03.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "shoegaze",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-03-20",
+      "time": "--:--",
+      "title": "Club Volta // End of Green // 20.03.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk, goth",
+      "source": "carlswerk-victoria.com"
+    },
+    {
       "date": "2027-04-01",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -180,6 +261,24 @@
       "city": "Bonn",
       "tags": "post-punk, darkwave, new wave, goth",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-04-27",
+      "time": "--:--",
+      "title": "Club Volta // A Split-Second, Best of Dirk Ivens, The Invincible Spirit // 27.03.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "goth, ebm, dark electro",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "--:--",
+      "title": "Club Volta // Echoes of Rebellion 2027 // 22.05.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk, dark wave, industrial, Ref: clan of xymox",
+      "source": "carlswerk-victoria.com"
     },
     {
       "date": "2027-05-22",
