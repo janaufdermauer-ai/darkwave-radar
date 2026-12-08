@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 20:03 Uhr",
+  "updated_at": "08.12.2026, 20:14 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -47,15 +47,6 @@
       "source": "Qrush"
     },
     {
-      "date": "2026-12-19",
-      "time": "22:00",
-      "title": "SUNGLASSES AT NIGHT",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "80s wave, synthwave, Ref: boy harsher",
-      "source": "tsunami-club.de"
-    },
-    {
       "date": "2026-12-23",
       "time": "20:00",
       "title": "MODERN LOVE Homecoming Special",
@@ -71,15 +62,6 @@
       "venue": "Tsunami Club",
       "city": "Köln",
       "tags": "new wave",
-      "source": "tsunami-club.de"
-    },
-    {
-      "date": "2027-01-02",
-      "time": "22:00",
-      "title": "TAKE ME OUT!",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "Ref: joy division",
       "source": "tsunami-club.de"
     },
     {
@@ -108,15 +90,6 @@
       "city": "Köln",
       "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-01-27",
-      "time": "20:00",
-      "title": "MODERN LOVE FRÜHPARTY",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
-      "source": "tsunami-club.de"
     },
     {
       "date": "2027-01-27",
@@ -211,15 +184,6 @@
     {
       "date": "2027-02-24",
       "time": "20:00",
-      "title": "MODERN LOVE FRÜHPARTY",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
-      "source": "tsunami-club.de"
-    },
-    {
-      "date": "2027-02-24",
-      "time": "20:00",
       "title": "Eyesores [Harderwijk] / Kleine Scherben [Düsseldorf/Hochdahl]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
@@ -234,24 +198,6 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "sonic-ballroom.de"
-    },
-    {
-      "date": "2027-03-06",
-      "time": "22:00",
-      "title": "TAKE ME OUT!",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "Ref: joy division",
-      "source": "tsunami-club.de"
-    },
-    {
-      "date": "2027-03-24",
-      "time": "20:00",
-      "title": "MODERN LOVE FRÜHPARTY",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
-      "source": "tsunami-club.de"
     },
     {
       "date": "2027-04-01",
