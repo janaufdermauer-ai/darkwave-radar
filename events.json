@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 19:58 Uhr",
+  "updated_at": "08.12.2026, 20:03 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -119,6 +119,15 @@
       "source": "tsunami-club.de"
     },
     {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "title": "Whippets [Wisconsin] / Brave Men Run [Mönchengladbach/Neuss]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, experimental, Ref: christian death",
+      "source": "sonic-ballroom.de"
+    },
+    {
       "date": "2027-01-29",
       "time": "22:00",
       "title": "Odd Planets",
@@ -126,6 +135,24 @@
       "city": "Köln",
       "tags": "post-punk, new wave, shoegaze, goth",
       "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "20:00",
+      "title": "Badtime [Antwerp] / Camy Huot [Rotterdam]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "dark wave, goth, gothic, ebm",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-02",
+      "time": "20:00",
+      "title": "Federale [Portland] / Soma [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, new wave, goth, Ref: and the banshees",
+      "source": "sonic-ballroom.de"
     },
     {
       "date": "2027-02-04",
@@ -146,6 +173,42 @@
       "source": "Kult41"
     },
     {
+      "date": "2027-02-16",
+      "time": "20:00",
+      "title": "Dana [Columbus] / Toshiko Ödland [Bonn]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post punk",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-18",
+      "time": "20:00",
+      "title": "Glut [Wien] / Artemis Jade [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, experimental",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-19",
+      "time": "20:00",
+      "title": "Bärchen Und Die Milchbubis [Hannover] / MetzgerButcher [Bonn]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-20",
+      "time": "20:00",
+      "title": "Tube Alloys [Los Angeles] / Manic Liberation [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, postpunk, industrial",
+      "source": "sonic-ballroom.de"
+    },
+    {
       "date": "2027-02-24",
       "time": "20:00",
       "title": "MODERN LOVE FRÜHPARTY",
@@ -153,6 +216,24 @@
       "city": "Köln",
       "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
       "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-02-24",
+      "time": "20:00",
+      "title": "Eyesores [Harderwijk] / Kleine Scherben [Düsseldorf/Hochdahl]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "experimental",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-03-02",
+      "time": "20:00",
+      "title": "Dramatist [Bremen] / Ziddaz [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "sonic-ballroom.de"
     },
     {
       "date": "2027-03-06",
