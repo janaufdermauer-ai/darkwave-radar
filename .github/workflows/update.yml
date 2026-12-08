@@ -24,7 +24,7 @@ jobs:
       - name: Scraper starten
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scraper.py
+        run: python run_all.py
 
       - name: Änderungen speichern
         run: |
