@@ -23,8 +23,8 @@ SITEMAP_URLS = [
     "https://www.blue-shell.de/event-pages-sitemap.xml",
     "https://www.blue-shell.de/sitemap.xml",
 ]
-MAX_WORKERS = 4
-MIN_LASTMOD = (NOW - timedelta(days=300)).strftime("%Y-%m-%d")
+MAX_WORKERS = 3
+MIN_LASTMOD = (NOW - timedelta(days=270)).strftime("%Y-%m-%d")
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
@@ -85,7 +85,6 @@ def _collect_event_urls(session):
             if r.status_code != 200:
                 continue
 
-            # Einzelne <url>-Blöcke aus der Sitemap parsen und alte Archiv-Seiten via <lastmod> sofort aussortieren
             url_blocks = re.findall(r"<url>(.*?)</url>", r.text, flags=re.IGNORECASE | re.DOTALL)
             for block in url_blocks:
                 loc_m = re.search(r"<loc>(https?://[^<]+)</loc>", block, flags=re.IGNORECASE)
@@ -95,7 +94,7 @@ def _collect_event_urls(session):
                 if "blue-shell.de/events/" not in clean:
                     continue
                 slug = clean.split("/events/")[-1]
-                if not slug or "/" in slug:
+                if not slug or "/" not in slug:
                     continue
 
                 mod_m = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})", block, flags=re.IGNORECASE)
@@ -124,7 +123,7 @@ def _collect_event_urls(session):
 
 def _fetch_event_detail(session, url):
     html_text = ""
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             r = session.get(url, headers=HEADERS, timeout=8)
             if r.status_code == 429:
@@ -133,6 +132,7 @@ def _fetch_event_detail(session, url):
             r.raise_for_status()
             r.encoding = "utf-8"
             html_text = r.text
+            time.sleep(0.1)
             break
         except Exception:
             time.sleep(0.5)
@@ -143,7 +143,6 @@ def _fetch_event_detail(session, url):
     sub_soup = BeautifulSoup(html_text, "html.parser")
     full_text = clean_main_text(sub_soup)
 
-    # Wix Ricos-Absätze (hier stehen Genres wie "Post-Punk, Darkwave, New Wave, Coldwave")
     ricos_text = "\n".join(
         p.get_text(" ", strip=True)
         for p in sub_soup.find_all(attrs={"data-ricos-paragraph": True})
