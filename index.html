@@ -9,46 +9,205 @@
   <meta name="theme-color" content="#0d0d0d" />
   <title>Darkwave Radar</title>
   <style>
-    :root { --bg: #0d0d0d; --fg: #e5e5e5; --muted: #777; --line: #222; --accent: #fff; }
+    :root {
+      --bg: #0d0d0d;
+      --surface: #131316;
+      --fg: #e5e5e5;
+      --muted: #7a7a85;
+      --line: #222228;
+      --accent: #ffffff;
+      --we: #c084fc;
+      --soon: #34d399;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg); color: var(--fg);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px; line-height: 1.5;
-      padding: 20px 16px 48px; max-width: 720px; margin: 0 auto;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 20px 16px 56px;
+      max-width: 740px;
+      margin: 0 auto;
     }
-    header { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 16px; }
-    h1 { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+    }
     .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sep { color: var(--line); margin: 0 2px; user-select: none; }
     button {
-      background: transparent; color: var(--muted); border: 1px solid var(--line);
-      padding: 5px 10px; font-family: inherit; font-size: 11px; cursor: pointer;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: all 0.12s ease;
     }
-    button.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    button:hover { border-color: #444; color: var(--fg); }
+    button.active {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.we-active {
+      color: #0d0d0d;
+      background: var(--we);
+      border-color: var(--we);
+      font-weight: 600;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    input[type="search"] {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 7px 10px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: #555; }
+    input[type="search"]::placeholder { color: #555; }
     .month {
-      color: var(--muted); font-size: 11px; letter-spacing: 0.12em;
-      text-transform: uppercase; margin: 22px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(13, 13, 13, 0.94);
+      backdrop-filter: blur(4px);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 0 6px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
     }
-    .event { padding: 10px 0; border-bottom: 1px solid #171717; }
-    .row-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
-    .title { color: var(--accent); font-weight: 600; margin: 2px 0; font-size: 13px; }
-    .details { color: #aaa; font-size: 12px; }
-    .tags { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .event {
+      padding: 12px 0;
+      border-bottom: 1px solid #17171c;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+      align-items: start;
+    }
+    .row-top {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .date-badge.weekend { color: var(--we); font-weight: 600; }
+    .soon-pill {
+      color: var(--soon);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 0 5px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+    .title {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13.5px;
+      margin: 2px 0;
+    }
+    .details {
+      color: #b4b4be;
+      font-size: 12px;
+    }
+    .venue-link {
+      cursor: pointer;
+      border-bottom: 1px dotted #444;
+    }
+    .venue-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .tags {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .tag {
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid #1e1e24;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .tag:hover { color: var(--fg); border-color: #444; }
+    .ics-btn {
+      font-size: 10px;
+      padding: 3px 7px;
+      color: var(--muted);
+      border-color: #1f1f26;
+      white-space: nowrap;
+      align-self: center;
+    }
+    .ics-btn:hover { color: var(--accent); border-color: #555; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Darkwave / Post-Punk Radar</h1>
-    <div class="meta" id="updated">Lade Termine...</div>
+    <div>
+      <h1>Darkwave / Post-Punk Radar</h1>
+      <div class="meta" id="updated">Lade Termine...</div>
+    </div>
+    <div class="meta" id="count"></div>
   </header>
 
-  <div class="filters" id="filters">
-    <button class="active" data-city="ALL">Alle</button>
-    <button data-city="Köln">Köln</button>
-    <button data-city="Bonn">Bonn</button>
-    <button data-city="NRW">Rest NRW</button>
+  <div class="controls">
+    <div class="filter-row" id="filters">
+      <button class="active" data-city="ALL">Alle</button>
+      <button data-city="Köln">Köln</button>
+      <button data-city="Bonn">Bonn</button>
+      <button data-city="NRW">Rest NRW</button>
+      <span class="sep">|</span>
+      <button id="we-toggle" type="button">Fr–So</button>
+    </div>
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="Suche nach Band, Club (Tsunami, Asimmetric…) oder Tag (post-punk, drone)…" />
+    </div>
   </div>
 
   <main id="list"></main>
@@ -56,64 +215,182 @@
   <script>
     const DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-    let allEvents = [];
-    let currentFilter = "ALL";
 
-    function formatDate(iso) {
+    let allEvents = [];
+    let currentCity = "ALL";
+    let onlyWeekend = false;
+    let searchQuery = "";
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getDayDiff(iso) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(iso + "T00:00:00");
+      return Math.round((target - today) / 86400000);
+    }
+
+    function formatDateBlock(iso, time) {
       const d = new Date(iso + "T12:00:00");
-      return `${DAYS[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+      const dow = d.getDay();
+      const isWeekend = dow === 5 || dow === 6 || dow === 0;
+      const base = `${DAYS[dow]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+      const diff = getDayDiff(iso);
+
+      let soonBadge = "";
+      if (diff === 0) soonBadge = `<span class="soon-pill">Heute</span>`;
+      else if (diff === 1) soonBadge = `<span class="soon-pill">Morgen</span>`;
+      else if (diff > 1 && diff <= 6) soonBadge = `<span class="soon-pill">Diese Woche</span>`;
+
+      return `<span class="date-badge ${isWeekend ? "weekend" : ""}">${base} · ${esc(time || "--:--")}</span>${soonBadge}`;
+    }
+
+    function downloadIcs(idx) {
+      const e = window.__renderedEvents[idx];
+      if (!e) return;
+      const cleanDate = e.date.replace(/-/g, "");
+      const hasTime = e.time && /^\d{2}:\d{2}$/.test(e.time);
+      const startTime = hasTime ? e.time.replace(":", "") + "00" : "200000";
+      const endHour = hasTime ? String((parseInt(e.time.slice(0, 2), 10) + 3) % 24).padStart(2, "0") : "23";
+      const endTime = endHour + (hasTime ? e.time.slice(3, 5) : "00") + "00";
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Darkwave Radar//DE",
+        "BEGIN:VEVENT",
+        `UID:${cleanDate}-${idx}@darkwave-radar`,
+        `DTSTART:${cleanDate}T${startTime}`,
+        `DTEND:${cleanDate}T${endTime}`,
+        `SUMMARY:${e.title}`,
+        `LOCATION:${[e.venue, e.city].filter(Boolean).join(", ")}`,
+        `DESCRIPTION:Tags: ${e.tags || ""} (${e.source || ""})`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setSearch(val) {
+      const input = document.getElementById("search");
+      input.value = val;
+      searchQuery = val.trim().toLowerCase();
+      render();
     }
 
     function render() {
       const list = document.getElementById("list");
       const filtered = allEvents.filter(e => {
-        if (currentFilter === "ALL") return true;
         const city = (e.city || "").toLowerCase();
-        if (currentFilter === "Köln") return city.includes("köln") || city.includes("cologne");
-        if (currentFilter === "Bonn") return city.includes("bonn");
-        return !city.includes("köln") && !city.includes("cologne") && !city.includes("bonn");
+        if (currentCity === "Köln" && !(city.includes("köln") || city.includes("cologne"))) return false;
+        if (currentCity === "Bonn" && !city.includes("bonn")) return false;
+        if (currentCity === "NRW" && (city.includes("köln") || city.includes("cologne") || city.includes("bonn"))) return false;
+
+        if (onlyWeekend) {
+          const dow = new Date(e.date + "T12:00:00").getDay();
+          if (dow !== 5 && dow !== 6 && dow !== 0) return false;
+        }
+
+        if (searchQuery) {
+          const hay = `${e.title || ""} ${e.venue || ""} ${e.city || ""} ${e.tags || ""}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
       });
+
+      window.__renderedEvents = filtered;
+      document.getElementById("count").textContent = `${filtered.length} von ${allEvents.length} angezeigt`;
 
       if (!filtered.length) {
         list.innerHTML = `<div class="meta">Keine Termine für diesen Filter gefunden.</div>`;
         return;
       }
 
-      let html = "";
-      let lastMonth = "";
+      // Anzahl Events pro Monat vorab zählen für den Monats-Header
+      const monthCounts = {};
       for (const e of filtered) {
         const d = new Date(e.date + "T12:00:00");
         const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        monthCounts[mLabel] = (monthCounts[mLabel] || 0) + 1;
+      }
+
+      let html = "";
+      let lastMonth = "";
+
+      filtered.forEach((e, idx) => {
+        const d = new Date(e.date + "T12:00:00");
+        const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
         if (mLabel !== lastMonth) {
-          html += `<div class="month">${mLabel}</div>`;
+          html += `<div class="month"><span>${mLabel}</span><span>${monthCounts[mLabel]}</span></div>`;
           lastMonth = mLabel;
         }
+
+        const tagPills = (e.tags || "")
+          .split(",")
+          .map(t => t.trim())
+          .filter(Boolean)
+          .map(t => `<span class="tag" onclick="setSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`)
+          .join("");
+
         html += `
           <div class="event">
             <div class="row-top">
-              <span>${formatDate(e.date)} · ${e.time || "--:--"}</span>
-              <span>${e.city || ""}</span>
+              <div>${formatDateBlock(e.date, e.time)}</div>
+              <span>${esc(e.city || "")}</span>
             </div>
-            <div class="title">${e.title}</div>
-            <div class="details">${e.venue || ""}</div>
-            <div class="tags">${e.tags || ""}</div>
+            <div>
+              <div class="title">${esc(e.title)}</div>
+              <div class="details">
+                <span class="venue-link" onclick="setSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
+              </div>
+            </div>
+            <button class="ics-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
+            ${tagPills ? `<div class="tags">${tagPills}</div>` : ""}
           </div>`;
-      }
+      });
+
       list.innerHTML = html;
     }
 
     document.getElementById("filters").addEventListener("click", (ev) => {
-      if (ev.target.tagName !== "BUTTON") return;
-      document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
-      ev.target.classList.add("active");
-      currentFilter = ev.target.dataset.city;
+      const btn = ev.target.closest("button");
+      if (!btn) return;
+      if (btn.id === "we-toggle") {
+        onlyWeekend = !onlyWeekend;
+        btn.classList.toggle("we-active", onlyWeekend);
+        render();
+        return;
+      }
+      if (btn.dataset.city) {
+        document.querySelectorAll("#filters button[data-city]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCity = btn.dataset.city;
+        render();
+      }
+    });
+
+    document.getElementById("search").addEventListener("input", (ev) => {
+      searchQuery = ev.target.value.trim().toLowerCase();
       render();
     });
 
     fetch("./events.json?t=" + Date.now())
       .then(r => r.json())
       .then(data => {
-        document.getElementById("updated").textContent = `Stand: ${data.updated_at} · ${data.events.length} Termine`;
+        document.getElementById("updated").textContent = `Stand: ${data.updated_at}`;
         allEvents = data.events || [];
         render();
       })
