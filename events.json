@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 17:40 Uhr",
+  "updated_at": "08.12.2026, 17:45 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -29,6 +29,15 @@
       "source": "Qrush"
     },
     {
+      "date": "2026-12-27",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
       "date": "2027-01-07",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -45,6 +54,15 @@
       "city": "Köln",
       "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "19:00",
+      "title": "ASTRAL KOMPAKT / SUBMARINE ON MARS / OCTO",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "drone, noise",
+      "source": "blue-shell.de"
     },
     {
       "date": "2027-02-04",
@@ -65,6 +83,15 @@
       "source": "Kult41"
     },
     {
+      "date": "2027-03-29",
+      "time": "19:00",
+      "title": "ABSOLUTE BODY CONTROL / PRAGER HANDGRIFF",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
       "date": "2027-04-01",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -72,6 +99,69 @@
       "city": "Bonn",
       "tags": "post-punk, darkwave, new wave, goth",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-04-04",
+      "time": "20:00",
+      "title": "BILLY NOMATES (Verlegt in den Club Bahnhof Ehrenfeld)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-04-08",
+      "time": "23:00",
+      "title": "A Night Like This – The Cure Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-04-11",
+      "time": "23:00",
+      "title": "AfterShow Party - Klangstabil / Mängelexemplar! Mit DJ MICHAEL",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-04-13",
+      "time": "23:00",
+      "title": "A Night Like This – The Cure Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-05-09",
+      "time": "19:00",
+      "title": "BEAUTIFUL NOISE FESTIVAL mit Desperate Journalist ‧ Black Doldrums ‧ Pretty Average",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, post punk, shoegaze, goth",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-05-09",
+      "time": "23:00",
+      "title": "BEAUTIFULL NOISE Aftershow Special",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, new wave, shoegaze, noise",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-05-19",
+      "time": "20:00",
+      "title": "BALANCING ACT / Support: THE DEADNOTES",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, postpunk",
+      "source": "blue-shell.de"
     },
     {
       "date": "2027-05-22",
@@ -83,6 +173,15 @@
       "source": "Kult41"
     },
     {
+      "date": "2027-05-22",
+      "time": "20:00",
+      "title": "ABGESAGT: LAS ROBERTAS / Support: BOI JUNO",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "shoegaze",
+      "source": "blue-shell.de"
+    },
+    {
       "date": "2027-07-01",
       "time": "19:00",
       "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
@@ -90,6 +189,402 @@
       "city": "Köln",
       "tags": "postpunk",
       "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-07-04",
+      "time": "19:00",
+      "title": "BARNABAS / TILLMATIC / MILEN",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "experimental",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-07-25",
+      "time": "20:00",
+      "title": "BEYOND BORDER ‧ RUEBI",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, postpunk, dark electro, Ref: siouxsie",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-08-10",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-08-13",
+      "time": "23:00",
+      "title": "Attaque Surprise Summer Special",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-05",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-11",
+      "time": "23:00",
+      "title": "A NIGHT LIKE THIS - THE CURE PARTY",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-14",
+      "time": "19:00",
+      "title": "Alienare / Minusheart / Misssuicide",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, goth, gothic, ebm",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-14",
+      "time": "23:00",
+      "title": "AFTER-SHOW-PARTY DELUXE",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, goth, gothic, ebm",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-25",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-26",
+      "time": "20:00",
+      "title": "Actors (Fällt aus! Neu: 08.11.22)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-10-30",
+      "time": "20:00",
+      "title": "22 PISTEPIRKKO / Support: TOM ASHFORTH AND THE PRESSED",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "experimental",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-02",
+      "time": "20:00",
+      "title": "Bleib Modern / M!R!M",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, synthwave, shoegaze, noise",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-04",
+      "time": "20:00",
+      "title": "BEEN STELLAR / Support: THE YOUTH PLAY",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "shoegaze",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-08",
+      "time": "20:00",
+      "title": "Actors / Bootblacks (Fällt aus! Neuer Termin in Planung)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-15",
+      "time": "23:00",
+      "title": "BACKTRACKS TO THE FUTURE (EBM | Industrial | Dark Electro)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-18",
+      "time": "19:00",
+      "title": "APE SHACK! / BILK 13 / AMIE & ME",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-23",
+      "time": "19:00",
+      "title": "Bloody Dead And Sexy / Days of Sorrow",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, post punk, dark wave, goth",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-23",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2027-11-30",
+      "time": "23:00",
+      "title": "BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "19:00",
+      "title": "Ab 23 Uhr: Temptation Club",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "20:00",
+      "title": "10 000 Russos / Support: Arcane Allies",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, drone",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "20:00",
+      "title": "Blood Command \"Praise Armageddonism Tour\" / Support: Phoxjaw",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "noise",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "22:00",
+      "title": "Ab 23 Uhr: SHELLSHOCK",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, shoegaze, Ref: joy division",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "A Night Like This – The Cure Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "A NIGHT LIKE THIS – THE CURE PARTY XVIII",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "A Night Like This – The Cure Party XIV",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: A Night Like This - The Cure Party Extra",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "a night like this, Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: ATTAQUE SURPRISE",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: ATTAQUE SURPRISE Spring Special",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: ATTAQUE SURPRISE Summer Special (Verlegt!)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, new wave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: COSMIC SLOP",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "new wave, Ref: killing joke",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: NEON PARADISE SPECIAL",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: ROSE CLUB 1986-94 Aftershow-Party - BackTracks To The Future",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "goth, ebm, industrial",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "ab 23 Uhr: Sunglasses at Night",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Sunglasses At Night - Party Special",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Temptation Club Party Special",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Tränentrinker - Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, dark wave, goth, gothic",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "ab 23 Uhr: Tränentrinker",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, dark wave, new wave, goth",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Velvet Vega",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Velvet Vega - Fällt aus",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Velvet Vega - Alternative Rock Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: the cure",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Violet Visions",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: joy division",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Violet Visions (Fällt aus)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: joy division",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "????-??-??",
+      "time": "23:00",
+      "title": "Ab 23 Uhr: Welcome to Cologne 2077",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "blue-shell.de"
     }
   ]
 }
