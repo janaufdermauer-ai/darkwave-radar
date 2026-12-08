@@ -1,24 +1,6 @@
 {
-  "updated_at": "08.12.2026, 19:25 Uhr",
+  "updated_at": "08.12.2026, 19:43 Uhr",
   "events": [
-    {
-      "date": "2026-12-11",
-      "time": "19:00",
-      "title": "RANDALE & LIEBE, die Party! (verlegt auf den 30.01.2027)",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "Ref: sisters of mercy, Ref: killing joke, Ref: gang of four",
-      "source": "blue-shell.de"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "19:00",
-      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "new wave",
-      "source": "blue-shell.de"
-    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -38,13 +20,13 @@
       "source": "Qrush"
     },
     {
-      "date": "2026-12-13",
-      "time": "19:00",
-      "title": "DER TO ‧ NEW GRAVITY ‧ ANCR TO PAST",
-      "venue": "Blue Shell",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "title": "3 Stündchen Da Da Dance",
+      "venue": "Tsunami Club",
       "city": "Köln",
-      "tags": "noise",
-      "source": "blue-shell.de"
+      "tags": "post-punk, nndw",
+      "source": "tsunami-club.de"
     },
     {
       "date": "2026-12-19",
@@ -56,22 +38,40 @@
       "source": "Qrush"
     },
     {
-      "date": "2026-12-29",
-      "time": "20:00",
-      "title": "SILK RABBITS",
-      "venue": "Blue Shell",
+      "date": "2026-12-19",
+      "time": "22:00",
+      "title": "SUNGLASSES AT NIGHT",
+      "venue": "Tsunami Club",
       "city": "Köln",
-      "tags": "noise",
-      "source": "blue-shell.de"
+      "tags": "80s wave, synthwave, Ref: boy harsher",
+      "source": "tsunami-club.de"
     },
     {
-      "date": "2026-12-29",
-      "time": "23:00",
-      "title": "GABBA GABBA HEY",
-      "venue": "Blue Shell",
+      "date": "2026-12-23",
+      "time": "20:00",
+      "title": "MODERN LOVE Homecoming Special",
+      "venue": "Tsunami Club",
       "city": "Köln",
-      "tags": "noise",
-      "source": "blue-shell.de"
+      "tags": "80s wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "21:00",
+      "title": "Silvester im Tsunami Club - Modern Love Special",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "new wave",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "22:00",
+      "title": "TAKE ME OUT!",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Ref: joy division",
+      "source": "tsunami-club.de"
     },
     {
       "date": "2027-01-07",
@@ -92,6 +92,24 @@
       "source": "gebaeude9.de"
     },
     {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "title": "MODERN LOVE FRÜHPARTY",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "22:00",
+      "title": "Odd Planets",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "post-punk, new wave, shoegaze, goth",
+      "source": "tsunami-club.de"
+    },
+    {
       "date": "2027-02-04",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -108,6 +126,33 @@
       "city": "Bonn",
       "tags": "Ref: and the banshees, Ref: siouxsie",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-02-24",
+      "time": "20:00",
+      "title": "MODERN LOVE FRÜHPARTY",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-03-06",
+      "time": "22:00",
+      "title": "TAKE ME OUT!",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "Ref: joy division",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2027-03-24",
+      "time": "20:00",
+      "title": "MODERN LOVE FRÜHPARTY",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "new wave, Ref: and the banshees, Ref: siouxsie, Ref: joy division",
+      "source": "tsunami-club.de"
     },
     {
       "date": "2027-04-01",
