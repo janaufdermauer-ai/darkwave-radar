@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
-import html
+from datetime import datetime, timedelta
 import re
+import time
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import requests
@@ -23,7 +23,8 @@ SITEMAP_URLS = [
     "https://www.blue-shell.de/event-pages-sitemap.xml",
     "https://www.blue-shell.de/sitemap.xml",
 ]
-MAX_WORKERS = 10
+MAX_WORKERS = 4
+MIN_LASTMOD = (NOW - timedelta(days=120)).strftime("%Y-%m-%d")
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
@@ -39,17 +40,6 @@ MONTHS_MAP = {
     "november": 11, "nov": 11,
     "dezember": 12, "december": 12, "dez": 12, "dec": 12,
 }
-
-
-def _extract_script_text(soup):
-    parts = []
-    for s in soup.find_all("script"):
-        raw = s.string or s.get_text() or ""
-        if len(raw) > 20 and ("post" in raw.lower() or "wave" in raw.lower() or "goth" in raw.lower() or "punk" in raw.lower() or "joke" in raw.lower() or "event" in raw.lower()):
-            unescaped = html.unescape(raw.replace("\\n", " ").replace("\\/", "/"))
-            cleaned = re.sub(r"<[^>]+>", " ", unescaped)
-            parts.append(cleaned)
-    return "\n".join(parts)
 
 
 def _parse_full_date_string(raw_str):
@@ -91,15 +81,29 @@ def _collect_event_urls(session):
 
     for sm_url in SITEMAP_URLS:
         try:
-            r = session.get(sm_url, headers=HEADERS, timeout=8)
+            r = session.get(sm_url, headers=HEADERS, timeout=10)
             if r.status_code != 200:
                 continue
-            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
-                clean = loc.split("#")[0].split("?")[0].rstrip("/")
-                if "blue-shell.de/events/" in clean:
-                    slug = clean.split("/events/")[-1]
-                    if slug and "/" not in slug:
-                        urls.add(clean)
+
+            # Einzelne <url>-Blöcke aus der Sitemap parsen und alte Archiv-Seiten via <lastmod> sofort aussortieren
+            url_blocks = re.findall(r"<url>(.*?)</url>", r.text, flags=re.IGNORECASE | re.DOTALL)
+            for block in url_blocks:
+                loc_m = re.search(r"<loc>(https?://[^<]+)</loc>", block, flags=re.IGNORECASE)
+                if not loc_m:
+                    continue
+                clean = loc_m.group(1).split("#")[0].split("?")[0].rstrip("/")
+                if "blue-shell.de/events/" not in clean:
+                    continue
+                slug = clean.split("/events/")[-1]
+                if not slug or "/" in slug:
+                    continue
+
+                mod_m = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})", block, flags=re.IGNORECASE)
+                if mod_m and mod_m.group(1) < MIN_LASTMOD:
+                    continue
+
+                urls.add(clean)
+
             if urls:
                 break
         except Exception:
@@ -119,16 +123,31 @@ def _collect_event_urls(session):
 
 
 def _fetch_event_detail(session, url):
-    try:
-        r = session.get(url, headers=HEADERS, timeout=6)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-        sub_soup = BeautifulSoup(r.text, "html.parser")
-    except Exception:
+    html_text = ""
+    for attempt in range(2):
+        try:
+            r = session.get(url, headers=HEADERS, timeout=8)
+            if r.status_code == 429:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            r.encoding = "utf-8"
+            html_text = r.text
+            break
+        except Exception:
+            time.sleep(0.5)
+
+    if not html_text:
         return None
 
-    script_text = _extract_script_text(sub_soup)
+    sub_soup = BeautifulSoup(html_text, "html.parser")
     full_text = clean_main_text(sub_soup)
+
+    # Wix Ricos-Absätze (hier stehen Genres wie "Post-Punk, Darkwave, New Wave, Coldwave")
+    ricos_text = "\n".join(
+        p.get_text(" ", strip=True)
+        for p in sub_soup.find_all(attrs={"data-ricos-paragraph": True})
+    )
     meta_text = "\n".join(
         (m.get("content") or "").strip()
         for m in sub_soup.find_all("meta")
@@ -142,22 +161,24 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    combined_text = f"{title}\n{full_text}\n{meta_text}\n{script_text}"
-    matched, hits = check_match(combined_text)
-    if not matched:
+    if any(w in title.lower() for w in ("fällt aus", "abgesagt", "cancelled")):
         return None
 
     hook_el = sub_soup.find(attrs={"data-hook": "event-full-date"})
     hook_text = hook_el.get_text(" ", strip=True) if hook_el else ""
     hook_date, hook_time = _parse_full_date_string(hook_text)
 
-    date = ld_date or hook_date or extract_date(combined_text)
+    date = hook_date or ld_date or extract_date(full_text)
     if not is_valid_event_date(date):
-        log(f"  [Blue Shell Skip] '{title}' -> Keyword-Treffer {hits[:2]}, aber Datum='{date}' (hook='{hook_text}')")
         return None
 
-    time_str = ld_time if (ld_time and ld_time != "--:--") else (
-        hook_time if (hook_time and hook_time != "--:--") else extract_time(combined_text)
+    searchable = f"{title}\n{ricos_text}\n{full_text}\n{meta_text}"
+    matched, hits = check_match(searchable)
+    if not matched:
+        return None
+
+    time_str = hook_time if (hook_time and hook_time != "--:--") else (
+        ld_time if (ld_time and ld_time != "--:--") else extract_time(searchable)
     )
 
     return {
@@ -178,7 +199,7 @@ def scrape():
 
     with requests.Session() as session:
         event_urls = _collect_event_urls(session)
-        log(f"Gefundene Event-Seiten (Blue Shell Sitemap): {len(event_urls)}")
+        log(f"Gefundene aktuelle Event-Seiten (Blue Shell): {len(event_urls)}")
         if not event_urls:
             return []
 
