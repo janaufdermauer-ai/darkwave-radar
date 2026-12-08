@@ -38,10 +38,11 @@ HARD_EXCLUDE_TERMS = (
     "hip-hop", "hip hop", "freestyle", "rap",
     "reggae", "rocksteady", "dancehall",
     "rockabilly", "psychobilly", "bluesrock",
-    "schlager", "karneval", "singer-songwriter"
+    "schlager", "karneval", "singer-songwriter", "indie-party", "modern love", "take me out", "king kong kicks", "indie party", "indie-party", "indie rock", "britpop", "power-pop", "power pop", "punk rock", "punkrock", "deutschpunk",
 )
 
 CORE_SCENE_TERMS = {
+    "post-punk", "postpunk", "post punk",
     "darkwave", "dark wave", "coldwave", "cold wave",
     "goth", "gothic", "gothic rock", "deathrock", "batcave",
     "ebm", "minimal synth", "minimal wave", "synth-punk", "synthpunk",
