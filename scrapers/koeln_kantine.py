@@ -1,8 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import re
 from urllib.parse import urljoin
-import requests
 from common import (
-    HEADERS,
     check_match,
     clean_main_text,
     extract_date,
@@ -21,44 +20,16 @@ MAX_WORKERS = 5
 def _collect_event_links(soup):
     links = []
     seen = set()
-
-    for el in soup.find_all(["a", "div", "article", "li"]):
-        raw_href = el.get("href") or el.get("data-href") or el.get("data-url") or ""
-        if not raw_href or raw_href.startswith(("#", "mailto:", "tel:")):
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if "/events/" not in href:
             continue
-
-        full = urljoin(BASE_URL, raw_href.strip()).split("#")[0].split("?")[0]
-        if not full.startswith(BASE_URL):
+        full = urljoin(BASE_URL, href).split("#")[0].split("?")[0].rstrip("/")
+        if full.endswith("/events"):
             continue
-
-        path = full[len(BASE_URL):].rstrip("/").lower()
-        if not path.startswith("/events/"):
-            continue
-        if any(ext in path for ext in (".jpg", ".jpeg", ".png", ".webp", ".pdf", ".ics")):
-            continue
-
         if full not in seen:
             seen.add(full)
             links.append(full)
-
-    # Backup über WP-API, falls /programm Links per JS rendert
-    if not links:
-        for api_path in ("/wp-json/wp/v2/event", "/wp-json/wp/v2/events", "/wp-json/wp/v2/posts"):
-            try:
-                r = requests.get(f"{BASE_URL}{api_path}?per_page=100", headers=HEADERS, timeout=8)
-                if r.ok and "application/json" in r.headers.get("content-type", ""):
-                    items = r.json()
-                    if isinstance(items, list):
-                        for item in items:
-                            link = str(item.get("link", "")).strip()
-                            if link and "/events/" in link and link not in seen:
-                                seen.add(link)
-                                links.append(link)
-                        if links:
-                            break
-            except Exception:
-                continue
-
     return links
 
 
@@ -74,31 +45,28 @@ def _parse_event_detail(url):
     if not is_valid_event_date(date_str):
         return None
 
-    h1 = soup.find("h1")
+    h1 = soup.find(["h1", "h3"])
     title = json_title or (" ".join(h1.get_text(" ", strip=True).split()) if h1 else "")
-    if not title:
-        for line in main_text.splitlines():
-            if len(line) >= 3 and not extract_date(line):
-                title = line
-                break
-
     if not title or any(w in title.lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
         return None
 
-    # Explizite Genre-/Meta-Labels (<span class="label-meta ...">) bevorzugt mit auswerten
-    meta_labels = [
-        " ".join(sp.get_text(" ", strip=True).split())
-        for sp in soup.select("span.label-meta")
-    ]
-    meta_text = "\n".join(m for m in meta_labels if m)
+    # "Beginn:" bevorzugen, sonst "Einlass:", sonst extract_time
+    m_beginn = re.search(r"beginn:\s*([01]?\d|2[0-3]):([0-5]\d)", main_text, re.I)
+    m_einlass = re.search(r"einlass:\s*([01]?\d|2[0-3]):([0-5]\d)", main_text, re.I)
+    if m_beginn:
+        time_str = f"{int(m_beginn.group(1)):02d}:{m_beginn.group(2)}"
+    elif json_time and json_time != "--:--":
+        time_str = json_time
+    elif m_einlass:
+        time_str = f"{int(m_einlass.group(1)):02d}:{m_einlass.group(2)}"
+    else:
+        time_str = extract_time(main_text)
 
-    searchable = f"{title}\n{meta_text}\n{main_text}"
-    matched, hits = check_match(searchable)
+    matched, hits = check_match(f"{title}\n{main_text}")
     if not matched:
         return None
 
-    time_str = json_time if (json_time and json_time != "--:--") else extract_time(main_text)
-    venue = "Yard Club (Kantine)" if "yard club" in f"{meta_text}\n{main_text}".lower() else "Die Kantine"
+    venue = "Yard Club (Kantine)" if "yard club" in main_text.lower() else "Die Kantine"
     tags_str = ", ".join(dict.fromkeys(hits))[:120]
 
     return {
@@ -120,7 +88,7 @@ def scrape():
 
     links = _collect_event_links(soup)
     if not links:
-        log("  [Kantine] Keine /events/-Links gefunden.")
+        log("  [Kantine] Keine /events/-Links im statischen HTML gefunden.")
         return []
 
     results = []
