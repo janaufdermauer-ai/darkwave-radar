@@ -19,11 +19,10 @@ from common import (
 
 PROGRAMM_URL = "https://www.blue-shell.de/programm"
 SITEMAP_URLS = [
-    "https://www.blue-shell.de/events-sitemap.xml",
     "https://www.blue-shell.de/event-pages-sitemap.xml",
     "https://www.blue-shell.de/sitemap.xml",
 ]
-MAX_WORKERS = 10
+MAX_WORKERS = 8
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
@@ -87,25 +86,9 @@ def _collect_event_urls(session):
             r = session.get(sm_url, headers=HEADERS, timeout=8)
             if r.status_code != 200:
                 continue
-            locs = re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE)
-            # Falls eine Sitemap-Index-Datei zurückkommt, Unter-Sitemaps mit "event" zuerst prüfen
-            sub_sitemaps = [u for u in locs if u.endswith(".xml") and "event" in u.lower()]
-            for sub_sm in sub_sitemaps[:5]:
-                try:
-                    sr = session.get(sub_sm, headers=HEADERS, timeout=8)
-                    if sr.status_code == 200:
-                        for sloc in re.findall(r"<loc>(https?://[^<]+)</loc>", sr.text, flags=re.IGNORECASE):
-                            clean = sloc.split("#")[0].split("?")[0].rstrip("/")
-                            if "/events/" in clean:
-                                slug = clean.split("/events/")[-1]
-                                if slug and "/" not in slug:
-                                    urls.add(clean)
-                except Exception:
-                    continue
-
-            for loc in locs:
+            for loc in re.findall(r"<loc>(https?://[^<]+)</loc>", r.text, flags=re.IGNORECASE):
                 clean = loc.split("#")[0].split("?")[0].rstrip("/")
-                if "/events/" in clean:
+                if "blue-shell.de/events/" in clean:
                     slug = clean.split("/events/")[-1]
                     if slug and "/" not in slug:
                         urls.add(clean)
@@ -119,7 +102,7 @@ def _collect_event_urls(session):
         if soup:
             for a in soup.find_all("a", href=True):
                 clean = urljoin(PROGRAMM_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-                if "/events/" in clean:
+                if "blue-shell.de/events/" in clean:
                     slug = clean.split("/events/")[-1]
                     if slug and "/" not in slug:
                         urls.add(clean)
