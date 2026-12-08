@@ -1,5 +1,5 @@
 from common import log, save_events_json
-from scrapers import bonn_kult41, bonn_namenlos, bonn_rpz, bonn_alte_vhs, bonn_bla, bonn_darkparty
+from scrapers import bonn_kult41, bonn_namenlos, bonn_rpz, bonn_alte_vhs, bonn_bla, bonn_darkparty, koeln_gebaeude9
 
 SCRAPERS = [
     bonn_kult41.scrape,
@@ -7,7 +7,8 @@ SCRAPERS = [
     bonn_rpz.scrape,
     bonn_alte_vhs.scrape,
     bonn_bla.scrape,
-    bonn_darkparty.scrape
+    bonn_darkparty.scrape,
+    koeln_gebaeude9.py
 ]
 
 
