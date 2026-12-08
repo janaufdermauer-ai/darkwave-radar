@@ -26,18 +26,53 @@ _MONTHS = {
     "dez": "12", "dezember": "12",
 }
 
-# Erkennt Wix-Event-Datumsstrings wie "11. Dez. 2026, 19:00" überall im HTML/JSON
+# Erkennt Wix-Event-Datumsstrings wie "11. Dez. 2026, 19:00"
 _WIX_DATE_RE = re.compile(
     r"(\d{1,2})\.\s*(Jan|Feb|Mär|Maerz|März|Apr|Mai|Jun|Jul|Aug|Sep|Sept|Okt|Nov|Dez)[a-zäöü]*\.?\s*(20\d{2})(?:,\s*(\d{1,2}:\d{2}))?",
     re.I,
 )
 
+# ISO-Datum wie "2026-12-11T19:00:00" oder "2026-12-11"
+_ISO_DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})(?:[T ](\d{2}:\d{2}))?")
+
+# Punkt-Datum wie "11.12.2026"
+_DOT_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+
 # Erkennt Zeilen in der VORSCHAU wie "31.01. LEGENDARY PINK DODS"
 _PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
 
 
+def _extract_date_and_time(text):
+    m = _WIX_DATE_RE.search(text)
+    if m:
+        day = int(m.group(1))
+        month = _MONTHS.get(m.group(2).lower()[:3])
+        year = int(m.group(3))
+        if month and 1 <= day <= 31:
+            d = f"{year}-{month}-{day:02d}"
+            if is_valid_event_date(d):
+                return d, (m.group(4) or "")
+
+    m = _ISO_DATE_RE.search(text)
+    if m:
+        d = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+        if is_valid_event_date(d):
+            return d, (m.group(4) or "")
+
+    m = _DOT_DATE_RE.search(text)
+    if m:
+        day = int(m.group(1))
+        month = int(m.group(2))
+        year = int(m.group(3))
+        if 1 <= day <= 31 and 1 <= month <= 12:
+            d = f"{year}-{month:02d}-{day:02d}"
+            if is_valid_event_date(d):
+                return d, ""
+
+    return "", ""
+
+
 def _extract_from_raw_html(raw_html):
-    """Durchsucht sowohl sichtbaren Text als auch eingebettete Wix-JSON-Strings."""
     found = []
     soup = BeautifulSoup(raw_html, "html.parser")
 
@@ -81,35 +116,31 @@ def _extract_from_raw_html(raw_html):
 
     # 2. Wix-Warmup-JSON & Script-Blöcke nach Event-Titeln + Datumsangaben absuchen
     unescaped = html.unescape(raw_html)
-    # JSON-Strings extrahieren ("..." mit sinnvoller Länge)
+    unescaped = unescaped.replace("\\/", "/")
+
+    for probe in ("SWEET DREAMS", "LEGENDARY PINK DODS", "New Wave", "2027"):
+        idx = unescaped.lower().find(probe.lower())
+        if idx != -1:
+            snippet = " ".join(unescaped[max(0, idx - 120): min(len(unescaped), idx + 180)].split())
+            log(f"  [Blue Shell Probe '{probe}'] {snippet}")
+
     strings = re.findall(r'"([^"\\]{4,220})"', unescaped)
 
     for idx, s in enumerate(strings):
-        m = _WIX_DATE_RE.search(s)
-        if not m:
-            continue
-        day = int(m.group(1))
-        month = _MONTHS.get(m.group(2).lower()[:3])
-        year = int(m.group(3))
-        if not month or not (1 <= day <= 31):
-            continue
-        date_str = f"{year}-{month}-{day:02d}"
-        if not is_valid_event_date(date_str):
+        date_str, time_str = _extract_date_and_time(s)
+        if not date_str:
             continue
 
-        time_str = m.group(4) or ""
-        # Kontext rund um das Datum im JSON einsammeln (Titel + Untertitel/Genre)
         window = strings[max(0, idx - 6): min(len(strings), idx + 7)]
         clean_window = [
             w.strip() for w in window
             if not w.startswith(("http", "/", "{", "[", "wix:", "comp-"))
-            and not _WIX_DATE_RE.search(w)
+            and not _extract_date_and_time(w)[0]
             and len(w.strip()) >= 4
         ]
         if not clean_window:
             continue
 
-        # Längster oder erster sauberer Kandidat als Titel, Rest als Genre/Kontext
         title = clean_window[0]
         context = "\n".join(clean_window)
         if any(bad in context.lower() for bad in ("verlegt auf", "abgesagt", "cancelled")):
