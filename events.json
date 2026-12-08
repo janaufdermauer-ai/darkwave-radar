@@ -1,6 +1,24 @@
 {
-  "updated_at": "08.12.2026, 16:09 Uhr",
+  "updated_at": "08.12.2026, 16:28 Uhr",
   "events": [
+    {
+      "date": "2026-12-09",
+      "time": "20:00",
+      "title": "Liveband Karaoke",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:00",
+      "title": "Glitter Funk",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
+    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -9,6 +27,60 @@
       "city": "Bonn",
       "tags": "post-punk",
       "source": "Kult41"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "22:00",
+      "title": "Just Like Heaven",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "postpunk, goth, gothic, just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "20:00",
+      "title": "Liveband Karaoke",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "21:00",
+      "title": "DJ Rinc & DJ Slim: Back to Back - Vinyl Bash",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "DEVOTIONAL Depeche Mode Special",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "dark wave, new wave, ebm, just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "20:00",
+      "title": "Liveband Karaoke",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "23:00",
+      "title": "Holy Bass",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "just like heaven",
+      "source": "Qrush"
     },
     {
       "date": "2027-01-07",
