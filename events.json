@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 18:51 Uhr",
+  "updated_at": "08.12.2026, 18:58 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -9,6 +9,15 @@
       "city": "Bonn",
       "tags": "post-punk",
       "source": "Kult41"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "1MEGA ‧ BOELL ‧ YOGA HILFT",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm",
+      "source": "blue-shell.de"
     },
     {
       "date": "2026-12-12",
@@ -63,6 +72,15 @@
       "city": "Bonn",
       "tags": "Ref: and the banshees, Ref: siouxsie",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-03-02",
+      "time": "20:00",
+      "title": "22 Pistepirkko (fällt aus)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm",
+      "source": "blue-shell.de"
     },
     {
       "date": "2027-04-01",
