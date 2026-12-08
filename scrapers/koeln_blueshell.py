@@ -1,189 +1,155 @@
-import random
+import html
 import re
-import time
-from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 from common import (
     HEADERS,
-    STRICT_BLACKLIST,
     check_match,
-    clean_main_text,
-    extract_date,
-    extract_json_ld_meta,
-    extract_time,
     is_valid_event_date,
     log,
 )
 
-BASE_URL = "https://www.konzertsuche.de"
-URL = "https://www.konzertsuche.de/koeln/blue-shell"
-REQUEST_DELAY = (1.5, 2.3)
+URL = "https://www.blue-shell.de/programm"
 
-PREFILTER_SKIP = (
-    "lachmuschel", "comedy", "poetry-slam", "poetry slam", "kabarett",
-    "karneval", "schlager", "hip-hop", "hiphop", "rap", "funk", "jazz",
-    "brass", "reggae", "afrobeat", "k-pop", "kpop",
-)
-
-_SESSION = requests.Session()
-_SESSION.headers.update(HEADERS)
-
-_MONTH_MAP = {
-    "januar": "01", "jan": "01",
-    "februar": "02", "feb": "02",
-    "maerz": "03", "märz": "03",
-    "april": "04", "apr": "04",
+_MONTHS = {
+    "jan": "01", "januar": "01",
+    "feb": "02", "februar": "02",
+    "mär": "03", "maerz": "03", "märz": "03",
+    "apr": "04", "april": "04",
     "mai": "05",
-    "juni": "06", "jun": "06",
-    "juli": "07", "jul": "07",
-    "august": "08", "aug": "08",
-    "september": "09", "sep": "09", "sept": "09",
-    "oktober": "10", "okt": "10",
-    "november": "11", "nov": "11",
-    "dezember": "12", "dez": "12",
+    "jun": "06", "juni": "06",
+    "jul": "07", "juli": "07",
+    "aug": "08", "august": "08",
+    "sep": "09", "sept": "09", "september": "09",
+    "okt": "10", "oktober": "10",
+    "nov": "11", "november": "11",
+    "dez": "12", "dezember": "12",
 }
 
-_SLUG_DATE_RE = re.compile(r"-(\d{1,2})-([a-zäöüß]+)(?:-(\d{4}))?$", re.I)
+# Erkennt Wix-Event-Datumsstrings wie "11. Dez. 2026, 19:00" überall im HTML/JSON
+_WIX_DATE_RE = re.compile(
+    r"(\d{1,2})\.\s*(Jan|Feb|Mär|Maerz|März|Apr|Mai|Jun|Jul|Aug|Sep|Sept|Okt|Nov|Dez)[a-zäöü]*\.?\s*(20\d{2})(?:,\s*(\d{1,2}:\d{2}))?",
+    re.I,
+)
+
+# Erkennt Zeilen in der VORSCHAU wie "31.01. LEGENDARY PINK DODS"
+_PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
 
 
-def _get_soup(url, timeout=12, retries=2):
-    for attempt in range(retries + 1):
-        time.sleep(random.uniform(*REQUEST_DELAY))
-        try:
-            r = _SESSION.get(url, timeout=timeout)
-            if r.status_code == 429:
-                wait = int(r.headers.get("Retry-After", 25))
-                log(f"  [Blue Shell] 429 Rate-Limit bei {url} – pausiere {wait}s...")
-                time.sleep(wait)
+def _extract_from_raw_html(raw_html):
+    """Durchsucht sowohl sichtbaren Text als auch eingebettete Wix-JSON-Strings."""
+    found = []
+    soup = BeautifulSoup(raw_html, "html.parser")
+
+    # 1. Gesamten lesbaren Text (inkl. VORSCHAU 2026/27) prüfen
+    visible_lines = [ln.strip() for ln in soup.get_text("\n").splitlines() if ln.strip()]
+
+    in_preview = False
+    current_year = 2026
+    for ln in visible_lines:
+        up = ln.upper()
+        if "VORSCHAU" in up:
+            in_preview = True
+            continue
+        if in_preview:
+            if ln.startswith("Bei uns im Club") or ln.startswith("Gefördert von"):
+                in_preview = False
                 continue
-            if not r.ok:
-                log(f"  [Blue Shell] HTTP {r.status_code} bei {url}")
-                return None
-            r.encoding = "utf-8"
-            return BeautifulSoup(r.text, "html.parser")
-        except Exception as e:
-            log(f"  [Blue Shell Fehler] {url}: {e}")
-            if attempt < retries:
-                time.sleep(3)
-    return None
+            if re.fullmatch(r"20\d{2}", ln):
+                current_year = int(ln)
+                continue
+            m = _PREVIEW_LINE_RE.match(ln)
+            if m:
+                day, month = int(m.group(1)), int(m.group(2))
+                title = " ".join(m.group(3).split())
+                if 1 <= day <= 31 and 1 <= month <= 12:
+                    date_str = f"{current_year}-{month:02d}-{day:02d}"
+                    if is_valid_event_date(date_str):
+                        blob = title + (" Legendary Pink Dots" if "legendary pink dods" in title.lower() else "")
+                        matched, hits = check_match(blob)
+                        if matched:
+                            found.append({
+                                "date": date_str,
+                                "time": "",
+                                "title": title[:160],
+                                "venue": "Blue Shell",
+                                "city": "Köln",
+                                "tags": ", ".join(dict.fromkeys(hits))[:120],
+                                "source": "blue-shell.de",
+                                "url": URL,
+                            })
 
+    # 2. Wix-Warmup-JSON & Script-Blöcke nach Event-Titeln + Datumsangaben absuchen
+    unescaped = html.unescape(raw_html)
+    # JSON-Strings extrahieren ("..." mit sinnvoller Länge)
+    strings = re.findall(r'"([^"\\]{4,220})"', unescaped)
 
-def _date_from_slug(url, ref_year=2026):
-    slug = url.rstrip("/").rsplit("/", 1)[-1].lower()
-    m = _SLUG_DATE_RE.search(slug)
-    if not m:
-        return ""
-    day = int(m.group(1))
-    month = _MONTH_MAP.get(m.group(2))
-    if not month or not (1 <= day <= 31):
-        return ""
-    year = int(m.group(3)) if m.group(3) else ref_year
-    candidate = f"{year}-{month}-{day:02d}"
-    if not is_valid_event_date(candidate) and not m.group(3):
-        candidate = f"{year + 1}-{month}-{day:02d}"
-    return candidate if is_valid_event_date(candidate) else ""
-
-
-def _collect_candidates(soup):
-    candidates = []
-    seen = set()
-    main = soup.find("main") or soup
-
-    for a in main.find_all("a", href=True):
-        if a.find_parent(attrs={"data-placement": ["event-recommend", "event-history", "sold-out-timeline"]}):
+    for idx, s in enumerate(strings):
+        m = _WIX_DATE_RE.search(s)
+        if not m:
             continue
-        href = a["href"].strip()
-        if "/konzert/" not in href:
+        day = int(m.group(1))
+        month = _MONTHS.get(m.group(2).lower()[:3])
+        year = int(m.group(3))
+        if not month or not (1 <= day <= 31):
             continue
-        full = urljoin(BASE_URL, href).split("#")[0].split("?")[0].rstrip("/")
-        if full in seen:
+        date_str = f"{year}-{month}-{day:02d}"
+        if not is_valid_event_date(date_str):
             continue
-        seen.add(full)
-        preview = " ".join(a.get_text(" ", strip=True).split())
-        blob = f"{preview} {full}".lower()
-        if any(bad in blob for bad in STRICT_BLACKLIST) or any(skip in blob for skip in PREFILTER_SKIP):
+
+        time_str = m.group(4) or ""
+        # Kontext rund um das Datum im JSON einsammeln (Titel + Untertitel/Genre)
+        window = strings[max(0, idx - 6): min(len(strings), idx + 7)]
+        clean_window = [
+            w.strip() for w in window
+            if not w.startswith(("http", "/", "{", "[", "wix:", "comp-"))
+            and not _WIX_DATE_RE.search(w)
+            and len(w.strip()) >= 4
+        ]
+        if not clean_window:
             continue
-        candidates.append((full, preview))
-    return candidates
 
+        # Längster oder erster sauberer Kandidat als Titel, Rest als Genre/Kontext
+        title = clean_window[0]
+        context = "\n".join(clean_window)
+        if any(bad in context.lower() for bad in ("verlegt auf", "abgesagt", "cancelled")):
+            continue
 
-def _parse_detail(url, preview):
-    soup = _get_soup(url, timeout=12)
-    if not soup:
-        return None
+        matched, hits = check_match(context)
+        if not matched:
+            continue
 
-    json_title, json_date, json_time = extract_json_ld_meta(soup)
-    info_box = soup.find(attrs={"data-placement": "event-info"})
-    info_text = " ".join(info_box.get_text(" ", strip=True).split()) if info_box else ""
-    main_text = clean_main_text(soup)
+        found.append({
+            "date": date_str,
+            "time": time_str,
+            "title": title[:160],
+            "venue": "Blue Shell",
+            "city": "Köln",
+            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "source": "blue-shell.de",
+            "url": URL,
+        })
 
-    date_str = (
-        json_date
-        if is_valid_event_date(json_date)
-        else (extract_date(info_text or main_text) or _date_from_slug(url))
-    )
-    if not is_valid_event_date(date_str):
-        return None
-
-    artists_box = soup.find(attrs={"data-placement": "event-artists"})
-    artists = []
-    if artists_box:
-        for a in artists_box.select('a[href^="/kuenstler/"]'):
-            name = " ".join(a.get_text(" ", strip=True).split())
-            if name and name not in artists:
-                artists.append(name)
-
-    h1 = soup.select_one("h1.page-title") or soup.find("h1")
-    h1_text = " ".join(h1.get_text(" ", strip=True).split()) if h1 else (json_title or preview)
-
-    if artists and h1_text and artists[0].lower() not in h1_text.lower():
-        title = f"{', '.join(artists)} – {h1_text}"
-    else:
-        title = ", ".join(artists) or h1_text
-
-    if not title or any(w in title.lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
-        return None
-
-    desc_box = soup.find(attrs={"data-placement": "event-description"})
-    desc_text = " ".join(desc_box.get_text(" ", strip=True).split()) if desc_box else ""
-
-    searchable = f"{title}\n{info_text}\n{desc_text}\n{main_text}"
-    matched, hits = check_match(searchable)
-    if not matched:
-        return None
-
-    time_str = json_time if (json_time and json_time != "--:--") else extract_time(info_text or main_text)
-
-    return {
-        "date": date_str,
-        "time": time_str,
-        "title": title[:160],
-        "venue": "Blue Shell",
-        "city": "Köln",
-        "tags": ", ".join(dict.fromkeys(hits))[:120],
-        "source": "konzertsuche.de",
-        "url": url,
-    }
+    return found
 
 
 def scrape():
-    log("\n=== BLUE SHELL KÖLN (konzertsuche.de) ===")
-    soup = _get_soup(URL, timeout=12)
-    if not soup:
+    log("\n=== BLUE SHELL KÖLN (blue-shell.de) ===")
+    try:
+        r = requests.get(URL, headers=HEADERS, timeout=15)
+        log(f"  [Blue Shell] HTTP {r.status_code} ({len(r.text)} Bytes)")
+        if not r.ok:
+            return []
+        r.encoding = "utf-8"
+    except Exception as e:
+        log(f"  [Blue Shell Fehler] {e}")
         return []
 
-    candidates = _collect_candidates(soup)
-    # Whitelist-/Keyword-Treffer aus dem Linktitel zuerst prüfen
-    candidates.sort(key=lambda item: 0 if check_match(item[1])[0] else 1)
-    log(f"  [Blue Shell] {len(candidates)} Konzerte auf konzertsuche.de gefunden, prüfe...")
+    items = _extract_from_raw_html(r.text)
 
     results = []
     seen = set()
-    for k_url, preview in candidates:
-        ev = _parse_detail(k_url, preview)
-        if not ev:
-            continue
+    for ev in items:
         key = (ev["date"], ev["title"].lower())
         if key in seen:
             continue
