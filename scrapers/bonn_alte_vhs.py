@@ -51,14 +51,23 @@ def scrape():
         if not title:
             continue
 
-        date = ld_date or extract_date(snippet) or extract_date(full_text)
-        time_str = ld_time or extract_time(snippet) or extract_time(full_text)
+        # Titel zuerst prüfen (fängt z.B. "am 14.11.26!" vor datumlosen Snippets ab)
+        date = extract_date(title) or ld_date or extract_date(full_text) or extract_date(snippet)
+
+        # 06:00 kommt oft aus UTC-Fallback-Timestamps -> lieber echte Uhrzeit aus dem Text nehmen
+        time_str = extract_time(full_text)
+        if time_str == "--:--":
+            time_str = extract_time(snippet)
+        if time_str == "--:--" and ld_time and ld_time != "06:00":
+            time_str = ld_time
+
         matched, hits = check_match(f"{title}\n{snippet}\n{full_text}")
 
         if not matched:
             log(f"  [Alte VHS] {date or '????-??-??'} | {title} -> übersprungen")
             continue
         if date and date < TODAY:
+            log(f"  [Alte VHS] {date} | {title} -> übersprungen (vergangen)")
             continue
 
         display_date = date or "????-??-??"
