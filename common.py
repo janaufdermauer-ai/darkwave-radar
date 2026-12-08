@@ -38,7 +38,7 @@ HARD_EXCLUDE_TERMS = (
     "hip-hop", "hip hop", "freestyle", "rap",
     "reggae", "rocksteady", "dancehall",
     "rockabilly", "psychobilly", "bluesrock",
-    "schlager", "karneval", "singer-songwriter", "modern love"
+    "schlager", "karneval", "singer-songwriter"
 )
 
 CORE_SCENE_TERMS = {
