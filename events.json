@@ -1,13 +1,229 @@
 {
-  "updated_at": "08.12.2026, 10:07 Uhr",
+  "updated_at": "08.12.2026, 10:27 Uhr",
   "events": [
     {
-      "date": "2026-12-10",
-      "time": "20:00",
-      "title": "Tumult61 – Offener Treff jeden Donnerstag",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "The Moobies + Keine Faxxen",
       "venue": "Kult41",
       "city": "Bonn",
-      "tags": "post-punk, postpunk, darkwave, dark wave",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "alternative-punkrock",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "post-punk",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, goth, gothic, gothic tumult",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "dark-wave",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "ebm",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "goth-rock",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "industrial",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "postpunk",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, darkwave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
+      "title": "darkwave",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, darkwave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
+      "title": "indy-rock",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, darkwave, goth, gothic",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-02-12",
+      "time": "19:00",
+      "title": "Lizzie and the Banshees",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "Ref: and the banshees, Ref: siouxsie",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "new-wave",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "noise",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "oldschool-industrial",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "ritual",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "synthpop",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "JOSEPH BOYS + ILLEGALE FARBEN",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "durchgegoren",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "euphorisierend",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "indie",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "ndw",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "punk-post-punk",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
       "source": "Kult41"
     }
   ]
