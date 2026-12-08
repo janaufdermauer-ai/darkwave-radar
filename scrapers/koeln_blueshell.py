@@ -1,6 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
-import html
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -8,6 +7,7 @@ import requests
 from common import (
     HEADERS,
     NOW,
+    TODAY,
     check_match,
     clean_main_text,
     extract_date,
@@ -41,51 +41,23 @@ MONTHS_MAP = {
 }
 
 
-def _extract_wix_embedded_text(soup):
-    chunks = []
-    for script in soup.find_all("script"):
-        sid = (script.get("id") or "").lower()
-        stype = (script.get("type") or "").lower()
-        if "wix-warmup-data" in sid or "ld+json" in stype:
-            raw = script.string or script.get_text() or ""
-            if raw:
-                # JSON-Escapes und HTML-Tags aus dem eingebetteten Text bereinigen
-                unescaped = html.unescape(raw.replace("\\n", " ").replace("\\/", "/"))
-                cleaned = re.sub(r"<[^>]+>", " ", unescaped)
-                chunks.append(cleaned)
-    return "\n".join(chunks)
+def _fallback_date(soup, text, raw_html):
+    date = extract_date(text)
+    if date:
+        return date
 
-
-def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
     for t in soup.find_all("time"):
         dt_attr = (t.get("datetime") or "").strip()
-        m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?", dt_attr)
+        m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})", dt_attr)
         if m_iso:
-            return m_iso.group(1), (m_iso.group(2) or "")
+            return m_iso.group(1)
 
-    combined = f"{text}\n{meta_text}"
-    d = extract_date(combined)
-    if d:
-        return d, ""
-
-    for pat in (
-        r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
-        r'"start"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?',
-        r'"date"\s*:\s*"(\d{4}-\d{2}-\d{2})',
-        r'"formattedDate"\s*:\s*"([^"]+)"',
-    ):
-        m = re.search(pat, raw_html)
-        if m:
-            val = m.group(1)
-            if re.match(r"^\d{4}-\d{2}-\d{2}$", val):
-                tm = m.group(2) if m.lastindex and m.lastindex >= 2 and m.group(2) else ""
-                return val, tm
-            parsed = extract_date(val)
-            if parsed:
-                return parsed, ""
+    m_json = re.search(r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})', raw_html)
+    if m_json:
+        return m_json.group(1)
 
     month_pat = "|".join(MONTHS_MAP.keys())
-    low = combined.lower()
+    low = text.lower()
 
     m1 = re.search(rf"\b(\d{{1,2}})\.?\s+({month_pat})\.?,?\s*(20\d{{2}})?\b", low)
     if m1:
@@ -93,7 +65,7 @@ def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
         month = MONTHS_MAP[m1.group(2)]
         year = int(m1.group(3)) if m1.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
         try:
-            return datetime(year, month, day).strftime("%Y-%m-%d"), ""
+            return datetime(year, month, day).strftime("%Y-%m-%d")
         except ValueError:
             pass
 
@@ -103,16 +75,17 @@ def _extract_wix_date_and_time(soup, text, meta_text, raw_html):
         day = int(m2.group(2))
         year = int(m2.group(3)) if m2.group(3) else (NOW.year + (1 if month < NOW.month - 1 else 0))
         try:
-            return datetime(year, month, day).strftime("%Y-%m-%d"), ""
+            return datetime(year, month, day).strftime("%Y-%m-%d")
         except ValueError:
             pass
 
-    return "", ""
+    return ""
 
 
 def _collect_event_urls(session):
     urls = set()
 
+    # 1. Wix Event-Sitemap auslesen (liefert alle /events/... URLs ohne JS)
     for sm_url in SITEMAP_URLS:
         try:
             r = session.get(sm_url, headers=HEADERS, timeout=8)
@@ -129,6 +102,7 @@ def _collect_event_urls(session):
         except Exception:
             continue
 
+    # 2. Fallback: falls doch Links direkt im HTML von /programm stehen
     if not urls:
         soup = fetch_soup(PROGRAMM_URL)
         if soup:
@@ -152,15 +126,7 @@ def _fetch_event_detail(session, url):
     except Exception:
         return None
 
-    wix_embedded = _extract_wix_embedded_text(sub_soup)
     full_text = clean_main_text(sub_soup)
-    meta_parts = [
-        (m.get("content") or "").strip()
-        for m in sub_soup.find_all("meta")
-        if m.get("content")
-    ]
-    meta_text = "\n".join(meta_parts)
-
     ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
 
     h1 = sub_soup.find("h1") or sub_soup.find("h2")
@@ -169,17 +135,18 @@ def _fetch_event_detail(session, url):
     if not title or len(title) < 2:
         return None
 
-    searchable = f"{title}\n{full_text}\n{meta_text}\n{wix_embedded}"
-    matched, hits = check_match(searchable)
+    date = ld_date or _fallback_date(sub_soup, full_text, raw_html)
+    if date and date < TODAY:
+        return None
+    if date and not is_valid_event_date(date):
+        return None
+    if not date:
+        return None
+
+    time_str = ld_time or extract_time(full_text)
+    matched, hits = check_match(f"{title}\n{full_text}")
     if not matched:
         return None
-
-    wix_date, wix_time = _extract_wix_date_and_time(sub_soup, searchable, meta_text, raw_html)
-    date = ld_date or wix_date
-    if not is_valid_event_date(date):
-        return None
-
-    time_str = ld_time or wix_time or extract_time(searchable)
 
     return {
         "date": date,
@@ -199,7 +166,7 @@ def scrape():
 
     with requests.Session() as session:
         event_urls = _collect_event_urls(session)
-        log(f"Gefundene Event-Seiten (Blue Shell): {len(event_urls)}")
+        log(f"Gefundene Event-Seiten (Blue Shell Sitemap): {len(event_urls)}")
         if not event_urls:
             return []
 
