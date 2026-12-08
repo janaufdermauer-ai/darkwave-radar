@@ -20,6 +20,7 @@ TARGETS = [
     ("https://www.konzertsuche.de/koeln/yard-club", "Yard Club (Kantine)", "Köln"),
     ("https://www.konzertsuche.de/koeln/em-druegge-pitter", "Em Drügge Pitter", "Köln"),
     ("https://www.konzertsuche.de/koeln/stadtgarten", "Stadtgarten", "Köln"),
+    ("https://www.konzertsuche.de/koeln/club-bahnhof-ehrenfeld", "Club Bahnhof Ehrenfeld", "Köln"),
 ]
 
 _MONTH_MAP = {
