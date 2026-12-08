@@ -8,7 +8,7 @@ SCRAPERS = [
     bonn_alte_vhs.scrape,
     bonn_bla.scrape,
     bonn_darkparty.scrape,
-    koeln_gebaeude9.py
+    koeln_gebaeude9.scrape
 ]
 
 
