@@ -61,7 +61,7 @@ CORE_SCENE_TERMS = {
     "just like heaven",
 }
 
-WEAK_ONLY_TERMS = {"new wave, "noise"}
+WEAK_ONLY_TERMS = {"new wave", "noise",}
 
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
