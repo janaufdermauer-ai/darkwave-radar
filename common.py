@@ -20,25 +20,24 @@ KEYWORDS = [
     "just like heaven",
 ]
 
-BAND_WHITELIST = [
-    "and the banshees", "siouxsie",
-    "joy division", "the cure", "bauhaus", "sisters of mercy",
-    "molchat doma", "lebanon hanover", "she past away", "boy harsher",
-    "killing joke", "gang of four", "christian death",
-    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
-    "grauzone", "malaria!", "xmal deutschland",
-]
-
 HARD_EXCLUDE_TERMS = (
+    # Hardcore / Metal / Emo (immer raus, außer echtes Darkwave/Goth/EBM)
     "post-hardcore", "post hardcore", "melodic hardcore",
     "metalcore", "deathcore", "screamo", "emocore",
+    # Fun- / Skate- / Ska- / Pop- / Deutschpunk
     "pop-punk", "pop punk", "skate-punk", "skate punk",
     "ska-punk", "ska punk", "folk-punk", "folk punk",
     "deutschpunk", "oi!", "streetpunk", "hardcore punk",
+    "power-pop", "power pop",
+    # Indie / Britpop / Mainstream-Partyreihen
+    "take me out", "modern love", "king kong kicks",
+    "indie party", "indie-party", "indie disco", "indie-disco",
+    "britpop", "80s party", "80er party", "90s party", "90er party",
+    # Sonstige Fremdgenres
     "hip-hop", "hip hop", "freestyle", "rap",
     "reggae", "rocksteady", "dancehall",
     "rockabilly", "psychobilly", "bluesrock",
-    "schlager", "karneval", "singer-songwriter", "indie-party", "modern love", "take me out", "king kong kicks", "indie party", "indie-party", "indie rock", "britpop", "power-pop", "power pop", "punk rock", "punkrock", "deutschpunk",
+    "schlager", "karneval", "singer-songwriter",
 )
 
 CORE_SCENE_TERMS = {
@@ -47,8 +46,15 @@ CORE_SCENE_TERMS = {
     "goth", "gothic", "gothic rock", "deathrock", "batcave",
     "ebm", "minimal synth", "minimal wave", "synth-punk", "synthpunk",
     "industrial", "dark electro", "nndw",
+    "gothic tumult", "a night like this", "dark night awake", "spleen",
+    "just like heaven",
 }
 
+STRICT_BLACKLIST = (
+    "post-hardcore", "post hardcore", "melodic hardcore",
+    "metalcore", "deathcore", "screamo",
+    "take me out", "modern love", "king kong kicks",
+)
 WEAK_ONLY_TERMS = {"noise"}
 
 MONTHS = {
