@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 19:07 Uhr",
+  "updated_at": "08.12.2026, 19:16 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -18,15 +18,6 @@
       "city": "Bonn",
       "tags": "postpunk, goth, gothic, just like heaven",
       "source": "Qrush"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "19:00",
-      "title": "DER TO ‧ NEW GRAVITY ‧ ANCR TO PAST",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "noise",
-      "source": "blue-shell.de"
     },
     {
       "date": "2026-12-19",
@@ -56,15 +47,6 @@
       "source": "gebaeude9.de"
     },
     {
-      "date": "2027-01-23",
-      "time": "19:00",
-      "title": "DEAD LIGHTS - XPQ-21 (Co-Headliner)",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "goth, gothic, ebm, industrial",
-      "source": "blue-shell.de"
-    },
-    {
       "date": "2027-02-04",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -81,15 +63,6 @@
       "city": "Bonn",
       "tags": "Ref: and the banshees, Ref: siouxsie",
       "source": "Kult41"
-    },
-    {
-      "date": "2027-02-19",
-      "time": "19:00",
-      "title": "DARKWAYS & CULT NOIR",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "post-punk, darkwave, goth, Ref: sisters of mercy",
-      "source": "blue-shell.de"
     },
     {
       "date": "2027-04-01",
