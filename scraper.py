@@ -2,7 +2,7 @@ import json
 import re
 import time
 from datetime import datetime
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
@@ -11,6 +11,7 @@ HEADERS = {
 }
 
 KULT41_URL = "https://kult41.de/veranstaltungen/alle-termine"
+NAMENLOS_URL = "https://www.regioactive.de/location/bonn/namenlos-lJmncPFdnK"
 
 KEYWORDS = [
     "post-punk", "postpunk", "post punk",
@@ -20,7 +21,8 @@ KEYWORDS = [
     "shoegaze", "goth", "gothic", "batcave",
     "ebm", "industrial", "nndw", "no wave",
     "drone", "noise", "experimental", "elektro-punk", "dark electro",
-    "gothic tumult", "a night like this", "dark night awake", "spleen"
+    "gothic tumult", "a night like this", "dark night awake", "spleen",
+    "just like heaven"
 ]
 
 BAND_WHITELIST = [
@@ -122,8 +124,9 @@ def check_match(text):
         return True, all_hits
     return False, []
 
+# --- QUELLE 1: KULT41 ---
 def scrape_kult41():
-    log(f"=== KULT41 CHECK (ab {TODAY}) ===")
+    log(f"\n=== 1. KULT41 CHECK ({KULT41_URL}) ===")
     soup = fetch_soup(KULT41_URL)
     if not soup:
         return []
@@ -137,16 +140,11 @@ def scrape_kult41():
 
     for a in body_copy.find_all("a", href=True):
         full_url = urljoin(KULT41_URL, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-        parsed = urlparse(full_url)
-        if parsed.netloc != "kult41.de":
+        if "kult41.de/events/" not in full_url:
             continue
-
-        parts = [p for p in parsed.path.split("/") if p]
-        if len(parts) != 2 or parts[0] != "events":
+        slug = full_url.split("/events/")[-1]
+        if "/" in slug or slug in ("tags", "tag", "kategorie", "category", "archiv", ""):
             continue
-        if parts[1] in ("tags", "tag", "kategorie", "category", "archiv"):
-            continue
-
         if full_url in seen_urls:
             continue
         seen_urls.add(full_url)
@@ -155,12 +153,10 @@ def scrape_kult41():
         snippet = " ".join(parent.get_text(" ", strip=True).split())[:300]
         event_links.append((full_url, snippet))
 
-    log(f"Gefundene echte Event-Seiten: {len(event_links)}")
-
+    log(f"Gefundene Event-Seiten: {len(event_links)}")
     results = []
-    seen_keys = set()
 
-    for idx, (url, snippet) in enumerate(event_links, 1):
+    for url, snippet in event_links:
         sub_soup = fetch_soup(url, timeout=10)
         if not sub_soup:
             continue
@@ -175,21 +171,11 @@ def scrape_kult41():
         time_str = ld_time or extract_time(full_text)
         matched, hits = check_match(full_text)
 
-        if not matched:
-            log(f"  [{idx:02d}] {date or '????-??-??'} | {title} -> kein Keyword")
-            continue
-
-        if date and date < TODAY:
-            log(f"  [{idx:02d}] {date} | {title} -> vergangen")
+        if not matched or (date and date < TODAY):
             continue
 
         display_date = date or "????-??-??"
-        dedup_key = (display_date, title.lower())
-        if dedup_key in seen_keys:
-            continue
-        seen_keys.add(dedup_key)
-
-        log(f"  [{idx:02d}] {display_date} | {title} -> TREFFER ({', '.join(hits)})")
+        log(f"  [Kult41] {display_date} | {title} -> TREFFER ({', '.join(hits[:3])})")
         results.append({
             "date": display_date,
             "time": time_str,
@@ -203,20 +189,102 @@ def scrape_kult41():
 
     return results
 
+# --- QUELLE 2: NAMENLOS BONN (REGIOACTIVE) ---
+def scrape_namenlos():
+    log(f"\n=== 2. NAMENLOS BONN ({NAMENLOS_URL}) ===")
+    soup = fetch_soup(NAMENLOS_URL)
+    if not soup:
+        return []
+
+    body_copy = BeautifulSoup(str(soup), "html.parser")
+    for tag in body_copy(["nav", "header", "footer"]):
+        tag.decompose()
+
+    event_links = []
+    seen_urls = set()
+
+    for a in body_copy.find_all("a", href=True):
+        full_url = urljoin(NAMENLOS_URL, a["href"]).split("#")[0].split("?")[0]
+        if "regioactive.de/" not in full_url:
+            continue
+        if not any(seg in full_url for seg in ("/konzert/", "/party/", "/veranstaltung/", "/event/")):
+            continue
+        if full_url in seen_urls:
+            continue
+        seen_urls.add(full_url)
+
+        parent = a.find_parent(["article", "li", "div", "tr"]) or a
+        snippet = " ".join(parent.get_text(" ", strip=True).split())[:350]
+        event_links.append((full_url, snippet))
+
+    log(f"Gefundene Event-Unterseiten im Namenlos: {len(event_links)}")
+    results = []
+
+    for url, snippet in event_links:
+        sub_soup = fetch_soup(url, timeout=10)
+        if not sub_soup:
+            continue
+
+        full_text = clean_main_text(sub_soup)
+        ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
+        h1 = sub_soup.find("h1") or sub_soup.find("h2")
+        title = ld_title or (h1.get_text(" ", strip=True) if h1 else "")
+        title = re.sub(r"\s+", " ", title).strip()
+        if not title:
+            continue
+
+        # Regioactive hat das Datum oft direkt in der URL (z.B. ...-2026-12-12-0fKR3pMmsq)
+        date = ld_date or extract_date(url) or extract_date(snippet) or extract_date(full_text)
+        time_str = ld_time or extract_time(snippet) or extract_time(full_text)
+        matched, hits = check_match(f"{title}\n{snippet}\n{full_text}")
+
+        if not matched:
+            log(f"  [Namenlos] {date or '????-??-??'} | {title} -> übersprungen")
+            continue
+        if date and date < TODAY:
+            continue
+
+        display_date = date or "????-??-??"
+        log(f"  [Namenlos] {display_date} | {title} -> TREFFER ({', '.join(hits[:3])})")
+        results.append({
+            "date": display_date,
+            "time": time_str,
+            "title": title,
+            "venue": "Namenlos",
+            "city": "Bonn",
+            "tags": ", ".join(hits[:4]),
+            "source": "Regioactive",
+        })
+        time.sleep(0.25)
+
+    return results
+
 def main():
-    events = scrape_kult41()
-    if not events:
-        log("0 Treffer – events.json bleibt unverändert.")
+    all_events = []
+    all_events.extend(scrape_kult41())
+    all_events.extend(scrape_namenlos())
+
+    if not all_events:
+        log("\n0 Treffer – events.json bleibt unverändert.")
         return
 
-    events.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    # Sicherheits-Deduplizierung auf (Datum, Titel)
+    unique = []
+    seen = set()
+    for ev in all_events:
+        key = (ev["date"], ev["title"].lower())
+        if key not in seen:
+            seen.add(key)
+            unique.append(ev)
+
+    unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
     output = {
         "updated_at": NOW.strftime("%d.%m.%Y, %H:%M Uhr"),
-        "events": events,
+        "events": unique,
     }
     with open("events.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    log(f"\nFertig! {len(events)} Kult41-Events in events.json gespeichert.")
+    log(f"\nFertig! {len(unique)} Bonn-Events (Kult41 + Namenlos) in events.json gespeichert.")
 
 if __name__ == "__main__":
     main()
