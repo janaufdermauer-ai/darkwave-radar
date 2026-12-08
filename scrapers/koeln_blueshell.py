@@ -24,7 +24,7 @@ SITEMAP_URLS = [
     "https://www.blue-shell.de/sitemap.xml",
 ]
 MAX_WORKERS = 4
-MIN_LASTMOD = (NOW - timedelta(days=120)).strftime("%Y-%m-%d")
+MIN_LASTMOD = (NOW - timedelta(days=300)).strftime("%Y-%m-%d")
 
 MONTHS_MAP = {
     "januar": 1, "january": 1, "jan": 1,
