@@ -1,7 +1,7 @@
 import re
 from urllib.parse import urljoin
-import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 from common import (
     HEADERS,
     check_match,
@@ -35,6 +35,47 @@ _WIX_DATE_RE = re.compile(
 _PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
 
 
+def _fetch_full_rendered_html():
+    """Öffnet blue-shell.de/programm mit Playwright und klickt alle 'Mehr laden'-Seiten durch."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent=HEADERS.get("User-Agent", ""),
+            locale="de-DE",
+        )
+        page = context.new_page()
+        page.goto(URL, wait_until="networkidle", timeout=45000)
+
+        # Warten bis die ersten Event-Items gerendert sind
+        try:
+            page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
+        except Exception:
+            pass
+
+        # Bis zu 15x auf "Mehr laden" klicken, solange der Button sichtbar ist
+        for _ in range(15):
+            btn = page.locator('button[data-hook="load-more-button"]')
+            if btn.count() == 0 or not btn.first.is_visible():
+                break
+            prev_count = page.locator('li[data-hook="event-list-item"]').count()
+            try:
+                btn.first.scroll_into_view_if_needed(timeout=5000)
+                btn.first.click(timeout=5000)
+                # Warten bis neue Items dazugekommen sind oder kurze Pause
+                page.wait_for_function(
+                    f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
+                    timeout=6000,
+                )
+            except Exception:
+                page.wait_for_timeout(1500)
+                if page.locator('li[data-hook="event-list-item"]').count() <= prev_count:
+                    break
+
+        html_content = page.content()
+        browser.close()
+        return html_content
+
+
 def _parse_wix_date_parts(raw_text, fallback_year=2026):
     m = _WIX_DATE_RE.search(raw_text)
     if m:
@@ -63,42 +104,10 @@ def _parse_wix_date_parts(raw_text, fallback_year=2026):
     return "", ""
 
 
-def _enrich_from_event_page(ev_url, current_title, current_desc, current_date, current_time):
-    """Liest ergänzende Infos von einer /events/...-Detailseite über Wix data-hook."""
-    if not ev_url or ev_url == URL or "/events/" not in ev_url:
-        return current_title, current_desc, current_date, current_time
-
-    try:
-        r = requests.get(ev_url, headers=HEADERS, timeout=12)
-        if not r.ok:
-            return current_title, current_desc, current_date, current_time
-        r.encoding = "utf-8"
-        dsoup = BeautifulSoup(r.text, "html.parser")
-    except Exception:
-        return current_title, current_desc, current_date, current_time
-
-    h1 = dsoup.select_one('[data-hook="event-title"]')
-    desc = dsoup.select_one('[data-hook="event-description"]')
-    short_date = dsoup.select_one('[data-hook="event-short-date"]')
-    full_date = dsoup.select_one('[data-hook="date"], [data-hook="event-date"]')
-
-    title = " ".join(h1.get_text(" ", strip=True).split()) if h1 else current_title
-    detail_desc = " ".join(desc.get_text(" ", strip=True).split()) if desc else ""
-    merged_desc = "\n".join(x for x in (current_desc, detail_desc) if x and x != current_desc) or current_desc
-
-    date_source = " ".join(
-        x.get_text(" ", strip=True) for x in (full_date, short_date) if x
-    )
-    parsed_date, parsed_time = _parse_wix_date_parts(date_source)
-    final_date = parsed_date or current_date
-    final_time = parsed_time or current_time
-    return title or current_title, merged_desc, final_date, final_time
-
-
 def _parse_wix_event_list(soup):
     found = []
     items = soup.select('li[data-hook="event-list-item"]')
-    log(f"  [Blue Shell] {len(items)} event-list-item Elemente im HTML gefunden.")
+    log(f"  [Blue Shell] {len(items)} event-list-item Elemente insgesamt geladen.")
 
     for item in items:
         title_el = item.select_one('[data-hook="ev-list-item-title"]')
@@ -121,17 +130,7 @@ def _parse_wix_event_list(soup):
         if not is_valid_event_date(date_str):
             continue
 
-        log(f"  [Blue Shell Item] {date_str} {time_str} | {title} | {desc}")
-
         matched, hits = check_match(f"{title}\n{desc}")
-        if not matched and ev_url != URL:
-            title, desc, date_str, time_str = _enrich_from_event_page(
-                ev_url, title, desc, date_str, time_str
-            )
-            if not is_valid_event_date(date_str):
-                continue
-            matched, hits = check_match(f"{title}\n{desc}")
-
         if not matched:
             continue
 
@@ -205,16 +204,12 @@ def _parse_preview_list(soup):
 def scrape():
     log("\n=== BLUE SHELL KÖLN (blue-shell.de) ===")
     try:
-        r = requests.get(URL, headers=HEADERS, timeout=15)
-        if not r.ok:
-            log(f"  [Blue Shell] HTTP {r.status_code} bei {URL}")
-            return []
-        r.encoding = "utf-8"
+        rendered_html = _fetch_full_rendered_html()
     except Exception as e:
-        log(f"  [Blue Shell Fehler] {e}")
+        log(f"  [Blue Shell Playwright-Fehler] {e}")
         return []
 
-    soup = BeautifulSoup(r.text, "html.parser")
+    soup = BeautifulSoup(rendered_html, "html.parser")
     items = _parse_wix_event_list(soup) + _parse_preview_list(soup)
 
     results = []
