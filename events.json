@@ -1,6 +1,24 @@
 {
-  "updated_at": "08.12.2026, 19:16 Uhr",
+  "updated_at": "08.12.2026, 19:25 Uhr",
   "events": [
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "RANDALE & LIEBE, die Party! (verlegt auf den 30.01.2027)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "Ref: sisters of mercy, Ref: killing joke, Ref: gang of four",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "new wave",
+      "source": "blue-shell.de"
+    },
     {
       "date": "2026-12-12",
       "time": "19:00",
@@ -20,6 +38,15 @@
       "source": "Qrush"
     },
     {
+      "date": "2026-12-13",
+      "time": "19:00",
+      "title": "DER TO ‧ NEW GRAVITY ‧ ANCR TO PAST",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "noise",
+      "source": "blue-shell.de"
+    },
+    {
       "date": "2026-12-19",
       "time": "21:00",
       "title": "DEVOTIONAL Depeche Mode Special",
@@ -27,6 +54,24 @@
       "city": "Bonn",
       "tags": "dark wave, new wave, ebm",
       "source": "Qrush"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:00",
+      "title": "SILK RABBITS",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "noise",
+      "source": "blue-shell.de"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "23:00",
+      "title": "GABBA GABBA HEY",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "noise",
+      "source": "blue-shell.de"
     },
     {
       "date": "2027-01-07",
