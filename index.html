@@ -118,16 +118,43 @@
       position: sticky;
       top: 0;
       z-index: 5;
-      background: rgba(13, 13, 13, 0.94);
+      background: rgba(13, 13, 13, 0.96);
       backdrop-filter: blur(4px);
-      color: var(--muted);
+      color: var(--accent);
       font-size: 18px;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 14px 0 6px;
       border-bottom: 1px solid #7a7a85;
+      padding: 6px 0;
+      margin: 28px 0 8px;
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      cursor: pointer;
+      user-select: none;
+    }
+    .month:first-child {
+      margin-top: 6px;
+    }
+    .month-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .month-caret {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .month-meta {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+    .month-events.collapsed {
+      display: none;
     }
     .event {
       padding: 12px 0;
@@ -265,6 +292,8 @@
     let currentType = "ALL";
     let onlyWeekend = false;
     let searchQuery = "";
+    let expandedMonths = new Set();
+    let initializedMonths = false;
 
     function esc(str) {
       return String(str ?? "")
@@ -404,56 +433,103 @@
         return;
       }
 
-      const monthCounts = {};
+      const monthGroups = [];
+      const groupMap = new Map();
+
       for (const e of filtered) {
         const d = new Date(e.date + "T12:00:00");
+        const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
         const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-        monthCounts[mLabel] = (monthCounts[mLabel] || 0) + 1;
+        if (!groupMap.has(mKey)) {
+          const grp = { key: mKey, label: mLabel, events: [] };
+          groupMap.set(mKey, grp);
+          monthGroups.push(grp);
+        }
+        groupMap.get(mKey).events.push(e);
       }
 
+      if (!initializedMonths && monthGroups.length > 0) {
+        expandedMonths = new Set([monthGroups[0].key]);
+        initializedMonths = true;
+      }
+
+      let globalIdx = 0;
       let html = "";
-      let lastMonth = "";
 
-      filtered.forEach((e, idx) => {
-        const d = new Date(e.date + "T12:00:00");
-        const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-        if (mLabel !== lastMonth) {
-          html += `<div class="month"><span>${mLabel}</span><span>${monthCounts[mLabel]}</span></div>`;
-          lastMonth = mLabel;
-        }
-
-        const tags = cleanTags(e.tags);
-        const tagPills = tags
-          .map(t => {
-            const sel = searchQuery === t.toLowerCase() ? "selected" : "";
-            return `<span class="tag ${sel}" onclick="toggleSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`;
-          })
-          .join("");
-
-        const venueSelected = searchQuery === (e.venue || "").toLowerCase() ? "selected" : "";
+      for (let gIdx = 0; gIdx < monthGroups.length; gIdx++) {
+        const grp = monthGroups[gIdx];
+        const isOpen = searchQuery.length > 0 || expandedMonths.has(grp.key);
+        const caret = isOpen ? "▾" : "▸";
+        const countText = `${grp.events.length} ${grp.events.length === 1 ? "Termin" : "Termine"}`;
 
         html += `
-          <div class="event">
-            <div class="row-top">
-              <div>${formatDateBlock(e)}</div>
-              <span>${esc(e.city || "")}</span>
-            </div>
-            <div>
-              <div class="title">${esc(e.title)}</div>
-              <div class="details">
-                <span class="venue-link ${venueSelected}" onclick="toggleSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
+          <div class="month" data-month-key="${grp.key}" role="button" tabindex="0" aria-expanded="${isOpen}">
+            <span class="month-left">
+              <span class="month-caret">${caret}</span>
+              <span>${esc(grp.label)}</span>
+            </span>
+            <span class="month-meta">${countText}</span>
+          </div>
+          <div class="month-events ${isOpen ? "" : "collapsed"}">`;
+
+        for (const e of grp.events) {
+          const idx = globalIdx++;
+          const tags = cleanTags(e.tags);
+          const tagPills = tags
+            .map(t => {
+              const sel = searchQuery === t.toLowerCase() ? "selected" : "";
+              return `<span class="tag ${sel}" onclick="toggleSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`;
+            })
+            .join("");
+
+          const venueSelected = searchQuery === (e.venue || "").toLowerCase() ? "selected" : "";
+
+          html += `
+            <div class="event">
+              <div class="row-top">
+                <div>${formatDateBlock(e)}</div>
+                <span>${esc(e.city || "")}</span>
               </div>
-            </div>
-            <div class="actions">
-              <a class="act-btn" href="${esc(getInfoUrl(e))}" target="_blank" rel="noopener noreferrer" title="Infos & Tickets suchen">↗</a>
-              <button class="act-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
-            </div>
-            ${tagPills ? `<div class="tags">${tagPills}</div>` : ""}
-          </div>`;
-      });
+              <div>
+                <div class="title">${esc(e.title)}</div>
+                <div class="details">
+                  <span class="venue-link ${venueSelected}" onclick="toggleSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
+                </div>
+              </div>
+              <div class="actions">
+                <a class="act-btn" href="${esc(getInfoUrl(e))}" target="_blank" rel="noopener noreferrer" title="Infos & Tickets suchen">↗</a>
+                <button class="act-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
+              </div>
+              ${tagPills ? `<div class="tags">${tagPills}</div>` : ""}
+            </div>`;
+        }
+
+        html += `</div>`;
+      }
 
       list.innerHTML = html;
     }
+
+    document.getElementById("list").addEventListener("click", (ev) => {
+      const mEl = ev.target.closest(".month");
+      if (!mEl) return;
+      const key = mEl.dataset.monthKey;
+      if (!key) return;
+      if (expandedMonths.has(key)) {
+        expandedMonths.delete(key);
+      } else {
+        expandedMonths.add(key);
+      }
+      render();
+    });
+
+    document.getElementById("list").addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const mEl = ev.target.closest(".month");
+      if (!mEl) return;
+      ev.preventDefault();
+      mEl.click();
+    });
 
     document.getElementById("filters").addEventListener("click", (ev) => {
       const btn = ev.target.closest("button");
@@ -461,6 +537,7 @@
       if (btn.id === "we-toggle") {
         onlyWeekend = !onlyWeekend;
         btn.classList.toggle("we-active", onlyWeekend);
+        initializedMonths = false;
         render();
         return;
       }
@@ -468,6 +545,7 @@
         document.querySelectorAll("#filters button[data-city]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentCity = btn.dataset.city;
+        initializedMonths = false;
         render();
         return;
       }
@@ -475,6 +553,7 @@
         document.querySelectorAll("#filters button[data-type]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentType = btn.dataset.type;
+        initializedMonths = false;
         render();
       }
     });
