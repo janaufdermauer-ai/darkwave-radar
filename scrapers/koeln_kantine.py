@@ -1,7 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urljoin
 import requests
-from bs4 import BeautifulSoup
 from common import (
     HEADERS,
     check_match,
@@ -33,9 +32,7 @@ def _collect_event_links(soup):
             continue
 
         path = full[len(BASE_URL):].rstrip("/").lower()
-        if "/events/" not in f"{path}/" and not path.startswith("/events"):
-            continue
-        if path in ("", "/events", "/programm"):
+        if not path.startswith("/events/"):
             continue
         if any(ext in path for ext in (".jpg", ".jpeg", ".png", ".webp", ".pdf", ".ics")):
             continue
@@ -44,11 +41,11 @@ def _collect_event_links(soup):
             seen.add(full)
             links.append(full)
 
-    # Falls auf /programm keine /events/-Links im HTML standen: WP-API als Backup prüfen
+    # Backup über WP-API, falls /programm Links per JS rendert
     if not links:
         for api_path in ("/wp-json/wp/v2/event", "/wp-json/wp/v2/events", "/wp-json/wp/v2/posts"):
             try:
-                r = requests.get(f"{BASE_URL}{api_path}?per_page=50", headers=HEADERS, timeout=8)
+                r = requests.get(f"{BASE_URL}{api_path}?per_page=100", headers=HEADERS, timeout=8)
                 if r.ok and "application/json" in r.headers.get("content-type", ""):
                     items = r.json()
                     if isinstance(items, list):
@@ -88,14 +85,20 @@ def _parse_event_detail(url):
     if not title or any(w in title.lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
         return None
 
-    # Auf der Detailseite stecken Titel, Beschreibung und oft auch Tags/Genre-Hinweise
-    searchable = f"{title}\n{main_text}"
+    # Explizite Genre-/Meta-Labels (<span class="label-meta ...">) bevorzugt mit auswerten
+    meta_labels = [
+        " ".join(sp.get_text(" ", strip=True).split())
+        for sp in soup.select("span.label-meta")
+    ]
+    meta_text = "\n".join(m for m in meta_labels if m)
+
+    searchable = f"{title}\n{meta_text}\n{main_text}"
     matched, hits = check_match(searchable)
     if not matched:
         return None
 
     time_str = json_time if (json_time and json_time != "--:--") else extract_time(main_text)
-    venue = "Yard Club (Kantine)" if "yard club" in main_text.lower() else "Die Kantine"
+    venue = "Yard Club (Kantine)" if "yard club" in f"{meta_text}\n{main_text}".lower() else "Die Kantine"
     tags_str = ", ".join(dict.fromkeys(hits))[:120]
 
     return {
