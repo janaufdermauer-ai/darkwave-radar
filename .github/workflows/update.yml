@@ -22,9 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Abhängigkeiten installieren
-        run: |
-          pip install requests beautifulsoup4 playwright
-          playwright install --with-deps chromium
+     run: pip install requests beautifulsoup4
 
       - name: Scraper starten
         run: python run_all.py
