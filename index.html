@@ -18,6 +18,7 @@
       --accent: #ffffff;
       --we: #c084fc;
       --soon: #34d399;
+      --party: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -91,18 +92,28 @@
       display: flex;
       align-items: center;
     }
-    input[type="search"] {
+    input[type="text"] {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--fg);
       font-family: inherit;
       font-size: 12px;
-      padding: 7px 10px;
+      padding: 7px 32px 7px 10px;
       outline: none;
     }
-    input[type="search"]:focus { border-color: #555; }
-    input[type="search"]::placeholder { color: #555; }
+    input[type="text"]:focus { border-color: #555; }
+    input[type="text"]::placeholder { color: #555; }
+    .clear-btn {
+      position: absolute;
+      right: 4px;
+      border: none;
+      padding: 3px 7px;
+      font-size: 13px;
+      color: var(--muted);
+      display: none;
+    }
+    .clear-btn.visible { display: block; }
     .month {
       position: sticky;
       top: 0;
@@ -135,12 +146,21 @@
       color: var(--muted);
       font-size: 11px;
     }
-    .date-badge.weekend { color: var(--we); font-weight: 600; }
+    .date-badge { color: var(--we); font-weight: 600; }
     .soon-pill {
       color: var(--soon);
       border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 0 5px;
       font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+    .type-pill {
+      color: var(--party);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0 4px;
+      font-size: 9.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-left: 6px;
@@ -159,7 +179,27 @@
       cursor: pointer;
       border-bottom: 1px dotted #444;
     }
-    .venue-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .venue-link:hover, .venue-link.selected {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      align-self: center;
+    }
+    .act-btn {
+      font-size: 10px;
+      padding: 3px 7px;
+      color: var(--muted);
+      border: 1px solid #1f1f26;
+      text-decoration: none;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .act-btn:hover { color: var(--accent); border-color: #555; }
     .tags {
       grid-column: 1 / -1;
       display: flex;
@@ -175,16 +215,10 @@
       font-size: 10.5px;
       cursor: pointer;
     }
-    .tag:hover { color: var(--fg); border-color: #444; }
-    .ics-btn {
-      font-size: 10px;
-      padding: 3px 7px;
-      color: var(--muted);
-      border-color: #1f1f26;
-      white-space: nowrap;
-      align-self: center;
+    .tag:hover, .tag.selected {
+      color: var(--accent);
+      border-color: #555;
     }
-    .ics-btn:hover { color: var(--accent); border-color: #555; }
   </style>
 </head>
 <body>
@@ -204,9 +238,14 @@
       <button data-city="NRW">Rest NRW</button>
       <span class="sep">|</span>
       <button id="we-toggle" type="button">Fr–So</button>
+      <span class="sep">|</span>
+      <button class="active" data-type="ALL">Live & DJ</button>
+      <button data-type="LIVE">Nur Live</button>
+      <button data-type="PARTY">Party / DJ</button>
     </div>
     <div class="search-wrap">
-      <input type="search" id="search" placeholder="Suche nach Band, Club (Tsunami, Asimmetric…) oder Tag (post-punk, drone)…" />
+      <input type="text" id="search" placeholder="Suche nach Band, Club (Tsunami, Asimmetric…) oder Tag (Taste /)" />
+      <button type="button" id="clear-search" class="clear-btn" title="Filter löschen">×</button>
     </div>
   </div>
 
@@ -215,9 +254,15 @@
   <script>
     const DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    const PARTY_HINTS = [
+      "gothic tumult", "a night like this", "dark night awake", "spleen",
+      "just like heaven", "da da dance", "depeche mode special", "tanz den gummitwist",
+      "party", "dj-set", "dj set", "clubnacht", "aftershow"
+    ];
 
     let allEvents = [];
     let currentCity = "ALL";
+    let currentType = "ALL";
     let onlyWeekend = false;
     let searchQuery = "";
 
@@ -229,6 +274,29 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isPartyEvent(e) {
+      const blob = `${e.title || ""} ${e.tags || ""}`.toLowerCase();
+      return PARTY_HINTS.some(h => blob.includes(h)) || /\bdj\b/.test(blob);
+    }
+
+    function cleanTags(rawTags) {
+      const items = String(rawTags || "")
+        .split(",")
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const seen = new Set();
+      const out = [];
+      for (const tag of items) {
+        const norm = tag.toLowerCase().replace(/[\s\-]+/g, "");
+        if (norm === "goth" && items.some(x => x.toLowerCase() === "gothic")) continue;
+        if (seen.has(norm)) continue;
+        seen.add(norm);
+        out.push(tag);
+      }
+      return out;
+    }
+
     function getDayDiff(iso) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -236,19 +304,24 @@
       return Math.round((target - today) / 86400000);
     }
 
-    function formatDateBlock(iso, time) {
-      const d = new Date(iso + "T12:00:00");
-      const dow = d.getDay();
-      const isWeekend = dow === 5 || dow === 6 || dow === 0;
-      const base = `${DAYS[dow]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
-      const diff = getDayDiff(iso);
+    function formatDateBlock(e) {
+      const d = new Date(e.date + "T12:00:00");
+      const base = `${DAYS[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+      const diff = getDayDiff(e.date);
 
       let soonBadge = "";
       if (diff === 0) soonBadge = `<span class="soon-pill">Heute</span>`;
       else if (diff === 1) soonBadge = `<span class="soon-pill">Morgen</span>`;
       else if (diff > 1 && diff <= 6) soonBadge = `<span class="soon-pill">Diese Woche</span>`;
 
-      return `<span class="date-badge ${isWeekend ? "weekend" : ""}">${base} · ${esc(time || "--:--")}</span>${soonBadge}`;
+      const typeBadge = isPartyEvent(e) ? `<span class="type-pill">DJ / Party</span>` : "";
+      return `<span class="date-badge">${base} · ${esc(e.time || "--:--")}</span>${soonBadge}${typeBadge}`;
+    }
+
+    function getInfoUrl(e) {
+      if (e.url && /^https?:\/\//i.test(e.url)) return e.url;
+      const q = encodeURIComponent(`${e.title} ${e.venue || ""} ${e.city || ""} ${e.date}`);
+      return `https://duckduckgo.com/?q=${q}`;
     }
 
     function downloadIcs(idx) {
@@ -284,11 +357,17 @@
       URL.revokeObjectURL(url);
     }
 
-    function setSearch(val) {
+    function toggleSearch(val) {
       const input = document.getElementById("search");
-      input.value = val;
-      searchQuery = val.trim().toLowerCase();
+      const next = searchQuery === val.trim().toLowerCase() ? "" : val;
+      input.value = next;
+      searchQuery = next.trim().toLowerCase();
+      updateClearBtn();
       render();
+    }
+
+    function updateClearBtn() {
+      document.getElementById("clear-search").classList.toggle("visible", searchQuery.length > 0);
     }
 
     function render() {
@@ -302,6 +381,12 @@
         if (onlyWeekend) {
           const dow = new Date(e.date + "T12:00:00").getDay();
           if (dow !== 5 && dow !== 6 && dow !== 0) return false;
+        }
+
+        if (currentType !== "ALL") {
+          const party = isPartyEvent(e);
+          if (currentType === "LIVE" && party) return false;
+          if (currentType === "PARTY" && !party) return false;
         }
 
         if (searchQuery) {
@@ -319,7 +404,6 @@
         return;
       }
 
-      // Anzahl Events pro Monat vorab zählen für den Monats-Header
       const monthCounts = {};
       for (const e of filtered) {
         const d = new Date(e.date + "T12:00:00");
@@ -338,26 +422,32 @@
           lastMonth = mLabel;
         }
 
-        const tagPills = (e.tags || "")
-          .split(",")
-          .map(t => t.trim())
-          .filter(Boolean)
-          .map(t => `<span class="tag" onclick="setSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`)
+        const tags = cleanTags(e.tags);
+        const tagPills = tags
+          .map(t => {
+            const sel = searchQuery === t.toLowerCase() ? "selected" : "";
+            return `<span class="tag ${sel}" onclick="toggleSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`;
+          })
           .join("");
+
+        const venueSelected = searchQuery === (e.venue || "").toLowerCase() ? "selected" : "";
 
         html += `
           <div class="event">
             <div class="row-top">
-              <div>${formatDateBlock(e.date, e.time)}</div>
+              <div>${formatDateBlock(e)}</div>
               <span>${esc(e.city || "")}</span>
             </div>
             <div>
               <div class="title">${esc(e.title)}</div>
               <div class="details">
-                <span class="venue-link" onclick="setSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
+                <span class="venue-link ${venueSelected}" onclick="toggleSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
               </div>
             </div>
-            <button class="ics-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
+            <div class="actions">
+              <a class="act-btn" href="${esc(getInfoUrl(e))}" target="_blank" rel="noopener noreferrer" title="Infos & Tickets suchen">↗</a>
+              <button class="act-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
+            </div>
             ${tagPills ? `<div class="tags">${tagPills}</div>` : ""}
           </div>`;
       });
@@ -379,12 +469,40 @@
         btn.classList.add("active");
         currentCity = btn.dataset.city;
         render();
+        return;
+      }
+      if (btn.dataset.type) {
+        document.querySelectorAll("#filters button[data-type]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentType = btn.dataset.type;
+        render();
       }
     });
 
-    document.getElementById("search").addEventListener("input", (ev) => {
+    const searchInput = document.getElementById("search");
+    searchInput.addEventListener("input", (ev) => {
       searchQuery = ev.target.value.trim().toLowerCase();
+      updateClearBtn();
       render();
+    });
+
+    document.getElementById("clear-search").addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      updateClearBtn();
+      render();
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "/" && document.activeElement !== searchInput) {
+        ev.preventDefault();
+        searchInput.focus();
+      } else if (ev.key === "Escape" && searchQuery) {
+        searchInput.value = "";
+        searchQuery = "";
+        updateClearBtn();
+        render();
+      }
     });
 
     fetch("./events.json?t=" + Date.now())
