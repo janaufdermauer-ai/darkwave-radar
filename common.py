@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 import requests
 from bs4 import BeautifulSoup
 
@@ -17,7 +17,7 @@ KEYWORDS = [
     "ebm", "industrial", "nndw", "no wave",
     "drone", "noise", "experimental", "elektro-punk", "dark electro",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
-    "just like heaven"
+    "just like heaven",
 ]
 
 BAND_WHITELIST = [
@@ -26,21 +26,39 @@ BAND_WHITELIST = [
     "molchat doma", "lebanon hanover", "she past away", "boy harsher",
     "killing joke", "gang of four", "christian death",
     "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
-    "grauzone", "malaria!", "xmal deutschland"
+    "grauzone", "malaria!", "xmal deutschland",
 ]
+
+HARD_EXCLUDE_TERMS = (
+    "post-hardcore", "post hardcore", "melodic hardcore",
+    "metalcore", "deathcore", "screamo", "emocore",
+    "pop-punk", "pop punk", "skate-punk", "skate punk",
+    "ska-punk", "ska punk", "folk-punk", "folk punk",
+    "deutschpunk", "oi!", "streetpunk", "hardcore punk",
+    "hip-hop", "hip hop", "freestyle", "rap",
+    "reggae", "rocksteady", "dancehall",
+    "rockabilly", "psychobilly", "bluesrock",
+    "schlager", "karneval", "singer-songwriter", "modern love"
+)
+
+CORE_SCENE_TERMS = {
+    "darkwave", "dark wave", "coldwave", "cold wave",
+    "goth", "gothic", "gothic rock", "deathrock", "batcave",
+    "ebm", "minimal synth", "minimal wave", "synth-punk", "synthpunk",
+    "industrial", "dark electro", "nndw",
+}
+
+WEAK_ONLY_TERMS = {"noise"}
 
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
     "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
     "august": 8, "aug": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
-    "november": 11, "nov": 11, "dezember": 12, "dez": 12
+    "november": 11, "nov": 11, "dezember": 12, "dez": 12,
 }
 
 NOW = datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
-
-from datetime import timedelta
-
 MAX_FUTURE_DATE = (NOW + timedelta(days=183)).strftime("%Y-%m-%d")
 
 
@@ -132,9 +150,22 @@ def check_match(text):
     kw_hits = [kw for kw in KEYWORDS if kw in low]
     band_hits = [f"Ref: {b}" for b in BAND_WHITELIST if b in low]
     all_hits = kw_hits + band_hits
-    if all_hits:
-        return True, all_hits
-    return False, []
+
+    if not all_hits:
+        return False, []
+
+    cleaned_hits = [h for h in all_hits if h.lower() not in WEAK_ONLY_TERMS]
+    if not cleaned_hits:
+        return False, []
+
+    has_core_scene = any(
+        h.lower() in CORE_SCENE_TERMS for h in cleaned_hits
+    ) or any(core in low for core in CORE_SCENE_TERMS)
+
+    if any(bad in low for bad in HARD_EXCLUDE_TERMS) and not has_core_scene:
+        return False, []
+
+    return True, cleaned_hits
 
 
 def save_events_json(events, filename="events.json"):
