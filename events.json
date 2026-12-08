@@ -1,5 +1,5 @@
 {
-  "updated_at": "08.12.2026, 21:23 Uhr",
+  "updated_at": "08.12.2026, 21:59 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -83,6 +83,16 @@
       "source": "sonic-ballroom.de"
     },
     {
+      "date": "2027-01-15",
+      "time": "19:00",
+      "title": "LOVE WILL TEAR US APART TOUR 2027",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "post punk, goth, gothic, Ref: joy division",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar"
+    },
+    {
       "date": "2027-01-20",
       "time": "--:--",
       "title": "Carlswerk Victoria // Black Veil Brides // 20.01.2027",
@@ -99,6 +109,16 @@
       "city": "Köln",
       "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-01-25",
+      "time": "19:00",
+      "title": "The Ocean + Special Guest: A.A. Williams",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar"
     },
     {
       "date": "2027-01-27",
@@ -135,6 +155,16 @@
       "city": "Köln",
       "tags": "new wave, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:00",
+      "title": "Four Imaginary Boys",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar"
     },
     {
       "date": "2027-01-30",
