@@ -51,19 +51,26 @@ AMBIGUOUS_BANDS = {
 
 # Absolute K.-o.-Begriffe: fliegen immer raus (auch wenn "post-punk" im Pressetext steht)
 STRICT_BLACKLIST = (
-    "melodic hardcore", "visual kei", "j-pop", "k-pop, "hip-hop", "hip-hop", "nu metal", "nu-metal", "hip-hop", "hip hop", "reggae", "rocksteady", "dancehall",
-    "metalcore", "deathcore", "screamo", "take me out", "modern love", "king kong kicks", "psychobilly", "dada dance", "schlager", "karneval", "rockabilly", "thrash metal", "power metal", "modern metal",
+    "post-hardcore", "post hardcore",
+    "melodic hardcore",
+    "visual kei", "visual-kei", "j-rock", "jrock", "j-pop", "k-pop",
+    "hip-hop", "hip hop", "nu metal", "nu-metal",
+    "reggae", "rocksteady", "dancehall",
+    "metalcore", "deathcore", "screamo",
+    "take me out", "modern love", "king kong kicks", "dada dance",
+    "psychobilly", "rockabilly", "schlager", "karneval",
+    "thrash metal", "power metal", "modern metal",
 )
 
 # Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre oder keine Whitelist-Band dabei ist
 HARD_EXCLUDE_TERMS = (
-    "post-hardcore", "post hardcore", "emocore",
+    "emocore",
     "pop-punk", "pop punk", "skate-punk", "skate punk",
     "ska-punk", "ska punk", "folk-punk", "folk punk",
-    "deutschpunk", "streetpunk", "hardcore punk",
+    "deutschpunk", "oi!", "streetpunk", "hardcore punk",
     "power-pop", "power pop",
     "hamburger schule", "indie pop", "indie-pop", "deutschpop", "german pop",
-    "metal", "death metal", "black metal",
+    "metal", "death metal", "black metal", "heavy metal",
     "doom metal", "sludge", "stoner rock",
     "indie party", "indie-party", "indie disco", "indie-disco",
     "britpop", "90s party", "90er party", "freestyle", "rap", "bluesrock", "singer-songwriter",
@@ -74,19 +81,22 @@ CORE_SCENE_TERMS = {
     "post-rock", "post rock",
     "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
     "new wave", "ndw", "nndw", "no wave",
+    "dark folk", "neofolk",
     "goth", "gothic", "gothic rock", "deathrock", "batcave",
     "ebm", "minimal synth", "synth-punk", "synthpunk", "synthwave",
-    "industrial", "dark electro", "shoegaze",
+    "dark electro", "shoegaze",
     "noise-rock", "noise rock", "noise-punk", "noise punk",
     "harsh noise", "power electronics",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
     "just like heaven",
 }
 
-# Begriffe, die alleine NICHT für einen Treffer reichen (nur in Kombi mit starken Keywords oder Whitelist-Band)
+# Begriffe, die alleine NICHT für einen Treffer reichen – aber ab 2 Begriffen in Kombination (z. B. drone + noise)
+# oder zusammen mit starken Keywords / Whitelist-Bands matchen
 WEAK_ONLY_TERMS = {
     "wave",
     "noise",
+    "industrial",
     "art-rock", "art rock",
     "art-punk", "art punk",
     "chamber pop",
@@ -105,6 +115,16 @@ _HARD_EXCLUDE_RE = re.compile(
 
 _NON_BAND_EVENT_RE = re.compile(
     r"\b(?:party|clubnacht|disco|dj|karaoke|comedy|kabarett|lesung|poetry\s*slam|quiz|flohmarkt|festival|showcase)\b",
+    re.I,
+)
+
+_PARTY_KEYWORDS_RE = re.compile(
+    r"\b(?:party|clubnacht|disco|dj|dj[- ]?set|tanz|tanznacht|aftershow|special|vinyl|floor|80s|90s|80er|90er|night|nacht)\b",
+    re.I,
+)
+
+_CONCERT_KEYWORDS_RE = re.compile(
+    r"\b(?:live|tour|support|special\s+guest|einlass|vorgruppe)\b|\s\+\s",
     re.I,
 )
 
@@ -254,9 +274,15 @@ def check_match(text, title=None, use_artist_lookup=True):
 
     # 1. Direkter Treffer über Text-Keywords oder Band-Whitelist
     if kw_hits or band_hits:
-        only_weak = (not band_hits) and all(kw.lower() in WEAK_ONLY_TERMS for kw in kw_hits)
-        if not only_weak:
-            has_core_scene = bool(band_hits) or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+        strong_hits = [kw for kw in kw_hits if kw.lower() not in WEAK_ONLY_TERMS]
+        weak_hits = [kw for kw in kw_hits if kw.lower() in WEAK_ONLY_TERMS]
+        # Mindestens 1 starkes Keyword, 1 Whitelist-Band ODER >= 2 schwache Keywords (z. B. drone + noise)
+        if band_hits or strong_hits or len(weak_hits) >= 2:
+            has_core_scene = (
+                bool(band_hits)
+                or len(weak_hits) >= 2
+                or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+            )
             if not (has_hard_exclude and not has_core_scene):
                 return True, kw_hits + band_hits
 
@@ -280,6 +306,32 @@ def check_match(text, title=None, use_artist_lookup=True):
                     return True, core_hits
 
     return False, []
+
+
+def classify_event_type(title, text="", tags=None, source=""):
+    """Klassifiziert ein Event strukturell in 'festival', 'party' oder 'concert'."""
+    t = str(title or "").strip()
+    low_t = t.lower()
+    tag_list = tags if isinstance(tags, list) else (tags.split(",") if isinstance(tags, str) else [])
+    low_all = f"{t}\n{text}\n{' '.join(tag_list)}".lower()
+
+    if "festival" in low_all or "wave-gotik-treffen" in low_t:
+        return "festival"
+
+    # 1. Explizite Party-/DJ-Signale im Titel (z. B. "Tanz den Gummitwist", "Depeche Mode Special")
+    if _PARTY_KEYWORDS_RE.search(low_t):
+        return "party"
+
+    # 2. Explizite Konzert-Signale im Titel oder Band-Whitelist
+    if _CONCERT_KEYWORDS_RE.search(low_t) or match_bands_in_title(t):
+        return "concert"
+
+    # 3. Bandcamp/Wikidata-Check: Findet sich ein echter Artist zum Titel?
+    if lookup_artist_genres(t):
+        return "concert"
+
+    # 4. Kein Artist auf Bandcamp/Wikidata gefunden -> Eventreihe / Party (z. B. "Just Like Heaven")
+    return "party"
 
 
 # ==============================================================================
@@ -314,6 +366,27 @@ def extract_clean_artist_name(title):
     t = re.sub(r"^club\s+volta\s*//\s*", "", str(title or "").strip(), flags=re.I)
     t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
     return t
+
+
+def extract_candidate_artists(title):
+    """Zerlegt Titel wie 'Myrtus Sessio 2 mit N+Baltzer & Karla Jacobe' in einzelne Artist-Kandidaten."""
+    raw = extract_clean_artist_name(title)
+    if not raw:
+        return []
+
+    candidates = [raw]
+
+    parts_mit = re.split(r"\b(?:mit|with|w/|feat\.?|ft\.?)\b", raw, flags=re.I)
+    for part in parts_mit:
+        p = part.strip(" -–—|/:•")
+        if p and p not in candidates:
+            candidates.append(p)
+        for sub in re.split(r"\s*(?:&|,|\s\+\s)\s*", p):
+            s = sub.strip(" -–—|/:•")
+            if len(s) >= 2 and s not in candidates:
+                candidates.append(s)
+
+    return candidates
 
 
 def _lookup_bandcamp_genres(artist):
@@ -430,24 +503,29 @@ def _lookup_wikidata_genres(artist):
 
 
 def lookup_artist_genres(title):
-    """Holt Genres aus Cache -> Bandcamp -> Wikidata und speichert dauerhaft in cache/artist_cache.json."""
-    artist = extract_clean_artist_name(title)
-    if not artist or len(artist) < 2:
+    """Prüft alle Artist-Kandidaten im Titel über Cache -> Bandcamp -> Wikidata."""
+    candidates = extract_candidate_artists(title)
+    if not candidates:
         return []
 
     cache = _load_artist_cache()
-    key = artist.lower()
-    if key in cache:
-        return cache[key]
+    collected = []
 
-    genres = _lookup_bandcamp_genres(artist)
-    if not genres:
-        genres = _lookup_wikidata_genres(artist)
+    for artist in candidates:
+        key = artist.lower()
+        if key in cache:
+            genres = cache[key]
+        else:
+            genres = _lookup_bandcamp_genres(artist)
+            if not genres:
+                genres = _lookup_wikidata_genres(artist)
+            genres = list(dict.fromkeys(genres))
+            cache[key] = genres
+            save_artist_cache()
 
-    unique_genres = list(dict.fromkeys(genres))
-    cache[key] = unique_genres
-    save_artist_cache()
-    return unique_genres
+        collected.extend(genres)
+
+    return list(dict.fromkeys(collected))
 
 
 def save_events_json(events, filename="events.json"):
@@ -460,6 +538,12 @@ def save_events_json(events, filename="events.json"):
         key = (ev_date, ev.get("title", "").lower())
         if key not in seen:
             seen.add(key)
+            if not ev.get("type"):
+                ev["type"] = classify_event_type(
+                    ev.get("title", ""),
+                    tags=ev.get("tags", ""),
+                    source=ev.get("source", ""),
+                )
             unique.append(ev)
 
     unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
