@@ -1,5 +1,4 @@
 import re
-import time
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 from common import (
@@ -28,7 +27,7 @@ _MONTHS = {
     "dez": "12", "dezember": "12", "dec": "12", "december": "12",
 }
 
-_PARTY_KEYWORDS = ("party", "dj", "clubnacht", "dance", "disco", "aftershow", "unicorn")
+_PARTY_KEYWORDS = ("party", "dj", "clubnacht", "dance", "disco", "aftershow")
 _YEAR_RE = re.compile(r"\b(202\d)\b")
 _TIME_RANGE_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\b")
 _SINGLE_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2})\b")
@@ -145,13 +144,12 @@ def _scrape_live_on_page(page):
     target_frame = _find_widget_frame(page, ".calendar-list-event__header")
 
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(400)
 
     headers = target_frame.locator(".calendar-list-event__header")
     total = headers.count()
     log(f"  [MTC Live] {total} Event-Kacheln gefunden.")
 
-    # Nur Kacheln aufklicken, die nicht schon auf STRICT_BLACKLIST stehen
     for idx in range(total):
         hdr = headers.nth(idx)
         try:
@@ -166,7 +164,7 @@ def _scrape_live_on_page(page):
         except Exception:
             continue
 
-    page.wait_for_timeout(200)
+    page.wait_for_timeout(150)
     soup = BeautifulSoup(target_frame.content(), "html.parser")
     found = []
 
@@ -221,7 +219,7 @@ def _scrape_live_on_page(page):
 
 
 def _scrape_party_on_page(page):
-    """Lädt und parst /about auf derselben Playwright-Page; klickt nur unklare Kacheln an."""
+    """Lädt /about und parst die Board-Kacheln direkt aus der Übersicht ohne Klicken."""
     try:
         page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=20000)
     except Exception as nav_err:
@@ -235,24 +233,17 @@ def _scrape_party_on_page(page):
     target_frame = _find_widget_frame(page, ".calendar-board-event__container")
 
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(400)
 
-    cards = target_frame.locator(".calendar-board-event__container")
-    total = cards.count()
-    log(f"  [MTC Party] {total} Party-Kacheln auf /about gefunden.")
+    soup = BeautifulSoup(target_frame.content(), "html.parser")
+    cards = soup.select(".calendar-board-event__container")
+    log(f"  [MTC Party] {len(cards)} Party-Kacheln auf /about geladen.")
 
     found = []
-    for idx in range(total):
-        card = cards.nth(idx)
-        try:
-            card_html = card.inner_html()
-        except Exception:
-            continue
-
-        csoup = BeautifulSoup(card_html, "html.parser")
-        h2 = csoup.select_one(".calendar-board-event__content h2") or csoup.find("h2")
-        sub_p = csoup.select_one(".calendar-board-event__content p")
-        time_span = csoup.select_one(".calendar-board-event__time span") or csoup.select_one(".calendar-board-event__time")
+    for card in cards:
+        h2 = card.select_one(".calendar-board-event__content h2") or card.find("h2")
+        sub_p = card.select_one(".calendar-board-event__content p")
+        time_span = card.select_one(".calendar-board-event__time span") or card.select_one(".calendar-board-event__time")
 
         title = " ".join(h2.get_text(" ", strip=True).split()) if h2 else ""
         short_desc = " ".join(sub_p.get_text(" ", strip=True).split()) if sub_p else ""
@@ -267,34 +258,14 @@ def _scrape_party_on_page(page):
         if any(bad in preview_blob.lower() for bad in STRICT_BLACKLIST):
             continue
 
-        # Erst prüfen, ob Titel + Kurzbeschreibung schon direkt matchen (spart Klicks!)
         matched, hits = check_match(preview_blob)
-        full_desc = short_desc
-
-        # Nur wenn noch kein Match vorliegt, Kachel anklicken um Langbeschreibung zu prüfen
-        if not matched:
-            try:
-                card.click(force=True, timeout=1500)
-                page.wait_for_timeout(120)
-                details = target_frame.locator(".calendar-event-details__long-description")
-                if details.count() > 0:
-                    clicked_desc = " ".join(details.last.inner_text().split())
-                    full_desc = f"{short_desc} {clicked_desc}".strip()
-                    matched, hits = check_match(f"{title}\n{full_desc}")
-                    # Modal/Detailansicht wieder schließen, falls ein Close-Button existiert
-                    close_btn = target_frame.locator('[aria-label*="close" i], .calendar-event-details__close')
-                    if close_btn.count() > 0 and close_btn.first.is_visible():
-                        close_btn.first.click(timeout=1000)
-            except Exception:
-                pass
-
         if not matched:
             continue
 
         date_str = ""
-        m_en = _EN_ORDINAL_DATE_RE.search(time_raw) or _EN_ORDINAL_DATE_RE.search(full_desc)
+        m_en = _EN_ORDINAL_DATE_RE.search(time_raw) or _EN_ORDINAL_DATE_RE.search(short_desc)
         if m_en:
-            date_str = _resolve_date(m_en.group(1), m_en.group(2), f"{title}\n{full_desc}")
+            date_str = _resolve_date(m_en.group(1), m_en.group(2), preview_blob)
 
         if not is_valid_event_date(date_str):
             continue
@@ -306,7 +277,7 @@ def _scrape_party_on_page(page):
             "title": title[:160],
             "venue": "MTC",
             "city": "Köln",
-            "tags": _build_tags_str(hits, title, full_desc, start_time, ends_late, force_party=True),
+            "tags": _build_tags_str(hits, title, short_desc, start_time, ends_late, force_party=True),
             "source": "mtc-cologne.de",
             "url": PARTY_URL,
         })
