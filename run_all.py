@@ -16,6 +16,7 @@ from scrapers import (
     rhine_askapunk,
     koeln_tsunami_club,
     koeln_livemusichall,
+    koeln_mtc.py,
 )
 
 # Für den isolierten Blue-Shell-Test auf True lassen – danach wieder auf False setzen!
@@ -38,6 +39,7 @@ SCRAPERS = [
     koeln_em_druegge_pitter.scrape,
     koeln_carlswerk.scrape,
     koeln_livemusichall.scrape,
+    koeln_mtc.scrape,
 ]
 
 
