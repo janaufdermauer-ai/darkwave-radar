@@ -10,7 +10,11 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 }
 
-KEYWORDS = [
+# ==============================================================================
+# PROFIL 1: DARKWAVE / POST-PUNK / EBM / SYNTH / WAVE
+# ==============================================================================
+
+DARKWAVE_KEYWORDS = [
     "post-punk", "postpunk", "post punk",
     "art-punk", "art punk", "art-rock", "art rock",
     "avantgarde", "avant-garde", "dark folk", "neofolk", "dark cabaret", "experimental",
@@ -26,7 +30,7 @@ KEYWORDS = [
     "just like heaven",
 ]
 
-BAND_WHITELIST = [
+DARKWAVE_BANDS = [
     "and the banshees", "siouxsie",
     "joy division", "the cure", "bauhaus", "sisters of mercy",
     "molchat doma", "lebanon hanover", "she past away", "boy harsher",
@@ -37,46 +41,7 @@ BAND_WHITELIST = [
     "interpol", "editors", "health", "soft kill", "twin tribes",
 ]
 
-# Bandnamen, die auch normale englische/deutsche Wörter sind:
-# Matchen nur, wenn sie ganz vorne im Titel als Headliner stehen (z. B. "HEALTH - Tour")
-AMBIGUOUS_BANDS = {
-    "health",
-    "trust",
-    "low",
-    "air",
-    "spleen",
-    "editors",
-    "suicide",
-}
-
-# Absolute K.-o.-Begriffe: fliegen immer raus (auch wenn "post-punk" im Pressetext steht)
-STRICT_BLACKLIST = (
-    "post-hardcore", "post hardcore",
-    "melodic hardcore",
-    "visual kei", "visual-kei", "j-rock", "jrock", "j-pop", "k-pop",
-    "hip-hop", "hip hop", "nu metal", "nu-metal",
-    "reggae", "rocksteady", "dancehall",
-    "metalcore", "deathcore", "screamo",
-    "take me out", "modern love", "king kong kicks", "dada dance",
-    "psychobilly", "rockabilly", "schlager", "karneval",
-    "thrash metal", "power metal", "modern metal",
-)
-
-# Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre oder keine Whitelist-Band dabei ist
-HARD_EXCLUDE_TERMS = (
-    "emocore",
-    "pop-punk", "pop punk", "skate-punk", "skate punk",
-    "ska-punk", "ska punk", "folk-punk", "folk punk",
-    "deutschpunk", "oi!", "streetpunk", "hardcore punk",
-    "power-pop", "power pop",
-    "hamburger schule", "indie pop", "indie-pop", "deutschpop", "german pop",
-    "metal", "death metal", "black metal", "heavy metal",
-    "doom metal", "sludge", "stoner rock",
-    "indie party", "indie-party", "indie disco", "indie-disco",
-    "britpop", "90s party", "90er party", "freestyle", "rap", "bluesrock", "singer-songwriter",
-)
-
-CORE_SCENE_TERMS = {
+DARKWAVE_CORE_TERMS = {
     "post-punk", "postpunk", "post punk",
     "post-rock", "post rock",
     "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
@@ -91,9 +56,7 @@ CORE_SCENE_TERMS = {
     "just like heaven",
 }
 
-# Begriffe, die alleine NICHT für einen Treffer reichen – aber ab 2 Begriffen in Kombination (z. B. drone + noise)
-# oder zusammen mit starken Keywords / Whitelist-Bands matchen
-WEAK_ONLY_TERMS = {
+DARKWAVE_WEAK_TERMS = {
     "wave",
     "noise",
     "industrial",
@@ -103,15 +66,127 @@ WEAK_ONLY_TERMS = {
     "baroque pop",
     "experimental",
     "avantgarde", "avant-garde",
-    "krautrock",
     "drone",
     "dark pop",
+    "krautrock",
 }
 
-_HARD_EXCLUDE_RE = re.compile(
-    r"(?<!\w)(" + "|".join(re.escape(t) for t in HARD_EXCLUDE_TERMS) + r")(?!\w)",
+DARKWAVE_EXCLUDE_TERMS = (
+    "emocore",
+    "pop-punk", "pop punk", "skate-punk", "skate punk",
+    "ska-punk", "ska punk", "folk-punk", "folk punk",
+    "deutschpunk", "oi!", "streetpunk", "hardcore punk",
+    "power-pop", "power pop",
+    "hamburger schule", "indie pop", "indie-pop", "deutschpop", "german pop",
+    "death metal", "black metal", "heavy metal", "doom metal", "stoner rock", "sludge",
+    "indie party", "indie-party", "indie disco", "indie-disco",
+    "britpop", "90s party", "90er party", "freestyle", "rap",
+)
+
+# ==============================================================================
+# PROFIL 2: PSYCH ROCK / STONER / FUZZ / DESERT / SPACE / DOOM
+# ==============================================================================
+
+PSYCH_KEYWORDS = [
+    "psych rock", "psych-rock", "psychedelic rock", "neo-psychedelia", "neo psychedelia",
+    "heavy psych", "acid rock", "acid-rock", "space rock", "space-rock",
+    "stoner rock", "stoner-rock", "stoner metal", "stoner doom",
+    "desert rock", "desert-rock", "fuzz rock",
+    "doom metal", "sludge", "sludge metal",
+    "occult rock", "retro rock", "vintage rock", "70s rock",
+    "krautrock", "garage psych", "garage rock", "surf rock",
+    "prog rock", "progressive rock",
+    "psychedelic", "stoner", "fuzz", "doom", "drone", "post-rock", "post rock", "noise-rock", "noise rock", "shoegaze",
+]
+
+PSYCH_BANDS = [
+    "green lung", "colour haze", "kadavar", "all them witches", "king buffalo",
+    "elder", "uncle acid", "electric wizard", "sleep", "om", "high on fire",
+    "monolord", "windhand", "pallbearer", "conan", "bongripper", "eyehategod",
+    "kyuss", "fu manchu", "nebula", "brant bjork", "truckfighters", "1000mods",
+    "planet of zeus", "samsara blues experiment", "my sleeping karma",
+    "causa sui", "motorpsycho", "earthless", "kikagaku moyo", "minami deutsch",
+    "king gizzard", "osees", "thee oh sees", "ty segall", "fuzz",
+    "wand", "slift", "black angels", "the black angels", "brian jonestown massacre",
+    "wooden shjips", "moon duo", "dead meadow", "black mountain", "graveyard",
+    "witchcraft", "blues pills", "radio moscow", "earth", "sunn o)))", "boris", "russian circles",
+]
+
+PSYCH_CORE_TERMS = {
+    "psych rock", "psych-rock", "psychedelic rock", "neo-psychedelia", "neo psychedelia",
+    "heavy psych", "acid rock", "acid-rock", "space rock", "space-rock",
+    "stoner rock", "stoner-rock", "stoner metal", "stoner doom",
+    "desert rock", "desert-rock", "fuzz rock",
+    "doom metal", "sludge", "sludge metal",
+    "occult rock", "retro rock", "vintage rock", "70s rock",
+    "krautrock", "garage psych", "post-rock", "post rock", "noise-rock", "noise rock", "shoegaze",
+}
+
+PSYCH_WEAK_TERMS = {
+    "psychedelic",
+    "stoner",
+    "fuzz",
+    "doom",
+    "drone",
+    "garage rock",
+    "surf rock",
+    "prog rock",
+    "progressive rock",
+}
+
+PSYCH_EXCLUDE_TERMS = (
+    "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
+    "ndw", "nndw", "schlager", "karneval", "hip-hop", "hip hop", "rap", "freestyle",
+    "pop-punk", "pop punk", "ska-punk", "ska punk", "deutschpop", "german pop",
+    "death metal", "black metal", "metalcore", "deathcore", "power metal", "thrash metal",
+    "90s party", "90er party", "80s party", "80er party",
+)
+
+# Gemeinsame Basis-Listen (für Rückwärtskompatibilität & schnelle Checks)
+KEYWORDS = list(dict.fromkeys(DARKWAVE_KEYWORDS + PSYCH_KEYWORDS))
+BAND_WHITELIST = list(dict.fromkeys(DARKWAVE_BANDS + PSYCH_BANDS))
+
+AMBIGUOUS_BANDS = {
+    "health", "trust", "low", "air", "spleen", "editors", "suicide",
+    "sleep", "om", "earth", "fuzz", "wand", "boris", "conan", "elder", "nebula",
+}
+
+STRICT_BLACKLIST = (
+    "post-hardcore", "post hardcore",
+    "melodic hardcore",
+    "visual kei", "visual-kei", "j-rock", "jrock", "j-pop", "k-pop",
+    "hip-hop", "hip hop", "nu metal", "nu-metal",
+    "reggae", "rocksteady", "dancehall",
+    "metalcore", "deathcore", "screamo",
+    "take me out", "modern love", "king kong kicks", "dada dance",
+    "psychobilly", "rockabilly", "schlager", "karneval",
+    "thrash metal", "power metal", "modern metal",
+)
+
+_DARKWAVE_EXCLUDE_RE = re.compile(
+    r"(?<!\w)(" + "|".join(re.escape(t) for t in DARKWAVE_EXCLUDE_TERMS) + r")(?!\w)",
     re.I,
 )
+_PSYCH_EXCLUDE_RE = re.compile(
+    r"(?<!\w)(" + "|".join(re.escape(t) for t in PSYCH_EXCLUDE_TERMS) + r")(?!\w)",
+    re.I,
+)
+
+DARKWAVE_PROFILE = {
+    "keywords": DARKWAVE_KEYWORDS,
+    "bands": DARKWAVE_BANDS,
+    "core_terms": DARKWAVE_CORE_TERMS,
+    "weak_terms": DARKWAVE_WEAK_TERMS,
+    "exclude_re": _DARKWAVE_EXCLUDE_RE,
+}
+
+PSYCH_PROFILE = {
+    "keywords": PSYCH_KEYWORDS,
+    "bands": PSYCH_BANDS,
+    "core_terms": PSYCH_CORE_TERMS,
+    "weak_terms": PSYCH_WEAK_TERMS,
+    "exclude_re": _PSYCH_EXCLUDE_RE,
+}
 
 _NON_BAND_EVENT_RE = re.compile(
     r"\b(?:party|clubnacht|disco|dj|karaoke|comedy|kabarett|lesung|poetry\s*slam|quiz|flohmarkt|festival|showcase)\b",
@@ -226,16 +301,16 @@ def extract_json_ld_meta(soup):
     return "", "", ""
 
 
-def match_bands_in_title(title):
-    """Prüft BAND_WHITELIST nur im Event-Titel mit Wortgrenzen und Schutz für mehrdeutige Wörter."""
+def match_bands_in_title(title, whitelist=None):
     clean_title = re.sub(r"\s+", " ", str(title or "")).strip()
     if not clean_title:
         return []
 
     low_title = clean_title.lower()
+    active_list = whitelist if whitelist is not None else BAND_WHITELIST
     hits = []
 
-    for band in BAND_WHITELIST:
+    for band in active_list:
         b = band.strip().lower()
         if not b:
             continue
@@ -244,8 +319,7 @@ def match_bands_in_title(title):
             continue
 
         if b in AMBIGUOUS_BANDS:
-            # Mehrdeutige Namen (z. B. "health", "trust", "low") nur ganz vorne als Headliner zulassen
-            if not re.match(rf"^(?:club\s+volta\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|$)", low_title):
+            if not re.match(rf"^(?:club\s+volta\s*//\s*|carlswerk\s+victoria\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|//|$)", low_title):
                 continue
 
         hits.append(f"Ref: {band}")
@@ -253,54 +327,73 @@ def match_bands_in_title(title):
     return list(dict.fromkeys(hits))
 
 
-def check_match(text, title=None, use_artist_lookup=True):
-    low = text.lower()
-
-    if any(b in low for b in STRICT_BLACKLIST):
+def _match_against_profile(low_text, effective_title, profile):
+    if any(b in low_text for b in STRICT_BLACKLIST):
         return False, []
 
     kw_hits = list(dict.fromkeys(
-        kw for kw in KEYWORDS if re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", low)
+        kw for kw in profile["keywords"]
+        if re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", low_text)
     ))
 
-    effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
-    band_hits = match_bands_in_title(effective_title)
-    has_hard_exclude = bool(_HARD_EXCLUDE_RE.search(low))
+    band_hits = match_bands_in_title(effective_title, whitelist=profile["bands"])
+    has_hard_exclude = bool(profile["exclude_re"].search(low_text))
 
-    # 1. Direkter Treffer über Text-Keywords oder Band-Whitelist
     if kw_hits or band_hits:
-        strong_hits = [kw for kw in kw_hits if kw.lower() not in WEAK_ONLY_TERMS]
-        weak_hits = [kw for kw in kw_hits if kw.lower() in WEAK_ONLY_TERMS]
-        # Mindestens 1 starkes Keyword, 1 Whitelist-Band ODER >= 2 schwache Keywords (z. B. drone + noise)
+        strong_hits = [kw for kw in kw_hits if kw.lower() not in profile["weak_terms"]]
+        weak_hits = [kw for kw in kw_hits if kw.lower() in profile["weak_terms"]]
         if band_hits or strong_hits or len(weak_hits) >= 2:
-            has_core_scene = (
+            has_core = (
                 bool(band_hits)
                 or len(weak_hits) >= 2
-                or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+                or any(kw.lower() in profile["core_terms"] for kw in kw_hits)
             )
-            if not (has_hard_exclude and not has_core_scene):
+            if not (has_hard_exclude and not has_core):
                 return True, kw_hits + band_hits
 
-    # 2. Automatischer Bandcamp/Wikidata-Fallback (nur echte Kern-Szene-Genres oder Whitelist-Bands)
+    return False, []
+
+
+def check_match(text, title=None, use_artist_lookup=True):
+    low = text.lower()
+    effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
+
+    dw_ok, dw_hits = _match_against_profile(low, effective_title, DARKWAVE_PROFILE)
+    ps_ok, ps_hits = _match_against_profile(low, effective_title, PSYCH_PROFILE)
+
+    if dw_ok or ps_ok:
+        return True, list(dict.fromkeys(dw_hits + ps_hits))
+
     if (
         use_artist_lookup
         and effective_title
-        and not has_hard_exclude
         and not _NON_BAND_EVENT_RE.search(effective_title)
     ):
         ext_genres = lookup_artist_genres(effective_title)
         if ext_genres:
-            ext_blob = f"{effective_title}\n{', '.join(ext_genres)}"
-            matched, ext_hits = check_match(ext_blob, title=effective_title, use_artist_lookup=False)
-            if matched:
-                core_hits = [
-                    h for h in ext_hits
-                    if h.lower() in CORE_SCENE_TERMS or h.startswith("Ref:")
-                ]
-                if core_hits:
-                    return True, core_hits
+            ext_low = f"{effective_title}\n{', '.join(ext_genres)}".lower()
+            dw_ok, dw_hits = _match_against_profile(ext_low, effective_title, DARKWAVE_PROFILE)
+            ps_ok, ps_hits = _match_against_profile(ext_low, effective_title, PSYCH_PROFILE)
+            if dw_ok or ps_ok:
+                return True, list(dict.fromkeys(dw_hits + ps_hits))
 
     return False, []
+
+
+def classify_event_scene(title, tags=None):
+    """Bestimmt die Welt ('darkwave', 'psych' oder 'both') anhand isolierter Profile."""
+    tag_list = tags if isinstance(tags, list) else (tags.split(",") if isinstance(tags, str) else [])
+    blob_low = f"{title or ''}\n{' '.join(str(t) for t in tag_list)}".lower()
+    eff_title = str(title or "").strip()
+
+    dw_ok, _ = _match_against_profile(blob_low, eff_title, DARKWAVE_PROFILE)
+    ps_ok, _ = _match_against_profile(blob_low, eff_title, PSYCH_PROFILE)
+
+    if dw_ok and ps_ok:
+        return "both"
+    if ps_ok:
+        return "psych"
+    return "darkwave"
 
 
 def classify_event_type(title, text="", tags=None, source=""):
@@ -313,13 +406,11 @@ def classify_event_type(title, text="", tags=None, source=""):
     if "festival" in low_all or "wave-gotik-treffen" in low_t:
         return "festival"
 
-    # Explizite Party-/DJ-/Tanz-/Special-Signale (im Titel oder den Event-Tags)
     if _PARTY_KEYWORDS_RE.search(low_t) or any(
         _PARTY_KEYWORDS_RE.search(str(tag)) for tag in tag_list
     ):
         return "party"
 
-    # Standard ist 'concert', damit Konzerte ohne Bandcamp-Treffer nicht fälschlich zu Partys werden
     return "concert"
 
 
@@ -351,42 +442,35 @@ def save_artist_cache():
 
 
 def extract_clean_artist_name(title):
-    """Extrahiert aus 'TV Cult - Tour 2027 (Köln)' sauber 'TV Cult'."""
-    t = re.sub(r"^club\s+volta\s*//\s*", "", str(title or "").strip(), flags=re.I)
+    t = re.sub(r"^(?:club\s+volta|carlswerk\s+victoria)\s*//\s*", "", str(title or "").strip(), flags=re.I)
     t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
     return t
 
 
 def extract_candidate_artists(title):
-    """Zerlegt Titel wie 'Myrtus Sessio 2 mit N+Baltzer & Karla Jacobe' in einzelne Artist-Kandidaten."""
     raw = extract_clean_artist_name(title)
     if not raw:
         return []
 
     candidates = [raw]
-
     parts_mit = re.split(r"\b(?:mit|with|w/|feat\.?|ft\.?)\b", raw, flags=re.I)
-    for part in parts_mit:
-        p = part.strip(" -–—|/:•")
-        if p and p not in candidates:
-            candidates.append(p)
-        for sub in re.split(r"\s*(?:&|,|\s\+\s)\s*", p):
-            s = sub.strip(" -–—|/:•")
-            if len(s) >= 2 and s not in candidates:
-                candidates.append(s)
+    if len(parts_mit) > 1:
+        after_mit = parts_mit[1].strip(" -–—|/:•")
+        first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:•")
+        if len(first_act) >= 2 and first_act not in candidates:
+            candidates.append(first_act)
 
-    return candidates
+    return candidates[:2]
 
 
 def _lookup_bandcamp_genres(artist):
-    """Fragt die öffentliche Bandcamp-Bandsuche ab (kein API-Key, deckt lokale DIY-Bands & Indie ab)."""
     genres = []
     try:
         r = requests.get(
             "https://bandcamp.com/search",
             params={"q": artist, "item_type": "b"},
             headers=HEADERS,
-            timeout=6,
+            timeout=5,
         )
         if not r.ok:
             return []
@@ -419,14 +503,13 @@ def _lookup_bandcamp_genres(artist):
             if genres:
                 break
 
-        time.sleep(0.25)
+        time.sleep(0.2)
     except Exception:
         pass
     return genres
 
 
 def _lookup_wikidata_genres(artist):
-    """Fallback über Wikidata (kostenlos, ohne Key) für etabliertere Bands ohne aktives Bandcamp-Profil."""
     try:
         r = requests.get(
             "https://www.wikidata.org/w/api.php",
@@ -438,7 +521,7 @@ def _lookup_wikidata_genres(artist):
                 "limit": 3,
             },
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=5,
+            timeout=4,
         )
         if not r.ok:
             return []
@@ -456,7 +539,7 @@ def _lookup_wikidata_genres(artist):
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=5,
+            timeout=4,
         )
         if not ent_r.ok:
             return []
@@ -476,7 +559,7 @@ def _lookup_wikidata_genres(artist):
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=5,
+            timeout=4,
         )
         if not lbl_r.ok:
             return []
@@ -492,13 +575,11 @@ def _lookup_wikidata_genres(artist):
 
 
 def lookup_artist_genres(title):
-    """Prüft alle Artist-Kandidaten im Titel über Cache -> Bandcamp -> Wikidata."""
     candidates = extract_candidate_artists(title)
     if not candidates:
         return []
 
     cache = _load_artist_cache()
-    collected = []
 
     for artist in candidates:
         key = artist.lower()
@@ -512,9 +593,10 @@ def lookup_artist_genres(title):
             cache[key] = genres
             save_artist_cache()
 
-        collected.extend(genres)
+        if genres:
+            return genres
 
-    return list(dict.fromkeys(collected))
+    return []
 
 
 def save_events_json(events, filename="events.json"):
@@ -532,6 +614,11 @@ def save_events_json(events, filename="events.json"):
                     ev.get("title", ""),
                     tags=ev.get("tags", ""),
                     source=ev.get("source", ""),
+                )
+            if not ev.get("scene"):
+                ev["scene"] = classify_event_scene(
+                    ev.get("title", ""),
+                    tags=ev.get("tags", ""),
                 )
             unique.append(ev)
 
