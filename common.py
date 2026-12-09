@@ -9,13 +9,17 @@ HEADERS = {
 }
 
 KEYWORDS = [
-    "post-punk", "postpunk", "post punk", "avantgarde", "avantgarde", "avant-garde", "dark folk", "experimental",
-    "darkwave", "dark wave", "coldwave", "cold wave", "drone",
-    "new wave", "minimal synth",
-    "synth-punk", "synthpunk", "synthwave",
-    "shoegaze", "goth", "gothic", "batcave",
-    "ebm", "industrial", "nndw", "no wave",
-    "drone", "noise", "experimental", "elektro-punk", "dark electro",
+    "post-punk", "postpunk", "post punk",
+    "art-punk", "art punk", "art-rock", "art rock",
+    "avantgarde", "avant-garde", "dark folk", "neofolk", "experimental",
+    "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
+    "new wave", "ndw", "nndw", "no wave", "wave",
+    "minimal synth", "synth-punk", "synthpunk", "synthwave", "synth-pop", "synthpop",
+    "shoegaze", "dream pop", "dreampop", "post-rock", "post rock",
+    "goth", "gothic", "deathrock", "batcave",
+    "ebm", "industrial", "dark electro", "elektro-punk", "dark pop",
+    "drone", "noise-rock", "noise rock", "noise-punk", "noise punk",
+    "harsh noise", "power electronics", "noise", "krautrock",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
     "just like heaven",
 ]
@@ -43,8 +47,11 @@ HARD_EXCLUDE_TERMS = (
     "ska-punk", "ska punk", "folk-punk", "folk punk",
     "deutschpunk", "oi!", "streetpunk", "hardcore punk",
     "power-pop", "power pop",
+    "metal", "death metal", "black metal", "thrash metal",
+    "heavy metal", "power metal", "nu metal", "modern metal",
+    "doom metal", "sludge", "stoner rock",
     "indie party", "indie-party", "indie disco", "indie-disco",
-    "britpop", "80s party", "80er party", "90s party", "90er party",
+    "britpop", "90s party", "90er party",
     "hip-hop", "hip hop", "freestyle", "rap",
     "reggae", "rocksteady", "dancehall",
     "rockabilly", "psychobilly", "bluesrock",
@@ -53,15 +60,24 @@ HARD_EXCLUDE_TERMS = (
 
 CORE_SCENE_TERMS = {
     "post-punk", "postpunk", "post punk",
-    "darkwave", "dark wave", "coldwave", "cold wave",
+    "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
+    "new wave", "ndw", "nndw", "no wave",
     "goth", "gothic", "gothic rock", "deathrock", "batcave",
-    "ebm", "minimal synth", "minimal wave", "synth-punk", "synthpunk",
-    "industrial", "dark electro", "nndw",
+    "ebm", "minimal synth", "synth-punk", "synthpunk", "synthwave",
+    "industrial", "dark electro", "shoegaze",
+    "noise-rock", "noise rock", "noise-punk", "noise punk",
+    "harsh noise", "power electronics",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
     "just like heaven",
 }
 
-WEAK_ONLY_TERMS = {"new wave", "noise",}
+# Begriffe, die alleine NICHT für einen Treffer reichen (z. B. "Power of Noise" oder "New Wave" nicht, aber "wave" / "noise" solo)
+WEAK_ONLY_TERMS = {"wave", "noise"}
+
+_HARD_EXCLUDE_RE = re.compile(
+    r"(?<!\w)(" + "|".join(re.escape(t) for t in HARD_EXCLUDE_TERMS) + r")(?!\w)",
+    re.I,
+)
 
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
@@ -72,7 +88,7 @@ MONTHS = {
 
 NOW = datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
-MAX_FUTURE_DATE = (NOW + timedelta(days=183)).strftime("%Y-%m-%d")
+MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 
 def is_valid_event_date(date_str):
@@ -165,18 +181,21 @@ def check_match(text):
     if any(b in low for b in STRICT_BLACKLIST):
         return False, []
 
-    kw_hits = [kw for kw in KEYWORDS if kw in low]
+    kw_hits = list(dict.fromkeys(kw for kw in KEYWORDS if re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", low)))
     band_hits = [f"Ref: {b}" for b in BAND_WHITELIST if b in low]
 
-    strong_kw_hits = [kw for kw in kw_hits if kw.lower() not in WEAK_ONLY_TERMS]
-    if not strong_kw_hits:
+    if not kw_hits and not band_hits:
         return False, []
 
-    has_core_scene = any(kw.lower() in CORE_SCENE_TERMS for kw in strong_kw_hits) or any(
-        core in low for core in CORE_SCENE_TERMS
-    )
+    # Nacktes "noise" oder "wave" alleine reicht nie für ein Match
+    only_weak = (not band_hits) and all(kw.lower() in WEAK_ONLY_TERMS for kw in kw_hits)
+    if only_weak:
+        return False, []
 
-    if any(bad in low for bad in HARD_EXCLUDE_TERMS) and not has_core_scene:
+    has_core_scene = bool(band_hits) or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+
+    # Fremdgenres (inkl. Metal) fliegen raus, solange kein echtes Kern-Genre / keine Whitelist-Band dabei ist
+    if _HARD_EXCLUDE_RE.search(low) and not has_core_scene:
         return False, []
 
     return True, kw_hits + band_hits
