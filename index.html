@@ -2,809 +2,724 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Radar" />
-  <meta name="theme-color" content="#0d0d0d" />
-  <title>Darkwave Radar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Szene-Radar Rheinland · Post-Punk · Darkwave · EBM</title>
   <style>
     :root {
-      --bg: #0d0d0d;
-      --surface: #131316;
-      --fg: #e5e5e5;
-      --muted: #7a7a85;
-      --line: #222228;
-      --accent: #ffffff;
-      --we: #c084fc;
-      --soon: #34d399;
-      --party: #f59e0b;
-      --fest: #38bdf8;
-      --star: #fbbf24;
+      --bg: #0b0c0f;
+      --surface: #14161c;
+      --surface-hover: #1b1e26;
+      --border: #262a35;
+      --text: #eceef2;
+      --text-muted: #9299a8;
+      --accent: #c84b68;
+      --accent-soft: rgba(200, 75, 104, 0.16);
+      --tag-bg: #1e222d;
+      --star: #eab308;
+      --radius: 10px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: var(--bg);
-      color: var(--fg);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.5;
-      padding: 20px 16px 56px;
-      max-width: 740px;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
       margin: 0 auto;
     }
+
     header {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 0.75rem;
     }
-    h1 {
-      font-size: 15px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+
+    header h1 {
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--accent);
+      letter-spacing: 0.02em;
     }
-    .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
     }
-    .sub-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
+
+    .meta-status {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
-    .text-link {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: none;
-      letter-spacing: 0.04em;
-      border-bottom: 1px dotted #444;
-    }
-    .text-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Filter-Leisten */
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
     }
+
     .filter-row {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 0.5rem;
       align-items: center;
+      justify-content: space-between;
     }
-    .sep { color: var(--line); margin: 0 2px; user-select: none; }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
     button {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 5px 9px;
-      font-family: inherit;
-      font-size: 11px;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      transition: all 0.12s ease;
+      transition: all 0.15s ease;
     }
-    button:hover { border-color: #444; color: var(--fg); }
+
+    button:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
     button.active {
-      color: var(--bg);
-      background: var(--accent);
+      background: var(--accent-soft);
+      color: #fff;
       border-color: var(--accent);
       font-weight: 600;
     }
-    button.we-active {
-      color: #0d0d0d;
-      background: var(--we);
-      border-color: var(--we);
-      font-weight: 600;
-    }
-    button.star-active {
-      color: #0d0d0d;
-      background: var(--star);
-      border-color: var(--star);
-      font-weight: 600;
-    }
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    input[type="text"] {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--fg);
-      font-family: inherit;
-      font-size: 12px;
-      padding: 7px 32px 7px 10px;
-      outline: none;
-    }
-    input[type="text"]:focus { border-color: #555; }
-    input[type="text"]::placeholder { color: #555; }
-    .clear-btn {
-      position: absolute;
-      right: 4px;
-      border: none;
-      padding: 3px 7px;
-      font-size: 13px;
-      color: var(--muted);
-      display: none;
-    }
-    .clear-btn.visible { display: block; }
-    .month {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: rgba(13, 13, 13, 0.96);
-      backdrop-filter: blur(4px);
-      color: var(--accent);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-bottom: 1px solid #7a7a85;
-      padding: 6px 0;
-      margin: 28px 0 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      cursor: pointer;
-      user-select: none;
-    }
-    .month:first-child {
-      margin-top: 6px;
-    }
-    .month-left {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .month-caret {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 400;
-    }
-    .month-meta {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-    }
-    .month-events.collapsed {
-      display: none;
-    }
-    .event {
-      padding: 12px 0;
-      border-bottom: 1px solid #17171c;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4px 12px;
-      align-items: start;
-    }
-    .row-top {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-    .date-badge { color: var(--we); font-weight: 600; }
-    .soon-pill {
-      color: var(--soon);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 0 5px;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-left: 6px;
-    }
-    .type-pill {
-      color: var(--party);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 0 4px;
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-left: 6px;
-    }
-    .fest-pill {
-      color: var(--fest);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0 4px;
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-left: 6px;
-    }
-    .title {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 13.5px;
-      margin: 2px 0;
-    }
-    .details {
-      color: #b4b4be;
-      font-size: 12px;
-    }
-    .venue-link {
-      cursor: pointer;
-      border-bottom: 1px dotted #444;
-    }
-    .venue-link:hover, .venue-link.selected {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-    .actions {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      align-self: center;
-    }
-    .act-btn {
-      font-size: 10px;
-      padding: 3px 7px;
-      color: var(--muted);
-      border: 1px solid #1f1f26;
-      text-decoration: none;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .act-btn:hover { color: var(--accent); border-color: #555; }
-    .star-btn {
-      font-size: 12px;
-      padding: 2px 7px;
-      line-height: 1.3;
-    }
-    .star-btn.starred {
-      color: var(--star);
-      border-color: rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.08);
-    }
-    .tags {
-      grid-column: 1 / -1;
+
+    .search-box {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
+      gap: 0.5rem;
+      align-items: center;
     }
-    .tag {
-      color: var(--muted);
+
+    input[type="search"],
+    select {
       background: var(--surface);
-      border: 1px solid #1e1e24;
-      padding: 1px 6px;
-      font-size: 10.5px;
-      cursor: pointer;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.48rem 0.8rem;
+      font-size: 0.88rem;
+      outline: none;
     }
-    .tag:hover, .tag.selected {
+
+    input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Monats-Gruppen */
+    .month-group {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .month-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .month-header:hover {
+      background: var(--surface-hover);
+    }
+
+    .month-badge {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--tag-bg);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .event-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .event-list.collapsed {
+      display: none;
+    }
+
+    /* Event-Zeile */
+    .event-card {
+      display: grid;
+      grid-template-columns: 105px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .event-card:last-child {
+      border-bottom: none;
+    }
+
+    .event-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .event-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .event-date strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .event-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .event-title:hover {
       color: var(--accent);
-      border-color: #555;
+      text-decoration: underline;
+    }
+
+    .event-venue {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .tag.type-tag {
+      color: #f3b5c4;
+      background: var(--accent-soft);
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .icon-btn {
+      padding: 0.38rem 0.6rem;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .icon-btn.starred {
+      color: var(--star);
+      border-color: rgba(234, 179, 8, 0.45);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .event-card {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .event-actions {
+        justify-content: flex-end;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Darkwave / Post-Punk Radar</h1>
-      <div class="meta" id="updated">Lade Termine...</div>
-    </div>
-    <div class="header-right">
-      <div class="meta" id="count"></div>
-      <div class="sub-actions">
-        <button type="button" class="text-link" id="export-starred" style="display:none;">Gemerkt .ics</button>
-        <button type="button" class="text-link" id="toggle-all-months">Alle öffnen</button>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Szene-Radar Rheinland</h1>
+        <p>Post-Punk · Darkwave · EBM · Coldwave · Synthpop</p>
       </div>
-    </div>
-  </header>
+      <div class="meta-status" id="statusInfo">Lade Termine…</div>
+    </header>
 
-  <div class="controls">
-    <div class="filter-row" id="filters">
-      <button class="active" data-city="ALL">Alle</button>
-      <button data-city="Köln">Köln</button>
-      <button data-city="Bonn">Bonn</button>
-      <button data-city="NRW">Rest NRW</button>
-      <span class="sep">|</span>
-      <button id="we-toggle" type="button">Fr–So</button>
-      <span class="sep">|</span>
-      <button class="active" data-type="ALL">Live & DJ</button>
-      <button data-type="LIVE">Nur Live</button>
-      <button data-type="PARTY">Party / DJ</button>
-      <button data-type="FESTIVAL">Festivals</button>
-      <span class="sep">|</span>
-      <button id="star-toggle" type="button">★ 0</button>
-    </div>
-    <div class="search-wrap">
-      <input type="text" id="search" placeholder="Suche nach Band, Club (Tsunami, Asimmetric…) oder Tag (Taste /)" />
-      <button type="button" id="clear-search" class="clear-btn" title="Filter löschen">×</button>
-    </div>
+    <section class="controls">
+      <!-- Hauptfilter: Alle / Konzerte / Party / Festivals -->
+      <div class="filter-row">
+        <div class="btn-group" id="typeFilter">
+          <button class="filter-btn active" data-type="ALL">Alle</button>
+          <button class="filter-btn" data-type="CONCERT">Konzerte</button>
+          <button class="filter-btn" data-type="PARTY">Party / DJ</button>
+          <button class="filter-btn" data-type="FESTIVAL">Festivals</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="starFilterBtn" title="Nur gemerkte Termine">★ Merkliste (<span id="starCount">0</span>)</button>
+          <button id="toggleAllMonthsBtn">Alle öffnen</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- Zeitfilter + Suche + Stadt -->
+      <div class="filter-row">
+        <div class="btn-group" id="timeFilter">
+          <button class="time-btn active" data-time="ALL">Gesamter Zeitraum</button>
+          <button class="time-btn" data-time="TODAY">Heute</button>
+          <button class="time-btn" data-time="WEEKEND">Wochenende (Fr–So)</button>
+          <button class="time-btn" data-time="NEXT14">Nächste 14 Tage</button>
+        </div>
+
+        <div class="search-box">
+          <select id="citySelect">
+            <option value="ALL">Alle Städte</option>
+          </select>
+          <input type="search" id="searchInput" placeholder="Band, Club oder Genre suchen…" />
+        </div>
+      </div>
+    </section>
+
+    <main id="eventsContainer"></main>
   </div>
 
-  <main id="list"></main>
-
   <script>
-    const DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-    const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-    const PARTY_HINTS = [
-      "gothic tumult", "a night like this", "dark night awake", "spleen",
-      "just like heaven", "da da dance", "depeche mode special", "tanz den gummitwist",
-      "party", "dj-set", "dj set", "clubnacht", "aftershow"
-    ];
-    const STORAGE_KEY = "darkwave_radar_starred_v1";
-
     let allEvents = [];
-    let currentCity = "ALL";
     let currentType = "ALL";
-    let onlyWeekend = false;
-    let onlyStarred = false;
+    let currentTime = "ALL";
+    let currentCity = "ALL";
     let searchQuery = "";
+    let onlyStarred = false;
     let expandedMonths = new Set();
     let initializedMonths = false;
-    let starredIds = loadStarred();
 
-    function loadStarred() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return new Set(Array.isArray(arr) ? arr : []);
-      } catch {
-        return new Set();
+    const STAR_STORAGE_KEY = "szene_radar_starred_v1";
+    let starredIds = new Set(JSON.parse(localStorage.getItem(STAR_STORAGE_KEY) || "[]"));
+
+    const WEEKDAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    const MONTHS_DE = [
+      "Januar", "Februar", "März", "April", "Mai", "Juni",
+      "Juli", "August", "September", "Oktober", "November", "Dezember"
+    ];
+
+    function getEventId(ev) {
+      return `${ev.date}|${ev.venue}|${ev.title}`.toLowerCase();
+    }
+
+    function saveStars() {
+      localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify([...starredIds]));
+      document.getElementById("starCount").textContent = starredIds.size;
+    }
+
+    function getEventType(ev) {
+      const tags = (ev.tags || "").toLowerCase();
+      const title = (ev.title || "").toLowerCase();
+
+      if (
+        tags.includes("festival") ||
+        title.includes("festival") ||
+        title.includes("wave-gotik-treffen")
+      ) {
+        return "FESTIVAL";
       }
+      if (
+        tags.includes("party") ||
+        tags.includes("dj") ||
+        tags.includes("clubnacht") ||
+        /\b(party|dj[- ]?set|clubnacht|tanznacht|aftershow)\b/.test(title)
+      ) {
+        return "PARTY";
+      }
+      return "CONCERT";
     }
 
-    function saveStarred() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredIds]));
-      } catch {}
+    function getTypeLabel(type) {
+      if (type === "FESTIVAL") return "Festival";
+      if (type === "PARTY") return "Party / DJ";
+      return "Konzert";
     }
 
-    function eventId(e) {
-      return `${e.date}|${(e.title || "").trim().toLowerCase()}|${(e.venue || "").trim().toLowerCase()}`;
+    function parseLocalDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      return new Date(y, m - 1, d);
     }
 
-    function esc(str) {
-      return String(str ?? "")
+    function matchesTimeWindow(isoDate) {
+      if (currentTime === "ALL") return true;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const evDate = parseLocalDate(isoDate);
+      const diffDays = Math.round((evDate - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) return false;
+      if (currentTime === "TODAY") return diffDays === 0;
+      if (currentTime === "NEXT14") return diffDays >= 0 && diffDays <= 14;
+
+      if (currentTime === "WEEKEND") {
+        // Nächstes bzw. laufendes Fr–So Fenster
+        const day = today.getDay(); // 0=So ... 5=Fr, 6=Sa
+        const daysToFriday = day === 0 ? -2 : 5 - day;
+        const friday = new Date(today);
+        friday.setDate(today.getDate() + daysToFriday);
+        const sunday = new Date(friday);
+        sunday.setDate(friday.getDate() + 2);
+        return evDate >= friday && evDate <= sunday;
+      }
+
+      return true;
+    }
+
+    function updateTypeCounts(events) {
+      const counts = { ALL: events.length, CONCERT: 0, PARTY: 0, FESTIVAL: 0 };
+      events.forEach(ev => {
+        counts[getEventType(ev)]++;
+      });
+
+      const labels = {
+        ALL: "Alle",
+        CONCERT: "Konzerte",
+        PARTY: "Party / DJ",
+        FESTIVAL: "Festivals",
+      };
+
+      document.querySelectorAll("#typeFilter .filter-btn").forEach(btn => {
+        const type = btn.dataset.type;
+        if (labels[type]) {
+          btn.textContent = `${labels[type]} (${counts[type]})`;
+        }
+      });
+    }
+
+    function populateCities(events) {
+      const select = document.getElementById("citySelect");
+      const cities = [...new Set(events.map(e => (e.city || "").trim()).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "de")
+      );
+      cities.forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        select.appendChild(opt);
+      });
+    }
+
+    function downloadICS(ev) {
+      const dateCompact = ev.date.replace(/-/g, "");
+      const timeCompact = (ev.time || "20:00").replace(":", "") + "00";
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Szene-Radar Rheinland//DE",
+        "BEGIN:VEVENT",
+        `DTSTART:${dateCompact}T${timeCompact}`,
+        `SUMMARY:${ev.title.replace(/,/g, "\\,")}`,
+        `LOCATION:${(ev.venue + ", " + ev.city).replace(/,/g, "\\,")}`,
+        `DESCRIPTION:Genres: ${ev.tags || ""} | Quelle: ${ev.url || ""}`,
+        `URL:${ev.url || ""}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${ev.date}_${ev.title.slice(0, 30).replace(/[^a-zA-Z0-9_-]/g, "_")}.ics`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function render() {
+      const container = document.getElementById("eventsContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allEvents.filter(ev => {
+        if (currentType !== "ALL" && getEventType(ev) !== currentType) return false;
+        if (!matchesTimeWindow(ev.date)) return false;
+        if (currentCity !== "ALL" && (ev.city || "") !== currentCity) return false;
+        if (onlyStarred && !starredIds.has(getEventId(ev))) return false;
+        if (q) {
+          const hay = `${ev.title} ${ev.venue} ${ev.city} ${ev.tags}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("statusInfo").textContent =
+        `${filtered.length} von ${allEvents.length} Terminen angezeigt`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Keine Termine für diese Filterauswahl gefunden.</div>`;
+        return;
+      }
+
+      // Nach Monat gruppieren
+      const groupsMap = new Map();
+      filtered.forEach(ev => {
+        const key = ev.date.slice(0, 7); // YYYY-MM
+        if (!groupsMap.has(key)) {
+          const [y, m] = key.split("-").map(Number);
+          groupsMap.set(key, {
+            key,
+            label: `${MONTHS_DE[m - 1]} ${y}`,
+            events: []
+          });
+        }
+        groupsMap.get(key).events.push(ev);
+      });
+
+      const monthGroups = [...groupsMap.values()];
+
+      if (!initializedMonths && monthGroups.length > 0) {
+        expandedMonths.add(monthGroups[0].key);
+        initializedMonths = true;
+      }
+
+      const forceExpandAll =
+        searchQuery.trim().length > 0 ||
+        onlyStarred ||
+        currentType === "FESTIVAL" ||
+        currentTime !== "ALL";
+
+      container.innerHTML = "";
+
+      monthGroups.forEach(group => {
+        const isOpen = forceExpandAll || expandedMonths.has(group.key);
+
+        const section = document.createElement("section");
+        section.className = "month-group";
+
+        const headerBtn = document.createElement("button");
+        headerBtn.className = "month-header";
+        headerBtn.innerHTML = `
+          <span>${isOpen ? "▾" : "▸"} ${group.label}</span>
+          <span class="month-badge">${group.events.length}</span>
+        `;
+        headerBtn.addEventListener("click", () => {
+          if (expandedMonths.has(group.key)) {
+            expandedMonths.delete(group.key);
+          } else {
+            expandedMonths.add(group.key);
+          }
+          render();
+        });
+
+        const listDiv = document.createElement("div");
+        listDiv.className = `event-list${isOpen ? "" : " collapsed"}`;
+
+        group.events.forEach(ev => {
+          const dt = parseLocalDate(ev.date);
+          const weekday = WEEKDAYS[dt.getDay()];
+          const formattedDate = `${weekday}, ${String(dt.getDate()).padStart(2, "0")}.${String(dt.getMonth() + 1).padStart(2, "0")}.`;
+          const evId = getEventId(ev);
+          const isStarred = starredIds.has(evId);
+          const evType = getEventType(ev);
+
+          const rawTags = (ev.tags || "")
+            .split(",")
+            .map(t => t.trim())
+            .filter(Boolean);
+
+          const card = document.createElement("article");
+          card.className = "event-card";
+          card.innerHTML = `
+            <div class="event-date">
+              <strong>${formattedDate}</strong>
+              <span>${ev.time || ""} Uhr</span>
+            </div>
+            <div>
+              <a class="event-title" href="${ev.url || "#"}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(ev.title)}
+              </a>
+              <div class="event-venue">
+                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
+              </div>
+              <div class="tags">
+                <span class="tag type-tag">${getTypeLabel(evType)}</span>
+                ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="event-actions">
+              <button class="icon-btn star-btn ${isStarred ? "starred" : ""}" title="Merken">
+                ${isStarred ? "★" : "☆"}
+              </button>
+              <button class="icon-btn ics-btn" title="In Kalender speichern (.ics)">+ .ics</button>
+            </div>
+          `;
+
+          card.querySelector(".star-btn").addEventListener("click", () => {
+            if (starredIds.has(evId)) {
+              starredIds.delete(evId);
+            } else {
+              starredIds.add(evId);
+            }
+            saveStars();
+            render();
+          });
+
+          card.querySelector(".ics-btn").addEventListener("click", () => downloadICS(ev));
+
+          listDiv.appendChild(card);
+        });
+
+        section.appendChild(headerBtn);
+        section.appendChild(listDiv);
+        container.appendChild(section);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function isFestivalEvent(e) {
-      const tags = String(e.tags || "")
-        .toLowerCase()
-        .split(",")
-        .map(t => t.trim());
-      if (tags.includes("festival")) return true;
-      const title = String(e.title || "").toLowerCase();
-      return /\bfestival\b/.test(title);
-    }
-
-    function isPartyEvent(e) {
-      if (isFestivalEvent(e)) return false;
-      const blob = `${e.title || ""} ${e.tags || ""}`.toLowerCase();
-      return PARTY_HINTS.some(h => blob.includes(h)) || /\bdj\b/.test(blob);
-    }
-
-    function cleanTags(rawTags) {
-      const items = String(rawTags || "")
-        .split(",")
-        .map(t => t.trim())
-        .filter(Boolean);
-
-      const seen = new Set();
-      const out = [];
-      for (const tag of items) {
-        const norm = tag.toLowerCase().replace(/[\s\-]+/g, "");
-        if (norm === "goth" && items.some(x => x.toLowerCase() === "gothic")) continue;
-        if (seen.has(norm)) continue;
-        seen.add(norm);
-        out.push(tag);
-      }
-      return out;
-    }
-
-    function getDayDiff(iso) {
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const target = new Date(iso + "T00:00:00");
-      return Math.round((target - today) / 86400000);
-    }
-
-    function formatDateBlock(e) {
-      const d = new Date(e.date + "T12:00:00");
-      const base = `${DAYS[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
-      const diff = getDayDiff(e.date);
-
-      let soonBadge = "";
-      if (diff === 0) soonBadge = `<span class="soon-pill">Heute</span>`;
-      else if (diff === 1) soonBadge = `<span class="soon-pill">Morgen</span>`;
-      else if (diff > 1 && diff <= 6) soonBadge = `<span class="soon-pill">Diese Woche</span>`;
-
-      let typeBadge = "";
-      if (isFestivalEvent(e)) typeBadge = `<span class="fest-pill">Festival</span>`;
-      else if (isPartyEvent(e)) typeBadge = `<span class="type-pill">DJ / Party</span>`;
-
-      return `<span class="date-badge">${base} · ${esc(e.time || "--:--")}</span>${soonBadge}${typeBadge}`;
-    }
-
-    function getInfoUrl(e) {
-      if (e.url && /^https?:\/\//i.test(e.url)) return e.url;
-      const q = encodeURIComponent(`${e.title} ${e.venue || ""} ${e.city || ""} ${e.date}`);
-      return `https://duckduckgo.com/?q=${q}`;
-    }
-
-    function buildIcsContent(events) {
-      const lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Darkwave Radar//DE"
-      ];
-      events.forEach((e, i) => {
-        const cleanDate = e.date.replace(/-/g, "");
-        const hasTime = e.time && /^\d{2}:\d{2}$/.test(e.time);
-        const startTime = hasTime ? e.time.replace(":", "") + "00" : "200000";
-        const endHour = hasTime ? String((parseInt(e.time.slice(0, 2), 10) + 3) % 24).padStart(2, "0") : "23";
-        const endTime = endHour + (hasTime ? e.time.slice(3, 5) : "00") + "00";
-
-        lines.push(
-          "BEGIN:VEVENT",
-          `UID:${cleanDate}-${i}@darkwave-radar`,
-          `DTSTART:${cleanDate}T${startTime}`,
-          `DTEND:${cleanDate}T${endTime}`,
-          `SUMMARY:${e.title}`,
-          `LOCATION:${[e.venue, e.city].filter(Boolean).join(", ")}`,
-          `DESCRIPTION:Tags: ${e.tags || ""} (${e.source || ""})`,
-          "END:VEVENT"
-        );
-      });
-      lines.push("END:VCALENDAR");
-      return lines.join("\r\n");
-    }
-
-    function triggerIcsDownload(events, filename) {
-      if (!events.length) return;
-      const blob = new Blob([buildIcsContent(events)], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function downloadIcs(idx) {
-      const e = window.__renderedEvents[idx];
-      if (!e) return;
-      const slug = e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
-      triggerIcsDownload([e], `${e.date}-${slug}.ics`);
-    }
-
-    function toggleStar(idx) {
-      const e = window.__renderedEvents[idx];
-      if (!e) return;
-      const id = eventId(e);
-      if (starredIds.has(id)) {
-        starredIds.delete(id);
-      } else {
-        starredIds.add(id);
-      }
-      saveStarred();
-      render();
-    }
-
-    function syncHashFromState() {
-      const params = new URLSearchParams();
-      if (currentCity !== "ALL") params.set("city", currentCity);
-      if (currentType !== "ALL") params.set("type", currentType);
-      if (onlyWeekend) params.set("we", "1");
-      if (onlyStarred) params.set("star", "1");
-      if (searchQuery) params.set("q", searchQuery);
-      const next = params.toString();
-      const target = next ? `#${next}` : window.location.pathname + window.location.search;
-      history.replaceState(null, "", target);
-    }
-
-    function applyStateFromHash() {
-      const raw = window.location.hash.replace(/^#/, "");
-      if (!raw) return;
-      const params = new URLSearchParams(raw);
-      if (params.get("city")) currentCity = params.get("city");
-      if (params.get("type")) currentType = params.get("type");
-      onlyWeekend = params.get("we") === "1";
-      onlyStarred = params.get("star") === "1";
-      searchQuery = (params.get("q") || "").trim().toLowerCase();
-
-      document.querySelectorAll("#filters button[data-city]").forEach(b => {
-        b.classList.toggle("active", b.dataset.city === currentCity);
-      });
-      document.querySelectorAll("#filters button[data-type]").forEach(b => {
-        b.classList.toggle("active", b.dataset.type === currentType);
-      });
-      document.getElementById("we-toggle").classList.toggle("we-active", onlyWeekend);
-      document.getElementById("star-toggle").classList.toggle("star-active", onlyStarred);
-      const searchInput = document.getElementById("search");
-      searchInput.value = params.get("q") || "";
-      updateClearBtn();
-    }
-
-    function toggleSearch(val) {
-      const input = document.getElementById("search");
-      const next = searchQuery === val.trim().toLowerCase() ? "" : val;
-      input.value = next;
-      searchQuery = next.trim().toLowerCase();
-      updateClearBtn();
-      render();
-    }
-
-    function updateClearBtn() {
-      document.getElementById("clear-search").classList.toggle("visible", searchQuery.length > 0);
-    }
-
-    function updateStarControls() {
-      const validStarCount = allEvents.filter(e => starredIds.has(eventId(e))).length;
-      const starBtn = document.getElementById("star-toggle");
-      starBtn.textContent = `★ ${validStarCount}`;
-      starBtn.classList.toggle("star-active", onlyStarred);
-
-      const exportBtn = document.getElementById("export-starred");
-      exportBtn.style.display = validStarCount > 0 ? "inline" : "none";
-    }
-
-    function render() {
-      syncHashFromState();
-      updateStarControls();
-
-      const list = document.getElementById("list");
-      const filtered = allEvents.filter(e => {
-        const city = (e.city || "").toLowerCase();
-        if (currentCity === "Köln" && !(city.includes("köln") || city.includes("cologne"))) return false;
-        if (currentCity === "Bonn" && !city.includes("bonn")) return false;
-        if (currentCity === "NRW" && (city.includes("köln") || city.includes("cologne") || city.includes("bonn"))) return false;
-
-        if (onlyWeekend) {
-          const dow = new Date(e.date + "T12:00:00").getDay();
-          if (dow !== 5 && dow !== 6 && dow !== 0) return false;
-        }
-
-        if (currentType !== "ALL") {
-          const fest = isFestivalEvent(e);
-          const party = isPartyEvent(e);
-          if (currentType === "FESTIVAL" && !fest) return false;
-          if (currentType === "LIVE" && (party || fest)) return false;
-          if (currentType === "PARTY" && !party) return false;
-        }
-
-        if (onlyStarred && !starredIds.has(eventId(e))) return false;
-
-        if (searchQuery) {
-          const hay = `${e.title || ""} ${e.venue || ""} ${e.city || ""} ${e.tags || ""}`.toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-      });
-
-      window.__renderedEvents = filtered;
-      document.getElementById("count").textContent = `${filtered.length} von ${allEvents.length} angezeigt`;
-
-      const toggleAllBtn = document.getElementById("toggle-all-months");
-
-      if (!filtered.length) {
-        toggleAllBtn.style.display = "none";
-        list.innerHTML = `<div class="meta">Keine Termine für diesen Filter gefunden.</div>`;
-        return;
-      }
-
-      const monthGroups = [];
-      const groupMap = new Map();
-
-      for (const e of filtered) {
-        const d = new Date(e.date + "T12:00:00");
-        const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-        const mLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-        if (!groupMap.has(mKey)) {
-          const grp = { key: mKey, label: mLabel, events: [] };
-          groupMap.set(mKey, grp);
-          monthGroups.push(grp);
-        }
-        groupMap.get(mKey).events.push(e);
-      }
-
-      const forceExpandAll = searchQuery.length > 0 || onlyStarred;
-
-      if (!initializedMonths && monthGroups.length > 0) {
-        expandedMonths = new Set([monthGroups[0].key]);
-        initializedMonths = true;
-      }
-
-      if (monthGroups.length <= 1 || forceExpandAll) {
-        toggleAllBtn.style.display = "none";
-      } else {
-        toggleAllBtn.style.display = "inline";
-        const allOpen = monthGroups.every(g => expandedMonths.has(g.key));
-        toggleAllBtn.textContent = allOpen ? "Alle zuklappen" : "Alle öffnen";
-      }
-
-      let globalIdx = 0;
-      let html = "";
-
-      for (let gIdx = 0; gIdx < monthGroups.length; gIdx++) {
-        const grp = monthGroups[gIdx];
-        const isOpen = forceExpandAll || expandedMonths.has(grp.key);
-        const caret = isOpen ? "▾" : "▸";
-        const countText = `${grp.events.length} ${grp.events.length === 1 ? "Termin" : "Termine"}`;
-
-        html += `
-          <div class="month" data-month-key="${grp.key}" role="button" tabindex="0" aria-expanded="${isOpen}">
-            <span class="month-left">
-              <span class="month-caret">${caret}</span>
-              <span>${esc(grp.label)}</span>
-            </span>
-            <span class="month-meta">${countText}</span>
-          </div>
-          <div class="month-events ${isOpen ? "" : "collapsed"}">`;
-
-        for (const e of grp.events) {
-          const idx = globalIdx++;
-          const isStarred = starredIds.has(eventId(e));
-          const tags = cleanTags(e.tags);
-          const tagPills = tags
-            .map(t => {
-              const sel = searchQuery === t.toLowerCase() ? "selected" : "";
-              return `<span class="tag ${sel}" onclick="toggleSearch('${esc(t).replace(/'/g, "\\'")}')">${esc(t)}</span>`;
-            })
-            .join("");
-
-          const venueSelected = searchQuery === (e.venue || "").toLowerCase() ? "selected" : "";
-
-          html += `
-            <div class="event">
-              <div class="row-top">
-                <div>${formatDateBlock(e)}</div>
-                <span>${esc(e.city || "")}</span>
-              </div>
-              <div>
-                <div class="title">${esc(e.title)}</div>
-                <div class="details">
-                  <span class="venue-link ${venueSelected}" onclick="toggleSearch('${esc(e.venue || "").replace(/'/g, "\\'")}')">${esc(e.venue || "")}</span>
-                </div>
-              </div>
-              <div class="actions">
-                <button class="act-btn star-btn ${isStarred ? "starred" : ""}" type="button" onclick="toggleStar(${idx})" title="Auf Merkliste">${isStarred ? "★" : "☆"}</button>
-                <a class="act-btn" href="${esc(getInfoUrl(e))}" target="_blank" rel="noopener noreferrer" title="Infos & Tickets suchen">↗</a>
-                <button class="act-btn" type="button" onclick="downloadIcs(${idx})" title="In Kalender speichern">+ KAL</button>
-              </div>
-              ${tagPills ? `<div class="tags">${tagPills}</div>` : ""}
-            </div>`;
-        }
-
-        html += `</div>`;
-      }
-
-      list.innerHTML = html;
-      window.__currentMonthKeys = monthGroups.map(g => g.key);
-    }
-
-    document.getElementById("toggle-all-months").addEventListener("click", () => {
-      const keys = window.__currentMonthKeys || [];
-      if (!keys.length) return;
-      const allOpen = keys.every(k => expandedMonths.has(k));
-      expandedMonths = allOpen ? new Set([keys[0]]) : new Set(keys);
-      initializedMonths = true;
-      render();
-    });
-
-    document.getElementById("export-starred").addEventListener("click", () => {
-      const starredEvents = allEvents.filter(e => starredIds.has(eventId(e)));
-      triggerIcsDownload(starredEvents, "darkwave-radar-gemerkt.ics");
-    });
-
-    document.getElementById("list").addEventListener("click", (ev) => {
-      const mEl = ev.target.closest(".month");
-      if (!mEl) return;
-      const key = mEl.dataset.monthKey;
-      if (!key) return;
-      if (expandedMonths.has(key)) {
-        expandedMonths.delete(key);
-      } else {
-        expandedMonths.add(key);
-      }
-      render();
-    });
-
-    document.getElementById("list").addEventListener("keydown", (ev) => {
-      if (ev.key !== "Enter" && ev.key !== " ") return;
-      const mEl = ev.target.closest(".month");
-      if (!mEl) return;
-      ev.preventDefault();
-      mEl.click();
-    });
-
-    document.getElementById("filters").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button");
-      if (!btn) return;
-      if (btn.id === "we-toggle") {
-        onlyWeekend = !onlyWeekend;
-        btn.classList.toggle("we-active", onlyWeekend);
-        initializedMonths = false;
-        render();
-        return;
-      }
-      if (btn.id === "star-toggle") {
-        onlyStarred = !onlyStarred;
-        initializedMonths = false;
-        render();
-        return;
-      }
-      if (btn.dataset.city) {
-        document.querySelectorAll("#filters button[data-city]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCity = btn.dataset.city;
-        initializedMonths = false;
-        render();
-        return;
-      }
-      if (btn.dataset.type) {
-        document.querySelectorAll("#filters button[data-type]").forEach(b => b.classList.remove("active"));
+    // Event-Listener: Typ-Filter
+    document.querySelectorAll("#typeFilter .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#typeFilter .filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentType = btn.dataset.type;
-        initializedMonths = false;
         render();
-      }
-    });
-
-    const searchInput = document.getElementById("search");
-    searchInput.addEventListener("input", (ev) => {
-      searchQuery = ev.target.value.trim().toLowerCase();
-      updateClearBtn();
-      render();
-    });
-
-    document.getElementById("clear-search").addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      updateClearBtn();
-      render();
-    });
-
-    document.addEventListener("keydown", (ev) => {
-      if (ev.key === "/" && document.activeElement !== searchInput) {
-        ev.preventDefault();
-        searchInput.focus();
-      } else if (ev.key === "Escape" && searchQuery) {
-        searchInput.value = "";
-        searchQuery = "";
-        updateClearBtn();
-        render();
-      }
-    });
-
-    applyStateFromHash();
-
-    fetch("./events.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById("updated").textContent = `Stand: ${data.updated_at}`;
-        allEvents = data.events || [];
-        render();
-      })
-      .catch(() => {
-        document.getElementById("updated").textContent = "Noch keine Daten – starte einmal die GitHub Action.";
       });
+    });
+
+    // Event-Listener: Zeit-Filter
+    document.querySelectorAll("#timeFilter .time-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#timeFilter .time-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTime = btn.dataset.time;
+        render();
+      });
+    });
+
+    // Stadt, Suche, Merkliste, Alle öffnen, Reset
+    document.getElementById("citySelect").addEventListener("change", e => {
+      currentCity = e.target.value;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("starFilterBtn").addEventListener("click", e => {
+      onlyStarred = !onlyStarred;
+      e.currentTarget.classList.toggle("active", onlyStarred);
+      render();
+    });
+
+    document.getElementById("toggleAllMonthsBtn").addEventListener("click", e => {
+      const allKeys = [...new Set(allEvents.map(ev => ev.date.slice(0, 7)))];
+      const allOpen = allKeys.every(k => expandedMonths.has(k));
+      if (allOpen) {
+        expandedMonths.clear();
+        e.currentTarget.textContent = "Alle öffnen";
+      } else {
+        allKeys.forEach(k => expandedMonths.add(k));
+        e.currentTarget.textContent = "Alle schließen";
+      }
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      currentType = "ALL";
+      currentTime = "ALL";
+      currentCity = "ALL";
+      searchQuery = "";
+      onlyStarred = false;
+
+      document.querySelectorAll("#typeFilter .filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.type === "ALL");
+      });
+      document.querySelectorAll("#timeFilter .time-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.time === "ALL");
+      });
+      document.getElementById("citySelect").value = "ALL";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("starFilterBtn").classList.remove("active");
+      render();
+    });
+
+    // Daten laden
+    async function init() {
+      saveStars();
+      try {
+        const res = await fetch(`events.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const todayIso = new Date().toISOString().slice(0, 10);
+        allEvents = (Array.isArray(data) ? data : data.events || [])
+          .filter(ev => ev.date && ev.date >= todayIso)
+          .sort((a, b) => a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || ""));
+
+        updateTypeCounts(allEvents);
+        populateCities(allEvents);
+        render();
+      } catch (err) {
+        document.getElementById("statusInfo").textContent = "Fehler beim Laden von events.json";
+        document.getElementById("eventsContainer").innerHTML =
+          `<div class="empty-state">Konnte <code>events.json</code> nicht laden (${escapeHtml(err.message)}).</div>`;
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
