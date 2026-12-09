@@ -17,6 +17,8 @@ from scrapers import (
     koeln_tsunami_club,
     koeln_livemusichall,
     koeln_mtc,
+    koeln_cbe,
+    koeln_helios37,
     festivals,
 )
 
@@ -40,6 +42,8 @@ SCRAPERS = [
     koeln_carlswerk.scrape,
     koeln_livemusichall.scrape,
     koeln_mtc.scrape,
+    koeln_cbe.scrape,
+    koeln_helios37.scrape,
     festivals.scrape,
 ]
 
