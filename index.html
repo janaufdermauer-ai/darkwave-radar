@@ -535,6 +535,19 @@
       "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
 
+    const KNOWN_PARTY_TITLES = [
+      "gothic tumult",
+      "just like heaven",
+      "devotional",
+      "spleen",
+      "dark unicorn",
+      "kaleidøscope",
+      "kaleidoskope",
+      "a night like this",
+      "dark night awake",
+      "tanz den gummitwist"
+    ];
+
     const PSYCH_HINTS = [
       "psych", "psychedelic", "stoner", "doom", "sludge", "desert rock",
       "space rock", "heavy psych", "acid rock", "fuzz", "occult rock",
@@ -602,13 +615,17 @@
     }
 
     function getEventType(ev) {
+      const tags = (ev.tags || "").toLowerCase();
+      const title = (ev.title || "").toLowerCase();
+
+      if (KNOWN_PARTY_TITLES.some(name => title.includes(name))) {
+        return "PARTY";
+      }
+
       if (ev.type) {
         const t = String(ev.type).toUpperCase();
         if (t === "FESTIVAL" || t === "PARTY" || t === "CONCERT") return t;
       }
-
-      const tags = (ev.tags || "").toLowerCase();
-      const title = (ev.title || "").toLowerCase();
 
       if (
         tags.includes("festival") ||
