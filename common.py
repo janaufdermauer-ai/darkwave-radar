@@ -135,7 +135,7 @@ PSYCH_WEAK_TERMS = {
 }
 
 PSYCH_EXCLUDE_TERMS = (
-    "post punk, "post-punk", "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
+    "post punk", "post-punk", "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
     "ndw", "nndw", "schlager", "karneval", "hip-hop", "hip hop", "rap", "freestyle",
     "pop-punk", "pop punk", "ska-punk", "ska punk", "deutschpop", "german pop",
     "death metal", "black metal", "metalcore", "deathcore", "power metal", "thrash metal", "modern metal",
