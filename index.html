@@ -1002,6 +1002,13 @@
             });
           }
 
+          card.querySelectorAll(".listen-links a").forEach(linkEl => {
+            linkEl.addEventListener("click", () => {
+              openPopoverId = null;
+              render();
+            });
+          });
+
           card.querySelector(".star-btn").addEventListener("click", () => {
             if (starredIds.has(evId)) {
               starredIds.delete(evId);
