@@ -1,32 +1,35 @@
 {
-  "updated_at": "09.12.2026, 10:40 Uhr",
+  "updated_at": "09.12.2026, 10:49 Uhr",
   "events": [
     {
-      "date": "2027-01-23",
-      "time": "19:00",
-      "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "post-punk, minimal synth, synth-punk, ebm",
-      "source": "gebaeude9.de"
+      "date": "2027-03-20",
+      "time": "12:00",
+      "title": "E-Tropolis Festival (20.03.2027)",
+      "venue": "Turbinenhalle",
+      "city": "Oberhausen",
+      "tags": "festival, ebm, industrial, dark electro",
+      "source": "etropolis-festival.de",
+      "url": "https://www.etropolis-festival.de/"
     },
     {
-      "date": "2027-03-25",
-      "time": "19:00",
-      "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
-      "venue": "Gebäude 9",
+      "date": "2027-07-24",
+      "time": "12:00",
+      "title": "Amphi Festival (24.–25.07.2027)",
+      "venue": "Tanzbrunnen",
       "city": "Köln",
-      "tags": "post-rock",
-      "source": "gebaeude9.de"
+      "tags": "festival, gothic, ebm, darkwave",
+      "source": "amphi-festival.de",
+      "url": "https://www.amphi-festival.de/"
     },
     {
-      "date": "2027-07-01",
-      "time": "19:00",
-      "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "postpunk",
-      "source": "gebaeude9.de"
+      "date": "2027-08-12",
+      "time": "12:00",
+      "title": "Stella Nomine Festival (12.–14.08.2027)",
+      "venue": "Freilichtbühne",
+      "city": "Torgau",
+      "tags": "festival, gothic, dark folk, darkwave",
+      "source": "stella-nomine-festival.com",
+      "url": "https://www.stella-nomine-festival.com/"
     }
   ]
 }
