@@ -548,6 +548,8 @@
       "tanz den gummitwist"
     ];
 
+    const CONCERT_SIGNALS_RE = /\b(special guest|guests?|support|tour|live)\b|,/;
+
     const PSYCH_HINTS = [
       "psych", "psychedelic", "stoner", "doom", "sludge", "desert rock",
       "space rock", "heavy psych", "acid rock", "fuzz", "occult rock",
@@ -617,14 +619,25 @@
     function getEventType(ev) {
       const tags = (ev.tags || "").toLowerCase();
       const title = (ev.title || "").toLowerCase();
+      const isKnownParty = KNOWN_PARTY_TITLES.some(name => title.includes(name));
+      const hasExplicitPartyWord =
+        tags.includes("party") ||
+        /\b(party|dj[- ]?set|clubnacht|tanz|tanznacht|aftershow|disco)\b/.test(title);
 
-      if (KNOWN_PARTY_TITLES.some(name => title.includes(name))) {
+      if (isKnownParty) {
         return "PARTY";
       }
 
       if (ev.type) {
         const t = String(ev.type).toUpperCase();
-        if (t === "FESTIVAL" || t === "PARTY" || t === "CONCERT") return t;
+        if (t === "FESTIVAL") return "FESTIVAL";
+        if (t === "PARTY") {
+          if (!hasExplicitPartyWord && CONCERT_SIGNALS_RE.test(title)) {
+            return "CONCERT";
+          }
+          return "PARTY";
+        }
+        if (t === "CONCERT") return "CONCERT";
       }
 
       if (
@@ -635,7 +648,7 @@
         return "FESTIVAL";
       }
       if (
-        tags.includes("party") ||
+        hasExplicitPartyWord ||
         tags.includes("dj") ||
         tags.includes("clubnacht") ||
         /\b(party|dj[- ]?set|clubnacht|tanz|tanznacht|aftershow|disco|night)\b/.test(title)
