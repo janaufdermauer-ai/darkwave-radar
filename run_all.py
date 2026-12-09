@@ -15,6 +15,7 @@ from scrapers import (
     koeln_sonicballroom,
     rhine_askapunk,
     koeln_tsunami_club,
+    koeln_livemusichall,
 )
 
 # Für den isolierten Blue-Shell-Test auf True lassen – danach wieder auf False setzen!
@@ -36,6 +37,7 @@ SCRAPERS = [
     konzertsuche.scrape,
     koeln_em_druegge_pitter.scrape,
     koeln_carlswerk.scrape,
+    koeln_livemusichall.scrape,
 ]
 
 
