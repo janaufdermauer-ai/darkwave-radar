@@ -134,7 +134,7 @@ def _parse_live_soup(soup):
             if long_el:
                 long_desc = " ".join(long_el.get_text(" ", strip=True).split())
 
-        full_desc = long_desc or short_desc
+        full_desc = f"{short_desc}\n{long_desc}".strip()
         if not title or not day_raw or not month_raw:
             continue
 
@@ -215,19 +215,8 @@ def _parse_party_soup(soup):
 
 
 def _scrape_fast_via_iframes():
-    """Versucht die Wix-iFrames direkt per HTTP zu laden."""
     items = []
-    live_ok = False
     party_ok = False
-
-    for iframe_url in _extract_wix_iframe_urls(LIVE_URL):
-        isoup = fetch_soup(iframe_url, timeout=10)
-        if isoup and isoup.select(".calendar-list-event__header"):
-            headers = isoup.select(".calendar-list-event__header")
-            log(f"  [MTC Live] {len(headers)} Kacheln direkt aus iFrame geladen.")
-            items.extend(_parse_live_soup(isoup))
-            live_ok = True
-            break
 
     for iframe_url in _extract_wix_iframe_urls(PARTY_URL):
         isoup = fetch_soup(iframe_url, timeout=10)
@@ -238,28 +227,12 @@ def _scrape_fast_via_iframes():
             party_ok = True
             break
 
-    return items, live_ok, party_ok
+    return items, party_ok
 
 
-def _wait_and_extract_frame_soup(page, url, css_selector):
-    page.goto(url, wait_until="domcontentloaded", timeout=15000)
-    for _ in range(18):
-        for frame in page.frames:
-            try:
-                if frame.locator(css_selector).count() > 0:
-                    return BeautifulSoup(frame.content(), "html.parser")
-            except Exception:
-                continue
-        page.wait_for_timeout(300)
-    return None
-
-
-def _scrape_missing_with_playwright(need_live, need_party):
-    """Lädt nur den Teil per Playwright nach, dessen iFrame per HTTP noch nicht sichtbar war (ohne Klicken)."""
+def _scrape_with_playwright(need_party=True):
+    """Lädt /live-shows im Browser, öffnet nur gültige Zukunfts-Kacheln per JS-Click und parst die Details."""
     items = []
-    if not need_live and not need_party:
-        return items
-
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -271,19 +244,80 @@ def _scrape_missing_with_playwright(need_live, need_party):
             page = context.new_page()
             page.set_default_timeout(12000)
 
-            if need_live:
-                lsoup = _wait_and_extract_frame_soup(page, LIVE_URL, ".calendar-list-event__header")
-                if lsoup:
-                    headers = lsoup.select(".calendar-list-event__header")
-                    log(f"  [MTC Live] {len(headers)} Kacheln via Playwright geladen.")
-                    items.extend(_parse_live_soup(lsoup))
+            page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=15000)
+            target_frame = None
+            for _ in range(18):
+                for frame in page.frames:
+                    try:
+                        if frame.locator(".calendar-list-event__header").count() > 0:
+                            target_frame = frame
+                            break
+                    except Exception:
+                        continue
+                if target_frame:
+                    break
+                page.wait_for_timeout(300)
+
+            if target_frame:
+                initial_soup = BeautifulSoup(target_frame.content(), "html.parser")
+                initial_headers = initial_soup.select(".calendar-list-event__header")
+                log(f"  [MTC Live] {len(initial_headers)} Kacheln gefunden.")
+
+                indices_to_open = []
+                for idx, hdr in enumerate(initial_headers):
+                    cls = " ".join(hdr.get("class") or [])
+                    if "calendar-list-event__header--open" in cls:
+                        continue
+                    name_el = hdr.select_one(".calendar-list-event__name")
+                    day_el = hdr.select_one(".calendar-list-event__date__day")
+                    month_el = hdr.select_one(".calendar-list-event__date__month")
+                    short_el = hdr.select_one(".calendar-list-event__short-description")
+
+                    title = " ".join(name_el.get_text(" ", strip=True).split()) if name_el else ""
+                    day_raw = day_el.get_text(strip=True) if day_el else ""
+                    month_raw = month_el.get_text(strip=True) if month_el else ""
+                    short_desc = " ".join(short_el.get_text(" ", strip=True).split()) if short_el else ""
+
+                    if not title or not day_raw or not month_raw:
+                        continue
+                    low_prev = f"{title} {short_desc}".lower()
+                    if any(b in low_prev for b in STRICT_BLACKLIST):
+                        continue
+                    if not is_valid_event_date(_resolve_date(day_raw, month_raw, f"{title}\n{short_desc}")):
+                        continue
+                    indices_to_open.append(idx)
+
+                # Per JS direkt im Frame klicken (kein Warten auf Sichtbarkeit/Scrollen -> rasend schnell)
+                if indices_to_open:
+                    target_frame.evaluate(
+                        """(indices) => {
+                            const headers = document.querySelectorAll('.calendar-list-event__header');
+                            indices.forEach(i => { if (headers[i]) headers[i].click(); });
+                        }""",
+                        indices_to_open,
+                    )
+                    page.wait_for_timeout(350)
+
+                opened_soup = BeautifulSoup(target_frame.content(), "html.parser")
+                items.extend(_parse_live_soup(opened_soup))
 
             if need_party:
-                psoup = _wait_and_extract_frame_soup(page, PARTY_URL, ".calendar-board-event__container")
-                if psoup:
-                    cards = psoup.select(".calendar-board-event__container")
-                    log(f"  [MTC Party] {len(cards)} Kacheln via Playwright geladen.")
-                    items.extend(_parse_party_soup(psoup))
+                page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=15000)
+                for _ in range(18):
+                    for frame in page.frames:
+                        try:
+                            if frame.locator(".calendar-board-event__container").count() > 0:
+                                psoup = BeautifulSoup(frame.content(), "html.parser")
+                                cards = psoup.select(".calendar-board-event__container")
+                                log(f"  [MTC Party] {len(cards)} Kacheln via Playwright geladen.")
+                                items.extend(_parse_party_soup(psoup))
+                                break
+                        except Exception:
+                            continue
+                    else:
+                        page.wait_for_timeout(300)
+                        continue
+                    break
 
             browser.close()
     except Exception as e:
@@ -293,15 +327,8 @@ def _scrape_missing_with_playwright(need_live, need_party):
 
 def scrape():
     log("\n=== MTC COLOGNE (mtc-cologne.de) ===")
-    items, live_ok, party_ok = _scrape_fast_via_iframes()
-
-    if not live_ok or not party_ok:
-        items.extend(
-            _scrape_missing_with_playwright(
-                need_live=not live_ok,
-                need_party=not party_ok,
-            )
-        )
+    items, party_ok = _scrape_fast_via_iframes()
+    items.extend(_scrape_with_playwright(need_party=not party_ok))
 
     results = []
     seen = set()
