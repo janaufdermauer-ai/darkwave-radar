@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 16:53 Uhr",
+  "updated_at": "09.12.2026, 17:05 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -31,16 +31,6 @@
       "city": "Köln",
       "tags": "goth, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "19:00",
-      "title": "The Moobies + Keine Faxxen",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "post-punk",
-      "source": "Kult41",
       "type": "concert"
     },
     {
@@ -154,16 +144,6 @@
       "city": "Köln",
       "tags": "post-punk, no wave, wave",
       "source": "asimmetric.de",
-      "type": "concert"
-    },
-    {
-      "date": "2027-01-07",
-      "time": "19:00",
-      "title": "Gothic Tumult",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "postpunk, dark wave, wave, goth",
-      "source": "Kult41",
       "type": "concert"
     },
     {
@@ -373,16 +353,6 @@
       "city": "Köln",
       "tags": "post-punk, darkwave, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
-    },
-    {
-      "date": "2027-02-04",
-      "time": "19:00",
-      "title": "Gothic Tumult",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "postpunk, darkwave, goth",
-      "source": "Kult41",
       "type": "concert"
     },
     {
@@ -606,16 +576,6 @@
       "type": "festival"
     },
     {
-      "date": "2027-04-01",
-      "time": "19:00",
-      "title": "Gothic Tumult",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "post-punk, darkwave, new wave, wave",
-      "source": "Kult41",
-      "type": "concert"
-    },
-    {
       "date": "2027-04-10",
       "time": "--:--",
       "title": "Club Volta // Flower Face // 10.04.2027",
@@ -698,16 +658,6 @@
       "city": "Köln",
       "tags": "post-punk, dark wave, wave, synth-pop, industrial",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
-    },
-    {
-      "date": "2027-05-22",
-      "time": "19:00",
-      "title": "JOSEPH BOYS + ILLEGALE FARBEN",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "post-punk, ndw",
-      "source": "Kult41",
       "type": "concert"
     },
     {
