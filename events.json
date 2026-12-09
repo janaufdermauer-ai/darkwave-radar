@@ -1,105 +1,112 @@
 {
-  "updated_at": "09.12.2026, 11:23 Uhr",
+  "updated_at": "09.12.2026, 15:23 Uhr",
   "events": [
     {
-      "date": "2026-12-25",
-      "time": "12:00",
-      "title": "Dark Storm Festival (25.12.2026)",
-      "venue": "Stadthalle",
-      "city": "Chemnitz",
-      "tags": "festival, dark electro, ebm, gothic",
-      "source": "darkstorm-festival.de",
-      "url": "https://www.darkstorm-festival.de/"
-    },
-    {
-      "date": "2027-02-12",
-      "time": "12:00",
-      "title": "Grauzone Festival (12.–14.02.2027)",
-      "venue": "Paard & Innenstadt",
-      "city": "Den Haag",
-      "tags": "festival, post-punk, darkwave, coldwave",
-      "source": "grauzonefestival.nl",
-      "url": "https://www.grauzonefestival.nl/"
-    },
-    {
-      "date": "2027-03-12",
-      "time": "12:00",
-      "title": "EoNLY Festival (12.–13.03.2027)",
-      "venue": "Altes Stadtbad",
-      "city": "Leipzig",
-      "tags": "festival, ebm, dark electro, wave",
-      "source": "eonly-festival.de",
-      "url": "https://www.eonly-festival.de/"
-    },
-    {
-      "date": "2027-03-20",
-      "time": "12:00",
-      "title": "E-Tropolis Festival (20.03.2027)",
-      "venue": "Turbinenhalle",
-      "city": "Oberhausen",
-      "tags": "festival, ebm, industrial, dark electro",
-      "source": "etropolis-festival.de",
-      "url": "https://www.etropolis-festival.de/"
-    },
-    {
-      "date": "2027-03-27",
-      "time": "12:00",
-      "title": "Dark East Festival (27.03.2027)",
-      "venue": "East Club",
-      "city": "Bischofswerda",
-      "tags": "festival, gothic, ebm, industrial",
-      "source": "tixforgigs.com",
-      "url": "https://www.tixforgigs.com/de-DE/Event/75462/dark-east-festival-2027-the-forest-awakens-east-club-bischofswerda"
-    },
-    {
-      "date": "2027-05-14",
-      "time": "12:00",
-      "title": "Wave-Gotik-Treffen (WGT) (14.–17.05.2027)",
-      "venue": "Diverse Locations",
-      "city": "Leipzig",
-      "tags": "festival, gothic, darkwave, ebm, post-punk",
-      "source": "wave-gotik-treffen.de",
-      "url": "https://www.wave-gotik-treffen.de/"
-    },
-    {
-      "date": "2027-07-24",
-      "time": "12:00",
-      "title": "Amphi Festival (24.–25.07.2027)",
-      "venue": "Tanzbrunnen",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
+      "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "festival, gothic, ebm, darkwave",
-      "source": "amphi-festival.de",
-      "url": "https://www.amphi-festival.de/"
+      "tags": "new wave, ndw, wave, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-5"
     },
     {
-      "date": "2027-08-07",
-      "time": "12:00",
-      "title": "M'era Luna (07.–08.08.2027)",
-      "venue": "Flugplatz",
-      "city": "Hildesheim",
-      "tags": "festival, gothic, darkwave, ebm",
-      "source": "meraluna.de",
-      "url": "https://www.meraluna.de/"
+      "date": "2027-01-09",
+      "time": "23:00",
+      "title": "K A L E I D Ø S C O P E - N° 4 (WINTER SPECIAL)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "postpunk, new wave, wave, goth, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/k-a-l-e-i-d-o-s-c-o-p-e-n-4-winter-special"
     },
     {
-      "date": "2027-08-12",
-      "time": "12:00",
-      "title": "Stella Nomine Festival (12.–14.08.2027)",
-      "venue": "Freilichtbühne",
-      "city": "Torgau",
-      "tags": "festival, gothic, dark folk, darkwave",
-      "source": "stella-nomine-festival.com",
-      "url": "https://www.stella-nomine-festival.com/"
+      "date": "2027-01-16",
+      "time": "19:00",
+      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "new wave, ndw, wave, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-6"
     },
     {
-      "date": "2027-11-26",
-      "time": "12:00",
-      "title": "Plage Noire (26.–27.11.2027)",
-      "venue": "Weissenhäuser Strand",
-      "city": "Wangels",
-      "tags": "festival, gothic, darkwave, ebm",
-      "source": "plagenoire.de",
-      "url": "https://www.plagenoire.de/"
+      "date": "2027-01-23",
+      "time": "19:00",
+      "title": "DEAD LIGHTS - XPQ-21 (Co-Headliner)",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/dead-lights-xpq-21-co-headliner-1"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "19:00",
+      "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "post-punk, minimal synth, synth-punk, ebm",
+      "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-02-19",
+      "time": "19:00",
+      "title": "DARKWAYS & CULT NOIR",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, darkwave, goth",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/darkways-cult-noir"
+    },
+    {
+      "date": "2027-02-27",
+      "time": "19:00",
+      "title": "THIS ETERNAL DECAY & SILENT RUNNERS",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, darkwave, coldwave, new wave, wave",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/this-eternal-decay-silent-runners"
+    },
+    {
+      "date": "2027-03-25",
+      "time": "19:00",
+      "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "post-rock",
+      "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-04-17",
+      "time": "18:00",
+      "title": "ORANGE SECTOR / ARMAGEDDON DILDOS / KANKA & BODEWELL / TON:FEHLER",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "ebm, industrial",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler"
+    },
+    {
+      "date": "2027-05-15",
+      "time": "19:00",
+      "title": "Nite - Hinfort",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post-punk, darkwave, synthpop",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/nite-hinfort"
+    },
+    {
+      "date": "2027-07-01",
+      "time": "19:00",
+      "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "postpunk",
+      "source": "gebaeude9.de"
     }
   ]
 }
