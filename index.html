@@ -17,6 +17,19 @@
       --tag-bg: #1e222d;
       --star: #eab308;
       --radius: 10px;
+
+      /* Farbcodierung für Event-Typen */
+      --concert-color: #c84b68;
+      --concert-soft: rgba(200, 75, 104, 0.18);
+      --concert-text: #f3b5c4;
+
+      --party-color: #9b5de5;
+      --party-soft: rgba(155, 93, 229, 0.18);
+      --party-text: #d6bcfa;
+
+      --festival-color: #e07a2b;
+      --festival-soft: rgba(224, 122, 43, 0.18);
+      --festival-text: #fbd38d;
     }
 
     * {
@@ -109,6 +122,46 @@
       color: #fff;
       border-color: var(--accent);
       font-weight: 600;
+    }
+
+    /* Farbliche Unterscheidung der Typ-Filter oben */
+    .filter-btn[data-type="CONCERT"] {
+      border-color: rgba(200, 75, 104, 0.45);
+      color: var(--concert-text);
+    }
+    .filter-btn[data-type="CONCERT"]:hover {
+      border-color: var(--concert-color);
+    }
+    .filter-btn[data-type="CONCERT"].active {
+      background: var(--concert-soft);
+      border-color: var(--concert-color);
+      color: #fff;
+    }
+
+    .filter-btn[data-type="PARTY"] {
+      border-color: rgba(155, 93, 229, 0.45);
+      color: var(--party-text);
+    }
+    .filter-btn[data-type="PARTY"]:hover {
+      border-color: var(--party-color);
+    }
+    .filter-btn[data-type="PARTY"].active {
+      background: var(--party-soft);
+      border-color: var(--party-color);
+      color: #fff;
+    }
+
+    .filter-btn[data-type="FESTIVAL"] {
+      border-color: rgba(224, 122, 43, 0.45);
+      color: var(--festival-text);
+    }
+    .filter-btn[data-type="FESTIVAL"]:hover {
+      border-color: var(--festival-color);
+    }
+    .filter-btn[data-type="FESTIVAL"].active {
+      background: var(--festival-soft);
+      border-color: var(--festival-color);
+      color: #fff;
     }
 
     .search-box {
@@ -245,9 +298,26 @@
       border-radius: 6px;
     }
 
-    .tag.type-tag {
-      color: #f3b5c4;
-      background: var(--accent-soft);
+    /* Farbliche Typ-Tags an den Events */
+    .tag.type-CONCERT {
+      background: var(--concert-soft);
+      color: var(--concert-text);
+      border: 1px solid rgba(200, 75, 104, 0.35);
+      font-weight: 600;
+    }
+
+    .tag.type-PARTY {
+      background: var(--party-soft);
+      color: var(--party-text);
+      border: 1px solid rgba(155, 93, 229, 0.35);
+      font-weight: 600;
+    }
+
+    .tag.type-FESTIVAL {
+      background: var(--festival-soft);
+      color: var(--festival-text);
+      border: 1px solid rgba(224, 122, 43, 0.35);
+      font-weight: 600;
     }
 
     .event-actions {
@@ -363,6 +433,11 @@
     }
 
     function getEventType(ev) {
+      if (ev.type) {
+        const t = String(ev.type).toUpperCase();
+        if (t === "FESTIVAL" || t === "PARTY" || t === "CONCERT") return t;
+      }
+
       const tags = (ev.tags || "").toLowerCase();
       const title = (ev.title || "").toLowerCase();
 
@@ -377,7 +452,7 @@
         tags.includes("party") ||
         tags.includes("dj") ||
         tags.includes("clubnacht") ||
-        /\b(party|dj[- ]?set|clubnacht|tanznacht|aftershow)\b/.test(title)
+        /\b(party|dj[- ]?set|clubnacht|tanz|tanznacht|aftershow|disco|night)\b/.test(title)
       ) {
         return "PARTY";
       }
@@ -408,8 +483,7 @@
       if (currentTime === "NEXT14") return diffDays >= 0 && diffDays <= 14;
 
       if (currentTime === "WEEKEND") {
-        // Nächstes bzw. laufendes Fr–So Fenster
-        const day = today.getDay(); // 0=So ... 5=Fr, 6=Sa
+        const day = today.getDay();
         const daysToFriday = day === 0 ? -2 : 5 - day;
         const friday = new Date(today);
         friday.setDate(today.getDate() + daysToFriday);
@@ -504,10 +578,9 @@
         return;
       }
 
-      // Nach Monat gruppieren
       const groupsMap = new Map();
       filtered.forEach(ev => {
-        const key = ev.date.slice(0, 7); // YYYY-MM
+        const key = ev.date.slice(0, 7);
         if (!groupsMap.has(key)) {
           const [y, m] = key.split("-").map(Number);
           groupsMap.set(key, {
@@ -586,7 +659,7 @@
                 ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
               </div>
               <div class="tags">
-                <span class="tag type-tag">${getTypeLabel(evType)}</span>
+                <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
                 ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
               </div>
             </div>
@@ -627,7 +700,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Event-Listener: Typ-Filter
     document.querySelectorAll("#typeFilter .filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#typeFilter .filter-btn").forEach(b => b.classList.remove("active"));
@@ -637,7 +709,6 @@
       });
     });
 
-    // Event-Listener: Zeit-Filter
     document.querySelectorAll("#timeFilter .time-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#timeFilter .time-btn").forEach(b => b.classList.remove("active"));
@@ -647,7 +718,6 @@
       });
     });
 
-    // Stadt, Suche, Merkliste, Alle öffnen, Reset
     document.getElementById("citySelect").addEventListener("change", e => {
       currentCity = e.target.value;
       render();
@@ -696,7 +766,6 @@
       render();
     });
 
-    // Daten laden
     async function init() {
       saveStars();
       try {
