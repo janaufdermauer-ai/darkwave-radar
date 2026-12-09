@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 10:30 Uhr",
+  "updated_at": "09.12.2026, 10:40 Uhr",
   "events": [
     {
       "date": "2027-01-23",
@@ -11,41 +11,12 @@
       "source": "gebaeude9.de"
     },
     {
-      "date": "2027-02-17",
-      "time": "20:00",
-      "title": "WARHAUS",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "Ref: warhaus",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/warhaus-2"
-    },
-    {
       "date": "2027-03-25",
       "time": "19:00",
       "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
       "venue": "Gebäude 9",
       "city": "Köln",
       "tags": "post-rock",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-04-14",
-      "time": "19:00",
-      "title": "NOUVELLE VAGUE",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "new wave, wave",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/nouvelle-vague"
-    },
-    {
-      "date": "2027-06-01",
-      "time": "19:00",
-      "title": "RACING MOUNT PLEASANT Di. 01.06.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 24 � + Geb�hren",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "art-rock",
       "source": "gebaeude9.de"
     },
     {
@@ -56,25 +27,6 @@
       "city": "Köln",
       "tags": "postpunk",
       "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-09-10",
-      "time": "19:00",
-      "title": "DIE LIGA DER GEW�HNLICHEN GENTLEMEN Fr. 10.09.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 26 �",
-      "venue": "Gebäude 9",
-      "city": "Köln",
-      "tags": "baroque pop",
-      "source": "gebaeude9.de"
-    },
-    {
-      "date": "2027-09-25",
-      "time": "18:00",
-      "title": "THE MISSION",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "gothic",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/the-mission-1"
     }
   ]
 }
