@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 16:11 Uhr",
+  "updated_at": "09.12.2026, 16:33 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -20,7 +20,7 @@
       "city": "Köln",
       "tags": "goth, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2026-12-12",
@@ -50,7 +50,7 @@
       "city": "Bonn",
       "tags": "postpunk, wave, goth, gothic",
       "source": "Qrush",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2026-12-12",
@@ -58,10 +58,10 @@
       "title": "DARK UNICORN",
       "venue": "MTC",
       "city": "Köln",
+      "type": "party",
       "tags": "post punk, new wave, wave, ebm, dark electro, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about",
-      "type": "party"
+      "url": "https://www.mtc-cologne.de/about"
     },
     {
       "date": "2026-12-15",
@@ -81,7 +81,7 @@
       "city": "Köln",
       "tags": "noise rock",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2026-12-16",
@@ -91,7 +91,7 @@
       "city": "Köln",
       "tags": "post-punk, avantgarde, ndw, nndw",
       "source": "tsunami-club.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2026-12-19",
@@ -109,10 +109,10 @@
       "title": "SPLEEN",
       "venue": "MTC",
       "city": "Köln",
+      "type": "party",
       "tags": "spleen, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about",
-      "type": "concert"
+      "url": "https://www.mtc-cologne.de/about"
     },
     {
       "date": "2026-12-21",
@@ -122,7 +122,7 @@
       "city": "Köln",
       "tags": "experimental, drone, noise",
       "source": "asimmetric.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2026-12-25",
@@ -143,7 +143,7 @@
       "city": "Köln",
       "tags": "post-punk, no wave, wave",
       "source": "asimmetric.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-07",
@@ -153,7 +153,7 @@
       "city": "Bonn",
       "tags": "postpunk, dark wave, wave, goth",
       "source": "Kult41",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-09",
@@ -174,7 +174,7 @@
       "city": "Köln",
       "tags": "post punk",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-15",
@@ -196,7 +196,7 @@
       "tags": "post-punk, postpunk",
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/false-lefty-3/",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-16",
@@ -217,7 +217,7 @@
       "city": "Köln",
       "tags": "gothic",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-23",
@@ -228,7 +228,7 @@
       "tags": "ebm",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/dead-lights-xpq-21-co-headliner-1",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-23",
@@ -259,7 +259,7 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-27",
@@ -269,7 +269,7 @@
       "city": "Köln",
       "tags": "post-punk, experimental, deathrock",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-28",
@@ -280,7 +280,7 @@
       "tags": "avantgarde",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/too-many-zooz-club-bahnhof-ehrenfeld-28-januar",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-28",
@@ -290,7 +290,7 @@
       "city": "Köln",
       "tags": "noise-rock",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-29",
@@ -300,7 +300,7 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-30",
@@ -310,7 +310,7 @@
       "city": "Köln",
       "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-01-30",
@@ -321,17 +321,6 @@
       "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
-      "type": "party"
-    },
-    {
-      "date": "2027-01-30",
-      "time": "19:00",
-      "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
-      "venue": "MTC",
-      "city": "Köln",
-      "tags": "noise rock, noise",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows",
       "type": "concert"
     },
     {
@@ -342,7 +331,7 @@
       "city": "Köln",
       "tags": "dark wave, minimal wave, wave, gothic",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-02",
@@ -352,7 +341,7 @@
       "city": "Köln",
       "tags": "post-punk, new wave, wave, goth",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-03",
@@ -362,7 +351,7 @@
       "city": "Köln",
       "tags": "post-punk, darkwave, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-04",
@@ -372,7 +361,7 @@
       "city": "Bonn",
       "tags": "postpunk, darkwave, goth",
       "source": "Kult41",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-12",
@@ -404,7 +393,18 @@
       "city": "Köln",
       "tags": "post punk, art punk",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
+    },
+    {
+      "date": "2027-02-17",
+      "time": "20:00",
+      "title": "WARHAUS",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "Ref: warhaus",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/warhaus-2",
+      "type": "concert"
     },
     {
       "date": "2027-02-18",
@@ -414,7 +414,7 @@
       "city": "Köln",
       "tags": "post-punk, experimental",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-19",
@@ -425,7 +425,7 @@
       "tags": "post-punk, darkwave, goth",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/darkways-cult-noir",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-19",
@@ -435,7 +435,7 @@
       "city": "Köln",
       "tags": "post-punk, ndw",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-20",
@@ -445,7 +445,7 @@
       "city": "Köln",
       "tags": "post-punk, postpunk, industrial",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-02-21",
@@ -466,7 +466,7 @@
       "tags": "post-punk, darkwave, coldwave, new wave, wave",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/this-eternal-decay-silent-runners",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-03-02",
@@ -476,7 +476,7 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-03-12",
@@ -497,7 +497,7 @@
       "city": "Köln",
       "tags": "shoegaze, dreampop",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-03-18",
@@ -507,7 +507,7 @@
       "city": "Köln",
       "tags": "synthwave",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-03-20",
@@ -569,7 +569,7 @@
       "city": "Bonn",
       "tags": "post-punk, darkwave, new wave, wave",
       "source": "Kult41",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-04-10",
@@ -584,12 +584,12 @@
     {
       "date": "2027-04-14",
       "time": "19:00",
-      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
-      "venue": "MTC",
+      "title": "NOUVELLE VAGUE",
+      "venue": "Live Music Hall",
       "city": "Köln",
-      "tags": "post-punk, shoegaze",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows",
+      "tags": "new wave",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/nouvelle-vague",
       "type": "concert"
     },
     {
@@ -601,7 +601,7 @@
       "tags": "ebm, industrial",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-04-27",
@@ -611,7 +611,7 @@
       "city": "Köln",
       "tags": "goth, ebm",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-05-14",
@@ -633,7 +633,7 @@
       "tags": "post-punk, darkwave, synthpop",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/nite-hinfort",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-05-22",
@@ -643,7 +643,7 @@
       "city": "Köln",
       "tags": "post-punk, dark wave, wave, synth-pop, industrial",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
     },
     {
       "date": "2027-05-22",
@@ -706,7 +706,18 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "party"
+      "type": "concert"
+    },
+    {
+      "date": "2027-09-25",
+      "time": "18:00",
+      "title": "THE MISSION",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/the-mission-1",
+      "type": "concert"
     },
     {
       "date": "2027-11-26",
