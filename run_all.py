@@ -18,7 +18,7 @@ from scrapers import (
 )
 
 # Für den isolierten Blue-Shell-Test auf True lassen – danach wieder auf False setzen!
-ONLY_BLUESHELL = True
+ONLY_BLUESHELL = False
 
 SCRAPERS = [
     bonn_kult41.scrape,
