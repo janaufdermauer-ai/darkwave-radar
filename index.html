@@ -174,8 +174,7 @@
       gap: 0.4rem;
     }
 
-    button,
-    .listen-link {
+    button {
       background: var(--surface);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -184,11 +183,9 @@
       font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.15s ease;
-      text-decoration: none;
     }
 
-    button:hover,
-    .listen-link:hover {
+    button:hover {
       background: var(--surface-hover);
       color: var(--text);
       border-color: var(--accent);
@@ -274,14 +271,14 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .month-header {
       width: 100%;
       background: transparent;
       border: none;
-      border-radius: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
       padding: 0.85rem 1rem;
       display: flex;
       justify-content: space-between;
@@ -324,6 +321,7 @@
 
     .event-card:last-child {
       border-bottom: none;
+      border-radius: 0 0 var(--radius) var(--radius);
     }
 
     .event-card:hover {
@@ -397,30 +395,100 @@
 
     .event-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 0.35rem;
       align-items: center;
       justify-content: flex-end;
+      position: relative;
     }
 
-    .icon-btn,
-    .listen-link {
-      padding: 0.38rem 0.58rem;
+    .icon-btn {
+      padding: 0.38rem 0.6rem;
+      font-size: 0.85rem;
+      line-height: 1.1;
+    }
+
+    .listen-btn {
+      padding: 0.38rem 0.65rem;
       font-size: 0.8rem;
       line-height: 1.1;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
+      color: var(--text);
+      white-space: nowrap;
     }
 
-    .listen-link.bc {
+    .listen-btn.open {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .listen-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      right: 0;
+      min-width: 225px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      padding: 0.45rem 0.6rem;
+      z-index: 30;
+      text-align: left;
+    }
+
+    .listen-popover.open {
+      display: block;
+    }
+
+    .listen-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .listen-row:last-child {
+      border-bottom: none;
+    }
+
+    .listen-artist {
+      color: var(--text);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .listen-links {
+      display: inline-flex;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .listen-links a {
+      font-size: 0.76rem;
+      text-decoration: none;
+      padding: 0.14rem 0.42rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+    }
+
+    .listen-links a.bc {
       color: #67e8f9;
       border-color: rgba(103, 232, 249, 0.28);
     }
 
-    .listen-link.yt {
+    .listen-links a.yt {
       color: #fca5a5;
       border-color: rgba(252, 165, 165, 0.28);
+    }
+
+    .listen-links a:hover {
+      border-color: var(--accent);
     }
 
     .icon-btn.starred {
@@ -454,6 +522,14 @@
       }
       .event-actions {
         justify-content: flex-end;
+      }
+      .listen-popover {
+        min-width: 260px;
+        max-width: calc(100vw - 2.5rem);
+      }
+      .listen-links a {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -525,6 +601,7 @@
     let onlyStarred = false;
     let expandedMonths = new Set();
     let initializedMonths = false;
+    let openPopoverId = null;
 
     const STAR_STORAGE_KEY = "szene_radar_starred_v1";
     let starredIds = new Set(JSON.parse(localStorage.getItem(STAR_STORAGE_KEY) || "[]"));
@@ -571,16 +648,22 @@
       document.getElementById("starCount").textContent = starredIds.size;
     }
 
-    function extractArtistQuery(rawTitle) {
+    function extractArtists(rawTitle) {
       let t = String(rawTitle || "").trim();
       t = t.replace(/^(?:Carlswerk Victoria|Club Volta)\s*\/\/\s*/i, "");
       t = t.replace(/\s*\/\/\s*\d{2}\.\d{2}\.\d{4}.*$/, "");
       t = t.replace(/\s*\/\s*(?:MTC|KÖLN|COLOGNE|LIVE).*$/i, "");
       t = t.replace(/\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?\s*\d{1,2}\.\d{2}\.\d{4}.*$/i, "");
       t = t.replace(/\[[^\]]+\]/g, "").replace(/\([^)]+\)/g, "");
-      t = t.split(/\s+(?:\+|\/|&|feat\.|with|support:)\s+/i)[0];
       t = t.split(/\s+[–—]\s+/)[0];
-      return t.replace(/\s+/g, " ").trim() || String(rawTitle || "").trim();
+
+      const parts = t.split(/\s+(?:\+|\/|&|feat\.|with|support:?)\s+|\s+-\s+|,\s*/i);
+      const noiseRe = /^(?:co-?headliner|special guest|guests?|support|live|tour\s*\d*|cologne|köln|bonn|uk|us|de|nl|be)$/i;
+      const artists = parts
+        .map(p => p.replace(/\s+/g, " ").trim())
+        .filter(p => p.length >= 2 && !noiseRe.test(p));
+
+      return artists.length > 0 ? artists.slice(0, 4) : [t.replace(/\s+/g, " ").trim()];
     }
 
     function getEventScene(ev) {
@@ -851,20 +934,34 @@
           const isStarred = starredIds.has(evId);
           const evType = getEventType(ev);
           const eventHref = getEventLink(ev);
-          const artistQuery = extractArtistQuery(ev.title);
-
-          const bcUrl = `https://bandcamp.com/search?q=${encodeURIComponent(artistQuery)}`;
-          const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistQuery + " band")}`;
+          const artists = extractArtists(ev.title);
+          const isPopoverOpen = openPopoverId === evId;
 
           const rawTags = (ev.tags || "")
             .split(",")
             .map(t => t.trim())
             .filter(Boolean);
 
-          const listenButtonsHtml = evType !== "PARTY"
+          const popoverRowsHtml = artists.map(artist => {
+            const bcUrl = `https://bandcamp.com/search?q=${encodeURIComponent(artist)}`;
+            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artist + " band")}`;
+            return `
+              <div class="listen-row">
+                <span class="listen-artist" title="${escapeHtml(artist)}">${escapeHtml(artist)}</span>
+                <span class="listen-links">
+                  <a class="bc" href="${bcUrl}" target="_blank" rel="noopener noreferrer">Bandcamp</a>
+                  <a class="yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </span>
+              </div>
+            `;
+          }).join("");
+
+          const listenControlHtml = evType !== "PARTY"
             ? `
-              <a class="listen-link bc" href="${bcUrl}" target="_blank" rel="noopener noreferrer" title="Auf Bandcamp reinhören (${escapeHtml(artistQuery)})">🎧 BC</a>
-              <a class="listen-link yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="Auf YouTube anhören (${escapeHtml(artistQuery)})">▶ YT</a>
+              <button class="listen-btn ${isPopoverOpen ? "open" : ""}" type="button" title="Bands auf Bandcamp & YouTube anhören">🎧 Vorhören ▾</button>
+              <div class="listen-popover ${isPopoverOpen ? "open" : ""}" role="menu">
+                ${popoverRowsHtml}
+              </div>
             `
             : "";
 
@@ -888,13 +985,22 @@
               </div>
             </div>
             <div class="event-actions">
-              ${listenButtonsHtml}
+              ${listenControlHtml}
               <button class="icon-btn star-btn ${isStarred ? "starred" : ""}" title="Merken">
                 ${isStarred ? "★" : "☆"}
               </button>
               <button class="icon-btn ics-btn" title="In Kalender speichern (.ics)">+ .ics</button>
             </div>
           `;
+
+          const listenBtn = card.querySelector(".listen-btn");
+          if (listenBtn) {
+            listenBtn.addEventListener("click", e => {
+              e.stopPropagation();
+              openPopoverId = openPopoverId === evId ? null : evId;
+              render();
+            });
+          }
 
           card.querySelector(".star-btn").addEventListener("click", () => {
             if (starredIds.has(evId)) {
@@ -917,6 +1023,20 @@
       });
     }
 
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".event-actions") && openPopoverId !== null) {
+        openPopoverId = null;
+        render();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && openPopoverId !== null) {
+        openPopoverId = null;
+        render();
+      }
+    });
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -931,6 +1051,7 @@
         localStorage.setItem("szene_radar_mood_v1", currentMood);
         initializedMonths = false;
         expandedMonths.clear();
+        openPopoverId = null;
         applyMoodTheme();
         render();
       });
@@ -941,6 +1062,7 @@
         document.querySelectorAll("#typeFilter .filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentType = btn.dataset.type;
+        openPopoverId = null;
         render();
       });
     });
@@ -950,23 +1072,27 @@
         document.querySelectorAll("#timeFilter .time-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentTime = btn.dataset.time;
+        openPopoverId = null;
         render();
       });
     });
 
     document.getElementById("citySelect").addEventListener("change", e => {
       currentCity = e.target.value;
+      openPopoverId = null;
       render();
     });
 
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
+      openPopoverId = null;
       render();
     });
 
     document.getElementById("starFilterBtn").addEventListener("click", e => {
       onlyStarred = !onlyStarred;
       e.currentTarget.classList.toggle("active", onlyStarred);
+      openPopoverId = null;
       render();
     });
 
@@ -990,6 +1116,7 @@
       currentCity = "ALL";
       searchQuery = "";
       onlyStarred = false;
+      openPopoverId = null;
 
       document.querySelectorAll("#typeFilter .filter-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.type === "ALL");
