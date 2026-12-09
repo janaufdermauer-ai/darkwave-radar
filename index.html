@@ -655,6 +655,7 @@
 
     function populateCities(events) {
       const select = document.getElementById("citySelect");
+      select.innerHTML = `<option value="ALL">Alle Städte</option>`;
       const cities = [...new Set(events.map(e => (e.city || "").trim()).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b, "de")
       );
@@ -666,9 +667,18 @@
       });
     }
 
+    function getEventLink(ev) {
+      if (ev.url && ev.url.trim() && ev.url.trim() !== "#") {
+        return ev.url.trim();
+      }
+      const query = `${ev.title || ""} ${ev.venue || ""} ${ev.city || ""}`.trim();
+      return `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+    }
+
     function downloadICS(ev) {
       const dateCompact = ev.date.replace(/-/g, "");
       const timeCompact = (ev.time || "20:00").replace(":", "") + "00";
+      const targetUrl = getEventLink(ev);
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -677,8 +687,8 @@
         `DTSTART:${dateCompact}T${timeCompact}`,
         `SUMMARY:${ev.title.replace(/,/g, "\\,")}`,
         `LOCATION:${(ev.venue + ", " + ev.city).replace(/,/g, "\\,")}`,
-        `DESCRIPTION:Genres: ${ev.tags || ""} | Quelle: ${ev.url || ""}`,
-        `URL:${ev.url || ""}`,
+        `DESCRIPTION:Genres: ${ev.tags || ""} | Quelle: ${targetUrl}`,
+        `URL:${targetUrl}`,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -778,6 +788,8 @@
           const evId = getEventId(ev);
           const isStarred = starredIds.has(evId);
           const evType = getEventType(ev);
+          const eventHref = getEventLink(ev);
+          const hasDirectUrl = Boolean(ev.url && ev.url.trim() && ev.url.trim() !== "#");
 
           const rawTags = (ev.tags || "")
             .split(",")
@@ -792,11 +804,11 @@
               <span>${ev.time || ""} Uhr</span>
             </div>
             <div>
-              <a class="event-title" href="${ev.url || "#"}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(ev.title)}
+              <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(ev.title)} ${hasDirectUrl ? "↗" : "🔍"}
               </a>
               <div class="event-venue">
-                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
+                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}${ev.source ? " · " + escapeHtml(ev.source) : ""}
               </div>
               <div class="tags">
                 <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
