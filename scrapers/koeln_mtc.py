@@ -1,4 +1,5 @@
 import re
+from urllib.parse import quote
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 from common import (
@@ -34,6 +35,23 @@ _TIME_RANGE_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\b")
 _SINGLE_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2})\b")
 _EN_ORDINAL_DATE_RE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-zäöüÄÖÜ]+)\.?\b", re.I)
 _WIX_IFRAME_RE = re.compile(r"https://www-mtc-cologne-de\.filesusr\.com/html/[^\"'\s>]+\.html", re.I)
+
+
+def _make_anchor_url(page_url, title):
+    clean_title = re.sub(r"\s*/\s*MTC\s*/.*$", "", title, flags=re.I).strip() or title.strip()
+    return f"{page_url}#:~:text={quote(clean_title[:70])}"
+
+
+def _extract_detail_url(container, fallback_url, title):
+    for a in container.find_all("a", href=True):
+        href = (a.get("href") or "").strip()
+        if not href.startswith(("http://", "https://")):
+            continue
+        low = href.lower()
+        if "wix.com" in low or "filesusr.com" in low or "mtc-cologne.de" in low:
+            continue
+        return href
+    return _make_anchor_url(fallback_url, title)
 
 
 def _resolve_date(day_raw, month_raw, text_blob):
@@ -152,6 +170,8 @@ def _parse_live_soup(soup):
 
         tags_str = _build_tags_str(hits, title, full_desc, start_time, ends_late, force_party=False)
         ev_type = "party" if "party" in tags_str.lower() else "concert"
+        detail_container = sibling or hdr
+        event_url = _extract_detail_url(detail_container, LIVE_URL, title)
 
         found.append({
             "date": date_str,
@@ -162,7 +182,7 @@ def _parse_live_soup(soup):
             "type": ev_type,
             "tags": tags_str,
             "source": "mtc-cologne.de",
-            "url": LIVE_URL,
+            "url": event_url,
         })
     return found
 
@@ -200,6 +220,8 @@ def _parse_party_soup(soup):
             continue
 
         start_time, ends_late = _parse_time_range(time_raw)
+        event_url = _extract_detail_url(card, PARTY_URL, title)
+
         found.append({
             "date": date_str,
             "time": start_time,
@@ -209,7 +231,7 @@ def _parse_party_soup(soup):
             "type": "party",
             "tags": _build_tags_str(hits, title, short_desc, start_time, ends_late, force_party=True),
             "source": "mtc-cologne.de",
-            "url": PARTY_URL,
+            "url": event_url,
         })
     return found
 
@@ -287,7 +309,6 @@ def _scrape_with_playwright(need_party=True):
                         continue
                     indices_to_open.append(idx)
 
-                # Per JS direkt im Frame klicken (kein Warten auf Sichtbarkeit/Scrollen -> rasend schnell)
                 if indices_to_open:
                     target_frame.evaluate(
                         """(indices) => {
