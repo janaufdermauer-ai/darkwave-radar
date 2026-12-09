@@ -1,276 +1,445 @@
+import json
+import os
 import re
 import time
-from urllib.parse import urljoin
+from datetime import datetime, timedelta
+import requests
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
-from common import (
-    HEADERS,
-    STRICT_BLACKLIST,
-    check_match,
-    extract_date,
-    extract_time,
-    is_valid_event_date,
-    log,
-    lookup_artist_genres,
-    match_bands_in_title,
-)
 
-URL = "https://www.livemusichall.de/veranstaltungen"
-
-_MONTHS = {
-    "jan": "01", "januar": "01",
-    "feb": "02", "februar": "02",
-    "mär": "03", "maerz": "03", "märz": "03",
-    "apr": "04", "april": "04",
-    "mai": "05",
-    "jun": "06", "juni": "06",
-    "jul": "07", "juli": "07",
-    "aug": "08", "august": "08",
-    "sep": "09", "sept": "09", "september": "09",
-    "okt": "10", "oktober": "10",
-    "nov": "11", "november": "11",
-    "dez": "12", "dezember": "12",
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 }
 
-_WIX_DATE_RE = re.compile(
-    r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.?\s*(20\d{2})(?:,\s*(\d{1,2}:\d{2}))?",
+KEYWORDS = [
+    "post-punk", "postpunk", "post punk",
+    "art-punk", "art punk", "art-rock", "art rock",
+    "avantgarde", "avant-garde", "dark folk", "neofolk", "dark cabaret", "experimental",
+    "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
+    "new wave", "ndw", "nndw", "no wave", "wave",
+    "minimal synth", "synth-punk", "synthpunk", "synthwave", "synth-pop", "synthpop",
+    "shoegaze", "dream pop", "dreampop", "chamber pop", "baroque pop", "post-rock", "post rock",
+    "goth", "gothic", "deathrock", "batcave",
+    "ebm", "industrial", "dark electro", "elektro-punk", "dark pop",
+    "drone", "noise-rock", "noise rock", "noise-punk", "noise punk",
+    "harsh noise", "power electronics", "noise", "krautrock",
+    "gothic tumult", "a night like this", "dark night awake", "spleen",
+    "just like heaven",
+]
+
+BAND_WHITELIST = [
+    "and the banshees", "siouxsie",
+    "joy division", "the cure", "bauhaus", "sisters of mercy",
+    "molchat doma", "lebanon hanover", "she past away", "boy harsher",
+    "killing joke", "gang of four", "christian death",
+    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
+    "grauzone", "malaria!", "xmal deutschland",
+    "warhaus", "balthazar", "tindersticks", "nick cave", "timber timbre",
+    "interpol", "editors", "health", "soft kill", "twin tribes",
+]
+
+# Bandnamen, die auch normale englische/deutsche Wörter sind:
+# Matchen nur, wenn sie ganz vorne im Titel als Headliner stehen (z. B. "HEALTH - Tour")
+AMBIGUOUS_BANDS = {
+    "health",
+    "trust",
+    "low",
+    "air",
+    "spleen",
+    "editors",
+    "suicide",
+}
+
+# Absolute K.-o.-Begriffe: fliegen immer raus (auch wenn "post-punk" im Pressetext steht)
+STRICT_BLACKLIST = (
+    "melodic hardcore",
+    "metalcore", "deathcore", "screamo",
+    "take me out", "modern love", "king kong kicks", "dada dance",
+)
+
+# Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre oder keine Whitelist-Band dabei ist
+HARD_EXCLUDE_TERMS = (
+    "post-hardcore", "post hardcore",
+    "emocore",
+    "pop-punk", "pop punk", "skate-punk", "skate punk",
+    "ska-punk", "ska punk", "folk-punk", "folk punk",
+    "deutschpunk", "oi!", "streetpunk", "hardcore punk",
+    "power-pop", "power pop",
+    "metal", "death metal", "black metal", "thrash metal",
+    "heavy metal", "power metal", "nu metal", "modern metal",
+    "doom metal", "sludge", "stoner rock",
+    "indie party", "indie-party", "indie disco", "indie-disco",
+    "britpop", "90s party", "90er party",
+    "hip-hop", "hip hop", "freestyle", "rap",
+    "reggae", "rocksteady", "dancehall",
+    "rockabilly", "psychobilly", "bluesrock",
+    "schlager", "karneval", "singer-songwriter",
+)
+
+CORE_SCENE_TERMS = {
+    "post-punk", "postpunk", "post punk",
+    "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
+    "new wave", "ndw", "nndw", "no wave",
+    "goth", "gothic", "gothic rock", "deathrock", "batcave",
+    "ebm", "minimal synth", "synth-punk", "synthpunk", "synthwave",
+    "industrial", "dark electro", "shoegaze",
+    "noise-rock", "noise rock", "noise-punk", "noise punk",
+    "harsh noise", "power electronics",
+    "gothic tumult", "a night like this", "dark night awake", "spleen",
+    "just like heaven",
+}
+
+# Begriffe, die alleine NICHT für einen Treffer reichen (z. B. "Power of Noise" oder "Wave" solo)
+WEAK_ONLY_TERMS = {"wave", "noise"}
+
+_HARD_EXCLUDE_RE = re.compile(
+    r"(?<!\w)(" + "|".join(re.escape(t) for t in HARD_EXCLUDE_TERMS) + r")(?!\w)",
     re.I,
 )
-_PARTY_KEYWORDS = ("party", "dj", "clubnacht", "dance", "disco", "aftershow")
-_SCENE_EVENTS = ("gothic tumult", "a night like this", "dark night awake", "spleen", "just like heaven")
-_RELOCATED_MARKERS = (
-    "verlegt in",
-    "im helios37",
-    "in den garagen",
-    "kölner philharmonie",
-    "kölner philarmonie",
-    "in die kantine",
-    "in der kantine",
+
+MONTHS = {
+    "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
+    "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
+    "november": 11, "nov": 11, "dezember": 12, "dez": 12,
+}
+
+NOW = datetime.now()
+TODAY = NOW.strftime("%Y-%m-%d")
+MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
+
+ARTIST_CACHE_FILE = "cache/artist_cache.json"
+_ARTIST_CACHE = None
+
+_TITLE_NOISE_RE = re.compile(
+    r"\s*(?:[-–—|/:]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
+    re.I,
 )
 
 
-def _find_event_frame(page):
-    for frame in page.frames:
+def is_valid_event_date(date_str):
+    if not date_str or "????" in date_str:
+        return False
+    return TODAY <= date_str <= MAX_FUTURE_DATE
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def fetch_soup(url, timeout=12):
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=timeout)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        return BeautifulSoup(r.text, "html.parser")
+    except Exception as e:
+        log(f"  [Fehler] {url}: {e}")
+        return None
+
+
+def clean_main_text(soup):
+    copy = BeautifulSoup(str(soup), "html.parser")
+    for tag in copy(["script", "style", "noscript", "svg", "nav", "footer", "header", "aside"]):
+        tag.decompose()
+    main = copy.find("main") or copy.find("article") or copy.body or copy
+    lines = [line.strip() for line in main.get_text("\n").splitlines() if line.strip()]
+    return "\n".join(lines)
+
+
+def extract_date(text):
+    m = re.search(r"\b(202[5-9])-(\d{2})-(\d{2})\b", text)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.search(r"\b(\d{1,2})\.?\s+([a-zäöü]{3,9})\.?(?:\s+(202[5-9]))?\b", text.lower())
+    if m and m.group(2) in MONTHS:
+        d, mo = int(m.group(1)), MONTHS[m.group(2)]
+        y = int(m.group(3)) if m.group(3) else NOW.year + (1 if mo < NOW.month else 0)
+        if 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(202[5-9]|2[5-9])\b", text)
+    if m:
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if y < 100:
+            y += 2000
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(?!\d)", text)
+    if m:
+        d, mo = int(m.group(1)), int(m.group(2))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            y = NOW.year + (1 if mo < NOW.month else 0)
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    return ""
+
+
+def extract_time(text):
+    m = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", text)
+    if m:
+        return f"{int(m.group(1)):02d}:{m.group(2)}"
+    m = re.search(r"\b([01]?\d|2[0-3])(?:[.:]([0-5]\d))?\s*uhr\b", text, re.IGNORECASE)
+    if m:
+        return f"{int(m.group(1)):02d}:{m.group(2) or '00'}"
+    return "--:--"
+
+
+def extract_json_ld_meta(soup):
+    for script in soup.find_all("script", type="application/ld+json"):
         try:
-            if frame.locator('li[data-hook="event-list-item"]').count() > 0:
-                return frame
+            data = json.loads(script.string or "")
         except Exception:
             continue
-    return page.main_frame
+        items = data if isinstance(data, list) else data.get("@graph", [data])
+        for item in items:
+            if isinstance(item, dict) and "Event" in str(item.get("@type", "")):
+                start = str(item.get("startDate", ""))
+                date = extract_date(start)
+                time_str = extract_time(start[11:16]) if len(start) >= 16 else ""
+                title = re.sub(r"\s+", " ", str(item.get("name", ""))).strip()
+                return title, date, time_str
+    return "", "", ""
 
 
-def _fetch_overview_html(attempts=2):
-    last_err = None
-    for attempt in range(1, attempts + 1):
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True)
-                context = browser.new_context(
-                    user_agent=HEADERS.get("User-Agent", ""),
-                    locale="de-DE",
-                    viewport={"width": 1280, "height": 2000},
-                )
-                page = context.new_page()
-                page.set_default_timeout(15000)
-
-                try:
-                    page.goto(URL, wait_until="domcontentloaded", timeout=20000)
-                except Exception as nav_err:
-                    log(f"  [Live Music Hall] Navigation-Hinweis: {nav_err}")
-
-                page.wait_for_selector('li[data-hook="event-list-item"]', timeout=12000)
-                page.wait_for_timeout(600)
-
-                for frame in page.frames:
-                    for label in ("Alle akzeptieren", "Akzeptieren", "Alle zulassen", "Zustimmen", "Schließen"):
-                        try:
-                            cbtn = frame.get_by_role("button", name=re.compile(label, re.I))
-                            if cbtn.count() > 0 and cbtn.first.is_visible():
-                                cbtn.first.click(timeout=1500)
-                                page.wait_for_timeout(150)
-                        except Exception:
-                            pass
-
-                target_frame = _find_event_frame(page)
-
-                for step in range(1, 21):
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(250)
-
-                    btn = target_frame.locator('button[data-hook="load-more-button"]')
-                    if btn.count() == 0:
-                        btn = target_frame.get_by_role("button", name=re.compile(r"Mehr laden", re.I))
-
-                    if btn.count() == 0:
-                        log(f"  [Live Music Hall] Kein 'Mehr laden'-Button mehr (nach {step - 1} Klicks).")
-                        break
-
-                    prev_count = target_frame.locator('li[data-hook="event-list-item"]').count()
-                    try:
-                        btn.first.click(force=True, timeout=4000)
-                        target_frame.wait_for_function(
-                            f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
-                            timeout=6000,
-                        )
-                        new_count = target_frame.locator('li[data-hook="event-list-item"]').count()
-                        log(f"  [Live Music Hall] Mehr laden #{step}: {prev_count} -> {new_count} Items")
-                    except Exception as click_err:
-                        log(f"  [Live Music Hall] Mehr laden Stopp bei Schritt {step}: {click_err}")
-                        break
-
-                html = target_frame.content()
-                if target_frame != page.main_frame:
-                    html += "\n" + page.main_frame.content()
-
-                browser.close()
-                return html
-        except Exception as e:
-            last_err = e
-            log(f"  [Live Music Hall] Versuch {attempt}/{attempts} fehlgeschlagen: {e}")
-            if attempt < attempts:
-                time.sleep(2)
-
-    raise RuntimeError(f"Playwright-Fehler Live Music Hall: {last_err}")
-
-
-def _parse_wix_date_parts(raw_text, fallback_year=2026):
-    m = _WIX_DATE_RE.search(raw_text)
-    if m:
-        day = int(m.group(1))
-        month = _MONTHS.get(m.group(2).lower().rstrip("."))
-        year = int(m.group(3))
-        if month and 1 <= day <= 31:
-            date_str = f"{year}-{month}-{day:02d}"
-            if is_valid_event_date(date_str):
-                return date_str, (m.group(4) or extract_time(raw_text))
-
-    iso = extract_date(raw_text)
-    if is_valid_event_date(iso):
-        return iso, extract_time(raw_text)
-
-    short_m = re.search(r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.", raw_text)
-    if short_m:
-        day = int(short_m.group(1))
-        month = _MONTHS.get(short_m.group(2).lower().rstrip("."))
-        if month and 1 <= day <= 31:
-            for yr in (fallback_year, fallback_year + 1):
-                candidate = f"{yr}-{month}-{day:02d}"
-                if is_valid_event_date(candidate):
-                    return candidate, extract_time(raw_text)
-
-    return "", ""
-
-
-def _is_in_live_music_hall(title, location_text):
-    t_low = title.lower()
-    if any(marker in t_low for marker in _RELOCATED_MARKERS):
-        return False
-    if location_text:
-        loc_low = location_text.lower()
-        if "live music hall" not in loc_low and "lichtstraße 30" not in loc_low:
-            return False
-    return True
-
-
-def _build_tags_str(hits, title, desc, time_str):
-    tags_list = list(dict.fromkeys(hits))
-    start_hour = -1
-    if time_str and ":" in time_str:
-        try:
-            start_hour = int(time_str.split(":", 1)[0])
-        except ValueError:
-            start_hour = -1
-
-    blob_lower = f"{title} {desc}".lower()
-    is_party = (start_hour >= 22 or 0 <= start_hour <= 4) or any(w in blob_lower for w in _PARTY_KEYWORDS)
-    if is_party and "party" not in [t.lower() for t in tags_list]:
-        tags_list.append("party")
-
-    return ", ".join(tags_list)[:120]
-
-
-def scrape():
-    log("\n=== LIVE MUSIC HALL KÖLN (livemusichall.de) ===")
-    try:
-        html = _fetch_overview_html(attempts=2)
-    except Exception as e:
-        log(f"  [Live Music Hall Playwright-Fehler] {e}")
+def match_bands_in_title(title):
+    """Prüft BAND_WHITELIST nur im Event-Titel mit Wortgrenzen und Schutz für mehrdeutige Wörter."""
+    clean_title = re.sub(r"\s+", " ", str(title or "")).strip()
+    if not clean_title:
         return []
 
-    soup = BeautifulSoup(html, "html.parser")
-    items = soup.select('li[data-hook="event-list-item"]')
-    log(f"  [Live Music Hall] {len(items)} event-list-item Elemente insgesamt geladen.")
+    low_title = clean_title.lower()
+    hits = []
 
-    results = []
-    seen = set()
+    for band in BAND_WHITELIST:
+        b = band.strip().lower()
+        if not b:
+            continue
 
-    for item in items:
-        title_el = item.select_one('[data-hook="ev-list-item-title"]')
-        date_el = item.select_one('[data-hook="date"]') or item.select_one('[data-hook="ev-full-date-location"]')
-        loc_el = item.select_one('[data-hook="ev-full-date-location"]') or item.select_one('[data-hook="location"]')
-        desc_el = item.select_one('[data-hook="ev-list-item-description"]')
-        link_el = (
-            item.select_one('a[href*="/event-details/"][href]')
-            or item.select_one('a[data-hook="ev-rsvp-button"][href]')
-            or item.select_one('a[href*="/events/"][href]')
+        if not re.search(rf"(?<![\w-]){re.escape(b)}(?![\w-])", low_title):
+            continue
+
+        if b in AMBIGUOUS_BANDS:
+            # Mehrdeutige Namen (z. B. "health", "trust", "low") nur ganz vorne als Headliner zulassen
+            if not re.match(rf"^(?:club\s+volta\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|$)", low_title):
+                continue
+
+        hits.append(f"Ref: {band}")
+
+    return list(dict.fromkeys(hits))
+
+
+def check_match(text, title=None):
+    low = text.lower()
+
+    if any(b in low for b in STRICT_BLACKLIST):
+        return False, []
+
+    kw_hits = list(dict.fromkeys(
+        kw for kw in KEYWORDS if re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", low)
+    ))
+
+    effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
+    band_hits = match_bands_in_title(effective_title)
+
+    if not kw_hits and not band_hits:
+        return False, []
+
+    only_weak = (not band_hits) and all(kw.lower() in WEAK_ONLY_TERMS for kw in kw_hits)
+    if only_weak:
+        return False, []
+
+    has_core_scene = bool(band_hits) or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+
+    if _HARD_EXCLUDE_RE.search(low) and not has_core_scene:
+        return False, []
+
+    return True, kw_hits + band_hits
+
+
+# ==============================================================================
+# AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> BANDCAMP -> WIKIDATA)
+# ==============================================================================
+
+def _load_artist_cache():
+    global _ARTIST_CACHE
+    if _ARTIST_CACHE is None:
+        if os.path.exists(ARTIST_CACHE_FILE):
+            try:
+                with open(ARTIST_CACHE_FILE, "r", encoding="utf-8") as f:
+                    _ARTIST_CACHE = json.load(f)
+            except Exception:
+                _ARTIST_CACHE = {}
+        else:
+            _ARTIST_CACHE = {}
+    return _ARTIST_CACHE
+
+
+def save_artist_cache():
+    if _ARTIST_CACHE is not None:
+        parent = os.path.dirname(ARTIST_CACHE_FILE)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(ARTIST_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(_ARTIST_CACHE, f, ensure_ascii=False, indent=2)
+
+
+def extract_clean_artist_name(title):
+    """Extrahiert aus 'TV Cult - Tour 2027 (Köln)' sauber 'TV Cult'."""
+    t = re.sub(r"^club\s+volta\s*//\s*", "", str(title or "").strip(), flags=re.I)
+    t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
+    return t
+
+
+def _lookup_bandcamp_genres(artist):
+    """Fragt die öffentliche Bandcamp-Bandsuche ab (kein API-Key, deckt lokale DIY-Bands & Indie ab)."""
+    genres = []
+    try:
+        r = requests.get(
+            "https://bandcamp.com/search",
+            params={"q": artist, "item_type": "b"},
+            headers=HEADERS,
+            timeout=6,
         )
+        if not r.ok:
+            return []
 
-        title = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else ""
-        raw_date = " ".join(date_el.get_text(" ", strip=True).split()) if date_el else ""
-        raw_loc = " ".join(loc_el.get_text(" ", strip=True).split()) if loc_el else ""
-        desc = " ".join(desc_el.get_text(" ", strip=True).split()) if desc_el else ""
-        ev_url = urljoin(URL, link_el["href"].strip()) if link_el else URL
+        soup = BeautifulSoup(r.text, "html.parser")
+        target_low = artist.strip().lower()
 
-        if not title or not raw_date:
+        for res in soup.select("li.searchresult"):
+            heading_el = res.select_one(".heading a") or res.select_one(".heading")
+            if not heading_el:
+                continue
+            found_name = " ".join(heading_el.get_text(" ", strip=True).split()).lower()
+            if found_name != target_low:
+                continue
+
+            genre_el = res.select_one(".genre")
+            if genre_el:
+                g_txt = re.sub(r"^genre:\s*", "", genre_el.get_text(" ", strip=True), flags=re.I).strip().lower()
+                if g_txt:
+                    genres.append(g_txt)
+
+            tags_el = res.select_one(".tags")
+            if tags_el:
+                t_txt = re.sub(r"^tags:\s*", "", tags_el.get_text(" ", strip=True), flags=re.I)
+                for part in t_txt.split(","):
+                    tag = part.strip().lower()
+                    if tag:
+                        genres.append(tag)
+
+            if genres:
+                break
+
+        time.sleep(0.25)
+    except Exception:
+        pass
+    return genres
+
+
+def _lookup_wikidata_genres(artist):
+    """Fallback über Wikidata (kostenlos, ohne Key) für etabliertere Bands ohne aktives Bandcamp-Profil."""
+    try:
+        r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={
+                "action": "wbsearchentities",
+                "search": artist,
+                "language": "en",
+                "format": "json",
+                "limit": 3,
+            },
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=5,
+        )
+        if not r.ok:
+            return []
+
+        qids = [
+            item["id"]
+            for item in r.json().get("search", [])
+            if item.get("label", "").strip().lower() == artist.lower()
+            and any(w in item.get("description", "").lower() for w in ("band", "musician", "singer", "project", "duo", "group"))
+        ]
+        if not qids:
+            return []
+
+        ent_r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=5,
+        )
+        if not ent_r.ok:
+            return []
+
+        genre_ids = []
+        for qid in qids[:2]:
+            claims = ent_r.json().get("entities", {}).get(qid, {}).get("claims", {})
+            for claim in claims.get("P136", []):
+                gid = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
+                if gid:
+                    genre_ids.append(gid)
+
+        if not genre_ids:
+            return []
+
+        lbl_r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=5,
+        )
+        if not lbl_r.ok:
+            return []
+
+        genres = []
+        for gid, gdata in lbl_r.json().get("entities", {}).items():
+            lbl = gdata.get("labels", {}).get("en", {}).get("value", "").strip().lower()
+            if lbl:
+                genres.append(lbl)
+        return genres
+    except Exception:
+        return []
+
+
+def lookup_artist_genres(title):
+    """Holt Genres aus Cache -> Bandcamp -> Wikidata und speichert dauerhaft in cache/artist_cache.json."""
+    artist = extract_clean_artist_name(title)
+    if not artist or len(artist) < 2:
+        return []
+
+    cache = _load_artist_cache()
+    key = artist.lower()
+    if key in cache:
+        return cache[key]
+
+    genres = _lookup_bandcamp_genres(artist)
+    if not genres:
+        genres = _lookup_wikidata_genres(artist)
+
+    unique_genres = list(dict.fromkeys(genres))
+    cache[key] = unique_genres
+    save_artist_cache()
+    return unique_genres
+
+
+def save_events_json(events, filename="events.json"):
+    unique = []
+    seen = set()
+    for ev in events:
+        ev_date = ev.get("date", "")
+        if not is_valid_event_date(ev_date):
             continue
-
-        blob = f"{title}\n{desc}"
-        low_blob = blob.lower()
-        if any(w in low_blob for w in ("wird verlegt", "verlegt auf", "abgesagt", "cancelled")):
-            continue
-        if any(bad in low_blob for bad in STRICT_BLACKLIST):
-            continue
-
-        if not _is_in_live_music_hall(title, raw_loc):
-            continue
-
-        date_str, time_str = _parse_wix_date_parts(raw_date)
-        if not is_valid_event_date(date_str):
-            continue
-
-        # 1. Direkt im Titel/Text & Whitelist prüfen
-        matched, hits = check_match(blob, title=title)
-        if not matched:
-            hits = match_bands_in_title(title)
-            hits.extend(ev for ev in _SCENE_EVENTS if ev in low_blob)
-            matched = bool(hits)
-
-        # 2. Falls noch kein Treffer: Bandcamp/Wikidata-Genres aus Cache oder einmalig abrufen
-        if not matched:
-            ext_genres = lookup_artist_genres(title)
-            if ext_genres:
-                matched, hits = check_match(f"{title}\n{', '.join(ext_genres)}", title=title)
-
-        if not matched:
-            continue
-
-        key = (date_str, title.lower())
+        key = (ev_date, ev.get("title", "").lower())
         if key in seen:
             continue
         seen.add(key)
+        unique.append(ev)
 
-        tags_str = _build_tags_str(hits, title, desc, time_str)
-        log(f"  [Live Music Hall] {date_str} | {title} -> TREFFER ({tags_str})")
-        results.append({
-            "date": date_str,
-            "time": time_str,
-            "title": title[:160],
-            "venue": "Live Music Hall",
-            "city": "Köln",
-            "tags": tags_str,
-            "source": "livemusichall.de",
-            "url": ev_url,
-        })
-
-    results.sort(key=lambda x: (x["date"], x["time"]))
-    return results
+    unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    output = {
+        "updated_at": NOW.strftime("%d.%m.%Y, %H:%M Uhr"),
+        "events": unique,
+    }
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    return unique
