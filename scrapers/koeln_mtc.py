@@ -5,6 +5,7 @@ from common import (
     HEADERS,
     STRICT_BLACKLIST,
     check_match,
+    fetch_soup,
     is_valid_event_date,
     log,
 )
@@ -32,40 +33,7 @@ _YEAR_RE = re.compile(r"\b(202\d)\b")
 _TIME_RANGE_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\b")
 _SINGLE_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2})\b")
 _EN_ORDINAL_DATE_RE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-zäöüÄÖÜ]+)\.?\b", re.I)
-
-
-def _find_widget_frame(page, selector):
-    for frame in page.frames:
-        try:
-            if frame.locator(selector).count() > 0:
-                return frame
-        except Exception:
-            continue
-    return page.main_frame
-
-
-def _wait_for_selector_any_frame(page, selector, retries=15):
-    for _ in range(retries):
-        for frame in page.frames:
-            try:
-                if frame.locator(selector).count() > 0:
-                    return True
-            except Exception:
-                continue
-        page.wait_for_timeout(300)
-    return False
-
-
-def _dismiss_cookies(page):
-    for frame in page.frames:
-        for label in ("Alle akzeptieren", "Akzeptieren", "Alle zulassen", "Zustimmen"):
-            try:
-                cbtn = frame.get_by_role("button", name=re.compile(label, re.I))
-                if cbtn.count() > 0 and cbtn.first.is_visible():
-                    cbtn.first.click(timeout=1000)
-                    page.wait_for_timeout(150)
-            except Exception:
-                pass
+_WIX_IFRAME_RE = re.compile(r"https://www-mtc-cologne-de\.filesusr\.com/html/[^\"'\s>]+\.html", re.I)
 
 
 def _resolve_date(day_raw, month_raw, text_blob):
@@ -129,74 +97,24 @@ def _build_tags_str(hits, title, desc, start_time, ends_late, force_party=False)
     return ", ".join(tags_list)[:120]
 
 
-def _scrape_live_on_page(page):
-    """Lädt und parst live-shows – klickt NUR relevante zukünftige Kacheln auf."""
-    try:
-        page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=15000)
-    except Exception as nav_err:
-        log(f"  [MTC Live] Navigation-Hinweis: {nav_err}")
-
-    if not _wait_for_selector_any_frame(page, ".calendar-list-event__header"):
-        log("  [MTC Live] Event-Calendar-Widget nicht gefunden.")
+def _extract_wix_iframe_urls(page_url):
+    """Liest die eingebetteten filesusr.com-Widget-URLs direkt aus dem Seiten-HTML (ohne Browser)."""
+    soup = fetch_soup(page_url, timeout=10)
+    if not soup:
         return []
+    urls = []
+    for iframe in soup.find_all("iframe"):
+        src = iframe.get("src") or iframe.get("data-src") or ""
+        if "filesusr.com/html/" in src:
+            urls.append(src)
+    for m in _WIX_IFRAME_RE.findall(str(soup)):
+        if m not in urls:
+            urls.append(m)
+    return urls
 
-    _dismiss_cookies(page)
-    target_frame = _find_widget_frame(page, ".calendar-list-event__header")
 
-    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(300)
-
-    # 1. Erst alle geschlossenen Kacheln blitzschnell per BeautifulSoup vorfiltern
-    initial_soup = BeautifulSoup(target_frame.content(), "html.parser")
-    initial_headers = initial_soup.select(".calendar-list-event__header")
-    log(f"  [MTC Live] {len(initial_headers)} Event-Kacheln gefunden.")
-
-    indices_to_open = []
-    for idx, hdr in enumerate(initial_headers):
-        cls = " ".join(hdr.get("class") or [])
-        if "calendar-list-event__header--open" in cls:
-            continue
-
-        name_el = hdr.select_one(".calendar-list-event__name")
-        day_el = hdr.select_one(".calendar-list-event__date__day")
-        month_el = hdr.select_one(".calendar-list-event__date__month")
-        short_el = hdr.select_one(".calendar-list-event__short-description")
-
-        title = " ".join(name_el.get_text(" ", strip=True).split()) if name_el else ""
-        day_raw = day_el.get_text(strip=True) if day_el else ""
-        month_raw = month_el.get_text(strip=True) if month_el else ""
-        short_desc = " ".join(short_el.get_text(" ", strip=True).split()) if short_el else ""
-
-        if not title or not day_raw or not month_raw:
-            continue
-
-        preview_low = f"{title} {short_desc}".lower()
-        if any(w in preview_low for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
-            continue
-        if any(b in preview_low for b in STRICT_BLACKLIST):
-            continue
-
-        # Vergangene Termine sofort überspringen, ohne im Browser zu klicken!
-        if not is_valid_event_date(_resolve_date(day_raw, month_raw, f"{title}\n{short_desc}")):
-            continue
-
-        indices_to_open.append(idx)
-
-    # 2. Nur noch die gültigen Zukunftstermine im Browser öffnen (mit kurzem Timeout)
-    headers = target_frame.locator(".calendar-list-event__header")
-    for idx in indices_to_open:
-        try:
-            headers.nth(idx).click(force=True, timeout=400)
-            page.wait_for_timeout(20)
-        except Exception:
-            continue
-
-    if indices_to_open:
-        page.wait_for_timeout(120)
-
-    soup = BeautifulSoup(target_frame.content(), "html.parser")
+def _parse_live_soup(soup):
     found = []
-
     for hdr in soup.select(".calendar-list-event__header"):
         name_el = hdr.select_one(".calendar-list-event__name")
         day_el = hdr.select_one(".calendar-list-event__date__day")
@@ -247,33 +165,12 @@ def _scrape_live_on_page(page):
             "source": "mtc-cologne.de",
             "url": LIVE_URL,
         })
-
     return found
 
 
-def _scrape_party_on_page(page):
-    """Lädt /about und parst die Board-Kacheln direkt aus der Übersicht ohne Klicken."""
-    try:
-        page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=15000)
-    except Exception as nav_err:
-        log(f"  [MTC Party] Navigation-Hinweis: {nav_err}")
-
-    if not _wait_for_selector_any_frame(page, ".calendar-board-event__container"):
-        log("  [MTC Party] Keine Board-Kacheln auf /about gefunden.")
-        return []
-
-    _dismiss_cookies(page)
-    target_frame = _find_widget_frame(page, ".calendar-board-event__container")
-
-    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(300)
-
-    soup = BeautifulSoup(target_frame.content(), "html.parser")
-    cards = soup.select(".calendar-board-event__container")
-    log(f"  [MTC Party] {len(cards)} Party-Kacheln auf /about geladen.")
-
+def _parse_party_soup(soup):
     found = []
-    for card in cards:
+    for card in soup.select(".calendar-board-event__container"):
         h2 = card.select_one(".calendar-board-event__content h2") or card.find("h2")
         sub_p = card.select_one(".calendar-board-event__content p")
         time_span = card.select_one(".calendar-board-event__time span") or card.select_one(".calendar-board-event__time")
@@ -291,7 +188,6 @@ def _scrape_party_on_page(page):
         if any(bad in preview_blob.lower() for bad in STRICT_BLACKLIST):
             continue
 
-        # Erst Datum prüfen, bevor teure Bandcamp-Lookups laufen!
         date_str = ""
         m_en = _EN_ORDINAL_DATE_RE.search(time_raw) or _EN_ORDINAL_DATE_RE.search(short_desc)
         if m_en:
@@ -316,14 +212,39 @@ def _scrape_party_on_page(page):
             "source": "mtc-cologne.de",
             "url": PARTY_URL,
         })
-
     return found
 
 
-def scrape():
-    log("\n=== MTC COLOGNE (mtc-cologne.de) ===")
+def _scrape_fast_via_iframes():
+    """Versucht die Wix-iFrames direkt per HTTP zu laden (ohne Playwright)."""
     items = []
+    live_ok = False
+    party_ok = False
 
+    for iframe_url in _extract_wix_iframe_urls(LIVE_URL):
+        isoup = fetch_soup(iframe_url, timeout=10)
+        if isoup and isoup.select(".calendar-list-event__header"):
+            headers = isoup.select(".calendar-list-event__header")
+            log(f"  [MTC Live] {len(headers)} Kacheln direkt aus iFrame geladen.")
+            items.extend(_parse_live_soup(isoup))
+            live_ok = True
+            break
+
+    for iframe_url in _extract_wix_iframe_urls(PARTY_URL):
+        isoup = fetch_soup(iframe_url, timeout=10)
+        if isoup and isoup.select(".calendar-board-event__container"):
+            cards = isoup.select(".calendar-board-event__container")
+            log(f"  [MTC Party] {len(cards)} Kacheln direkt aus iFrame geladen.")
+            items.extend(_parse_party_soup(isoup))
+            party_ok = True
+            break
+
+    return items, (live_ok and party_ok)
+
+
+def _scrape_with_playwright_fallback():
+    """Fallback nur falls Wix die iFrames nicht statisch im HTML ausliefert."""
+    items = []
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -335,12 +256,34 @@ def scrape():
             page = context.new_page()
             page.set_default_timeout(12000)
 
-            items.extend(_scrape_live_on_page(page))
-            items.extend(_scrape_party_on_page(page))
+            page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=15000)
+            page.wait_for_timeout(1500)
+            for frame in page.frames:
+                soup = BeautifulSoup(frame.content(), "html.parser")
+                if soup.select(".calendar-list-event__header"):
+                    items.extend(_parse_live_soup(soup))
+                    break
+
+            page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=15000)
+            page.wait_for_timeout(1500)
+            for frame in page.frames:
+                soup = BeautifulSoup(frame.content(), "html.parser")
+                if soup.select(".calendar-board-event__container"):
+                    items.extend(_parse_party_soup(soup))
+                    break
 
             browser.close()
     except Exception as e:
         log(f"  [MTC Cologne Playwright-Fehler] {e}")
+    return items
+
+
+def scrape():
+    log("\n=== MTC COLOGNE (mtc-cologne.de) ===")
+    items, complete = _scrape_fast_via_iframes()
+    if not complete:
+        log("  [MTC Cologne] Nutze Playwright-Fallback...")
+        items = _scrape_with_playwright_fallback()
 
     results = []
     seen = set()
