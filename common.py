@@ -64,6 +64,7 @@ HARD_EXCLUDE_TERMS = (
     "ska-punk", "ska punk", "folk-punk", "folk punk",
     "deutschpunk", "oi!", "streetpunk", "hardcore punk",
     "power-pop", "power pop",
+    "hamburger schule", "indie pop", "indie-pop", "deutschpop", "german pop",
     "metal", "death metal", "black metal", "thrash metal",
     "heavy metal", "power metal", "nu metal", "modern metal",
     "doom metal", "sludge", "stoner rock",
@@ -77,6 +78,7 @@ HARD_EXCLUDE_TERMS = (
 
 CORE_SCENE_TERMS = {
     "post-punk", "postpunk", "post punk",
+    "post-rock", "post rock",
     "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
     "new wave", "ndw", "nndw", "no wave",
     "goth", "gothic", "gothic rock", "deathrock", "batcave",
@@ -88,8 +90,20 @@ CORE_SCENE_TERMS = {
     "just like heaven",
 }
 
-# Begriffe, die alleine NICHT für einen Treffer reichen (z. B. "Power of Noise" oder "Wave" solo)
-WEAK_ONLY_TERMS = {"wave", "noise"}
+# Begriffe, die alleine NICHT für einen Treffer reichen (nur in Kombi mit starken Keywords oder Whitelist-Band)
+WEAK_ONLY_TERMS = {
+    "wave",
+    "noise",
+    "art-rock", "art rock",
+    "art-punk", "art punk",
+    "chamber pop",
+    "baroque pop",
+    "experimental",
+    "avantgarde", "avant-garde",
+    "krautrock",
+    "drone",
+    "dark pop",
+}
 
 _HARD_EXCLUDE_RE = re.compile(
     r"(?<!\w)(" + "|".join(re.escape(t) for t in HARD_EXCLUDE_TERMS) + r")(?!\w)",
@@ -253,7 +267,7 @@ def check_match(text, title=None, use_artist_lookup=True):
             if not (has_hard_exclude and not has_core_scene):
                 return True, kw_hits + band_hits
 
-    # 2. Automatischer Bandcamp/Wikidata-Fallback (für Konzerte ohne Genre-Text auf der Website)
+    # 2. Automatischer Bandcamp/Wikidata-Fallback (nur echte Kern-Szene-Genres oder Whitelist-Bands)
     if (
         use_artist_lookup
         and effective_title
@@ -263,7 +277,14 @@ def check_match(text, title=None, use_artist_lookup=True):
         ext_genres = lookup_artist_genres(effective_title)
         if ext_genres:
             ext_blob = f"{effective_title}\n{', '.join(ext_genres)}"
-            return check_match(ext_blob, title=effective_title, use_artist_lookup=False)
+            matched, ext_hits = check_match(ext_blob, title=effective_title, use_artist_lookup=False)
+            if matched:
+                core_hits = [
+                    h for h in ext_hits
+                    if h.lower() in CORE_SCENE_TERMS or h.startswith("Ref:")
+                ]
+                if core_hits:
+                    return True, core_hits
 
     return False, []
 
