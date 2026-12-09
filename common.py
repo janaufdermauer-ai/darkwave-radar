@@ -96,6 +96,11 @@ _HARD_EXCLUDE_RE = re.compile(
     re.I,
 )
 
+_NON_BAND_EVENT_RE = re.compile(
+    r"\b(?:party|clubnacht|disco|dj|karaoke|comedy|kabarett|lesung|poetry\s*slam|quiz|flohmarkt|festival|showcase)\b",
+    re.I,
+)
+
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
     "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
@@ -226,7 +231,7 @@ def match_bands_in_title(title):
     return list(dict.fromkeys(hits))
 
 
-def check_match(text, title=None):
+def check_match(text, title=None, use_artist_lookup=True):
     low = text.lower()
 
     if any(b in low for b in STRICT_BLACKLIST):
@@ -238,20 +243,29 @@ def check_match(text, title=None):
 
     effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
     band_hits = match_bands_in_title(effective_title)
+    has_hard_exclude = bool(_HARD_EXCLUDE_RE.search(low))
 
-    if not kw_hits and not band_hits:
-        return False, []
+    # 1. Direkter Treffer über Text-Keywords oder Band-Whitelist
+    if kw_hits or band_hits:
+        only_weak = (not band_hits) and all(kw.lower() in WEAK_ONLY_TERMS for kw in kw_hits)
+        if not only_weak:
+            has_core_scene = bool(band_hits) or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
+            if not (has_hard_exclude and not has_core_scene):
+                return True, kw_hits + band_hits
 
-    only_weak = (not band_hits) and all(kw.lower() in WEAK_ONLY_TERMS for kw in kw_hits)
-    if only_weak:
-        return False, []
+    # 2. Automatischer Bandcamp/Wikidata-Fallback (für Konzerte ohne Genre-Text auf der Website)
+    if (
+        use_artist_lookup
+        and effective_title
+        and not has_hard_exclude
+        and not _NON_BAND_EVENT_RE.search(effective_title)
+    ):
+        ext_genres = lookup_artist_genres(effective_title)
+        if ext_genres:
+            ext_blob = f"{effective_title}\n{', '.join(ext_genres)}"
+            return check_match(ext_blob, title=effective_title, use_artist_lookup=False)
 
-    has_core_scene = bool(band_hits) or any(kw.lower() in CORE_SCENE_TERMS for kw in kw_hits)
-
-    if _HARD_EXCLUDE_RE.search(low) and not has_core_scene:
-        return False, []
-
-    return True, kw_hits + band_hits
+    return False, []
 
 
 # ==============================================================================
@@ -430,10 +444,9 @@ def save_events_json(events, filename="events.json"):
         if not is_valid_event_date(ev_date):
             continue
         key = (ev_date, ev.get("title", "").lower())
-        if key in seen:
-            continue
-        seen.add(key)
-        unique.append(ev)
+        if key not in seen:
+            seen.add(key)
+            unique.append(ev)
 
     unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
     output = {
