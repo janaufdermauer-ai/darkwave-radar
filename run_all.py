@@ -1,4 +1,5 @@
 import sys
+import time
 from common import log, save_events_json
 from scrapers import (
     bonn_kult41,
@@ -73,6 +74,11 @@ def _select_scrapers():
     return selected
 
 
+def _scraper_label(scrape_fn):
+    mod = getattr(scrape_fn, "__module__", "") or getattr(scrape_fn, "__name__", "scraper")
+    return mod.split(".")[-1]
+
+
 def main():
     active_scrapers = _select_scrapers()
     if not active_scrapers:
@@ -80,8 +86,29 @@ def main():
         return
 
     all_events = []
+    timings = []
+    run_start = time.perf_counter()
+
     for scrape_fn in active_scrapers:
-        all_events.extend(scrape_fn())
+        name = _scraper_label(scrape_fn)
+        t0 = time.perf_counter()
+        try:
+            events = scrape_fn() or []
+            elapsed = time.perf_counter() - t0
+            all_events.extend(events)
+            timings.append((name, elapsed, len(events), "OK"))
+            log(f"  -> [{name}] fertig in {elapsed:.2f}s ({len(events)} Events)")
+        except Exception as exc:
+            elapsed = time.perf_counter() - t0
+            timings.append((name, elapsed, 0, f"FEHLER: {exc}"))
+            log(f"  -> [{name}] abgebrochen nach {elapsed:.2f}s ({exc})")
+
+    total_elapsed = time.perf_counter() - run_start
+
+    log("\n=== LAUFZEIT-ÜBERSICHT (langsamste zuerst) ===")
+    for name, elapsed, count, status in sorted(timings, key=lambda item: item[1], reverse=True):
+        log(f"  {name:<24} | {elapsed:6.2f}s | {count:3d} Events | {status}")
+    log(f"  {'GESAMT':<24} | {total_elapsed:6.2f}s | {len(all_events):3d} Events")
 
     if not all_events:
         log("\n0 Treffer – events.json bleibt unverändert.")
