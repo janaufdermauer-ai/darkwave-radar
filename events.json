@@ -1,6 +1,26 @@
 {
-  "updated_at": "09.12.2026, 11:16 Uhr",
+  "updated_at": "09.12.2026, 11:21 Uhr",
   "events": [
+    {
+      "date": "2026-12-25",
+      "time": "12:00",
+      "title": "Dark Storm Festival (25.12.2026)",
+      "venue": "Stadthalle",
+      "city": "Chemnitz",
+      "tags": "festival, dark electro, ebm, gothic",
+      "source": "darkstorm-festival.de",
+      "url": "https://www.darkstorm-festival.de/"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "12:00",
+      "title": "Berlin Darknights (29.–30.01.2027)",
+      "venue": "Festsaal Kreuzberg",
+      "city": "Berlin",
+      "tags": "festival, darkwave, ebm, synthpop, industrial",
+      "source": "berlin-dark-nights.de",
+      "url": "https://berlin-dark-nights.de/"
+    },
     {
       "date": "2027-02-12",
       "time": "12:00",
@@ -20,6 +40,16 @@
       "tags": "festival, ebm, industrial, dark electro",
       "source": "etropolis-festival.de",
       "url": "https://www.etropolis-festival.de/"
+    },
+    {
+      "date": "2027-05-14",
+      "time": "12:00",
+      "title": "Wave-Gotik-Treffen (WGT) (14.–17.05.2027)",
+      "venue": "Diverse Locations",
+      "city": "Leipzig",
+      "tags": "festival, gothic, darkwave, ebm, post-punk",
+      "source": "wave-gotik-treffen.de",
+      "url": "https://www.wave-gotik-treffen.de/"
     },
     {
       "date": "2027-07-24",
