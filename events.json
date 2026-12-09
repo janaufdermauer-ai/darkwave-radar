@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 15:23 Uhr",
+  "updated_at": "09.12.2026, 15:31 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -12,6 +12,136 @@
       "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-5"
     },
     {
+      "date": "2026-12-12",
+      "time": "--:--",
+      "title": "20 Jahre EDP !",
+      "venue": "Em Drügge Pitter",
+      "city": "Köln",
+      "tags": "postpunk, ndw, wave, shoegaze, noise",
+      "source": "edp-koeln.de",
+      "url": "https://edp-koeln.de/event/20-jahre-edp/"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Green Lung // 12.12.2026",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "The Moobies + Keine Faxxen",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "21:00",
+      "title": "Tanz den Gummitwist",
+      "venue": "Asimmetric Bar",
+      "city": "Köln",
+      "tags": "new wave, ndw, wave",
+      "source": "asimmetric.de"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "22:00",
+      "title": "Just Like Heaven",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "postpunk, wave, goth, gothic",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "23:00",
+      "title": "DARK UNICORN",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "post punk, new wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "19:00",
+      "title": "ÅRABROT + VOICES OF METROPOLIS",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post rock",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "20:00",
+      "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "noise rock",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "20:00",
+      "title": "3 Stündchen Da Da Dance",
+      "venue": "Tsunami Club",
+      "city": "Köln",
+      "tags": "post-punk, avantgarde, ndw, nndw",
+      "source": "tsunami-club.de"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "DEVOTIONAL Depeche Mode Special",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "tags": "dark wave, new wave, wave, ebm",
+      "source": "Qrush"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "23:00",
+      "title": "SPLEEN",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "spleen, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "12:00",
+      "title": "Dark Storm Festival (25.12.2026)",
+      "venue": "Stadthalle",
+      "city": "Chemnitz",
+      "tags": "festival, dark electro, ebm, gothic",
+      "source": "darkstorm-festival.de",
+      "url": "https://www.darkstorm-festival.de/"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "17:00",
+      "title": "Plusminty",
+      "venue": "Asimmetric Bar",
+      "city": "Köln",
+      "tags": "post-punk, no wave, wave",
+      "source": "asimmetric.de"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, wave, goth",
+      "source": "Kult41"
+    },
+    {
       "date": "2027-01-09",
       "time": "23:00",
       "title": "K A L E I D Ø S C O P E - N° 4 (WINTER SPECIAL)",
@@ -22,6 +152,35 @@
       "url": "https://www.blue-shell.de/events/k-a-l-e-i-d-o-s-c-o-p-e-n-4-winter-special"
     },
     {
+      "date": "2027-01-14",
+      "time": "20:00",
+      "title": "Korte Am Nil [Köln] / Octo [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post punk",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "19:00",
+      "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "post punk, goth, gothic, Ref: joy division",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "--:--",
+      "title": "FALSE LEFTY",
+      "venue": "Em Drügge Pitter",
+      "city": "Köln",
+      "tags": "post-punk, postpunk",
+      "source": "edp-koeln.de",
+      "url": "https://edp-koeln.de/event/false-lefty-3/"
+    },
+    {
       "date": "2027-01-16",
       "time": "19:00",
       "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
@@ -30,6 +189,15 @@
       "tags": "new wave, ndw, wave, party",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-6"
+    },
+    {
+      "date": "2027-01-20",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Black Veil Brides // 20.01.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "carlswerk-victoria.com"
     },
     {
       "date": "2027-01-23",
@@ -51,6 +219,175 @@
       "source": "gebaeude9.de"
     },
     {
+      "date": "2027-01-25",
+      "time": "19:00",
+      "title": "The Ocean, A.A. Williams Special Guest",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Anne Clark & Band // 27.01.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "title": "Whippets [Wisconsin] / Brave Men Run [Mönchengladbach/Neuss]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, experimental, deathrock",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-01-28",
+      "time": "19:00",
+      "title": "Too Many Zooz",
+      "venue": "Club Bahnhof Ehrenfeld",
+      "city": "Köln",
+      "tags": "avantgarde",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/too-many-zooz-club-bahnhof-ehrenfeld-28-januar"
+    },
+    {
+      "date": "2027-01-28",
+      "time": "20:00",
+      "title": "Kulk [Norwich] / Schleppe [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "noise-rock",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "--:--",
+      "title": "Club Volta // Fake Names // 29.01.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "--:--",
+      "title": "Club Volta // Dina Summer & Die Selektion // 30.01.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:00",
+      "title": "Four Imaginary Boys",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:00",
+      "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "noise rock, noise",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "20:00",
+      "title": "Badtime [Antwerp] / Camy Huot [Rotterdam]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "dark wave, minimal wave, wave, gothic",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-02",
+      "time": "20:00",
+      "title": "Federale [Portland] / Soma [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, new wave, wave, goth",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // She Wants Revenge // 03.02.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "post-punk, darkwave, gothic",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, darkwave, goth",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-02-12",
+      "time": "12:00",
+      "title": "Grauzone Festival (12.–14.02.2027)",
+      "venue": "Paard & Innenstadt",
+      "city": "Den Haag",
+      "tags": "festival, post-punk, darkwave, coldwave",
+      "source": "grauzonefestival.nl",
+      "url": "https://www.grauzonefestival.nl/"
+    },
+    {
+      "date": "2027-02-14",
+      "time": "--:--",
+      "title": "LIZZIE AND THE BANSHEES (UK)",
+      "venue": "Em Drügge Pitter",
+      "city": "Köln",
+      "tags": "postpunk, wave, Ref: and the banshees",
+      "source": "edp-koeln.de",
+      "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/"
+    },
+    {
+      "date": "2027-02-16",
+      "time": "20:00",
+      "title": "Dana [Columbus] / Toshiko Ödland [Bonn]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post punk, art punk",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-17",
+      "time": "20:00",
+      "title": "WARHAUS",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "Ref: warhaus",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/warhaus-2"
+    },
+    {
+      "date": "2027-02-18",
+      "time": "20:00",
+      "title": "Glut [Wien] / Artemis Jade [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, experimental",
+      "source": "sonic-ballroom.de"
+    },
+    {
       "date": "2027-02-19",
       "time": "19:00",
       "title": "DARKWAYS & CULT NOIR",
@@ -59,6 +396,42 @@
       "tags": "post-punk, darkwave, goth",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/darkways-cult-noir"
+    },
+    {
+      "date": "2027-02-19",
+      "time": "20:00",
+      "title": "Bärchen Und Die Milchbubis [Hannover] / MetzgerButcher [Bonn]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, ndw",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-20",
+      "time": "20:00",
+      "title": "Tube Alloys [Los Angeles] / Manic Liberation [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk, postpunk, industrial",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-02-21",
+      "time": "--:--",
+      "title": "Club Volta // CHARLOTTE ADIGÉRY & BOLIS PUPUL // 21.02.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk, synth-pop",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-02-27",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Sleeping With Sirens // 27.02.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "new wave, wave, noise",
+      "source": "carlswerk-victoria.com"
     },
     {
       "date": "2027-02-27",
@@ -71,6 +444,71 @@
       "url": "https://www.blue-shell.de/events/this-eternal-decay-silent-runners"
     },
     {
+      "date": "2027-03-02",
+      "time": "20:00",
+      "title": "Dramatist [Bremen] / Ziddaz [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "sonic-ballroom.de"
+    },
+    {
+      "date": "2027-03-12",
+      "time": "12:00",
+      "title": "EoNLY Festival (12.–13.03.2027)",
+      "venue": "Altes Stadtbad",
+      "city": "Leipzig",
+      "tags": "festival, ebm, dark electro, wave",
+      "source": "eonly-festival.de",
+      "url": "https://www.eonly-festival.de/"
+    },
+    {
+      "date": "2027-03-13",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Trentemøller // 13.03.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "shoegaze, dreampop",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-03-13",
+      "time": "--:--",
+      "title": "Club Volta // D'espairsRay // 13.03.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "industrial",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-03-18",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Carpenter Brut // 18.03.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "synthwave",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-03-20",
+      "time": "--:--",
+      "title": "Club Volta // End of Green // 20.03.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk, goth",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-03-20",
+      "time": "12:00",
+      "title": "E-Tropolis Festival (20.03.2027)",
+      "venue": "Turbinenhalle",
+      "city": "Oberhausen",
+      "tags": "festival, ebm, industrial, dark electro",
+      "source": "etropolis-festival.de",
+      "url": "https://www.etropolis-festival.de/"
+    },
+    {
       "date": "2027-03-25",
       "time": "19:00",
       "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
@@ -78,6 +516,63 @@
       "city": "Köln",
       "tags": "post-rock",
       "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-03-25",
+      "time": "19:00",
+      "title": "Emma Ruth Rundle + Cinder Well",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "post rock",
+      "source": "rhine.askapunk.de"
+    },
+    {
+      "date": "2027-03-27",
+      "time": "12:00",
+      "title": "Dark East Festival (27.03.2027)",
+      "venue": "East Club",
+      "city": "Bischofswerda",
+      "tags": "festival, gothic, ebm, industrial",
+      "source": "tixforgigs.com",
+      "url": "https://www.tixforgigs.com/de-DE/Event/75462/dark-east-festival-2027-the-forest-awakens-east-club-bischofswerda"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, wave",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-04-10",
+      "time": "--:--",
+      "title": "Club Volta // Flower Face // 10.04.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "dream pop",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
+      "title": "NOUVELLE VAGUE",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "new wave",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/nouvelle-vague"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
+      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "post-punk, shoegaze",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
     },
     {
       "date": "2027-04-17",
@@ -90,6 +585,25 @@
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler"
     },
     {
+      "date": "2027-04-27",
+      "time": "--:--",
+      "title": "Club Volta // A Split-Second, Best of Dirk Ivens, The Invincible Spirit // 27.03.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "goth, ebm",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-05-14",
+      "time": "12:00",
+      "title": "Wave-Gotik-Treffen (WGT) (14.–17.05.2027)",
+      "venue": "Diverse Locations",
+      "city": "Leipzig",
+      "tags": "festival, gothic, darkwave, ebm, post-punk",
+      "source": "wave-gotik-treffen.de",
+      "url": "https://www.wave-gotik-treffen.de/"
+    },
+    {
       "date": "2027-05-15",
       "time": "19:00",
       "title": "Nite - Hinfort",
@@ -100,6 +614,33 @@
       "url": "https://www.blue-shell.de/events/nite-hinfort"
     },
     {
+      "date": "2027-05-22",
+      "time": "--:--",
+      "title": "Club Volta // Echoes of Rebellion 2027 // 22.05.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "post-punk, dark wave, wave, synth-pop, industrial",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "JOSEPH BOYS + ILLEGALE FARBEN",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, ndw",
+      "source": "Kult41"
+    },
+    {
+      "date": "2027-06-28",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Kreator // 28.06.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "industrial",
+      "source": "carlswerk-victoria.com"
+    },
+    {
       "date": "2027-07-01",
       "time": "19:00",
       "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
@@ -107,6 +648,65 @@
       "city": "Köln",
       "tags": "postpunk",
       "source": "gebaeude9.de"
+    },
+    {
+      "date": "2027-07-24",
+      "time": "12:00",
+      "title": "Amphi Festival (24.–25.07.2027)",
+      "venue": "Tanzbrunnen",
+      "city": "Köln",
+      "tags": "festival, gothic, ebm, darkwave",
+      "source": "amphi-festival.de",
+      "url": "https://www.amphi-festival.de/"
+    },
+    {
+      "date": "2027-08-07",
+      "time": "12:00",
+      "title": "M'era Luna (07.–08.08.2027)",
+      "venue": "Flugplatz",
+      "city": "Hildesheim",
+      "tags": "festival, gothic, darkwave, ebm",
+      "source": "meraluna.de",
+      "url": "https://www.meraluna.de/"
+    },
+    {
+      "date": "2027-08-12",
+      "time": "12:00",
+      "title": "Stella Nomine Festival (12.–14.08.2027)",
+      "venue": "Freilichtbühne",
+      "city": "Torgau",
+      "tags": "festival, gothic, dark folk, darkwave",
+      "source": "stella-nomine-festival.com",
+      "url": "https://www.stella-nomine-festival.com/"
+    },
+    {
+      "date": "2027-08-17",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // The Cult // 17.08.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-09-25",
+      "time": "18:00",
+      "title": "THE MISSION",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/the-mission-1"
+    },
+    {
+      "date": "2027-11-26",
+      "time": "12:00",
+      "title": "Plage Noire (26.–27.11.2027)",
+      "venue": "Weissenhäuser Strand",
+      "city": "Wangels",
+      "tags": "festival, gothic, darkwave, ebm",
+      "source": "plagenoire.de",
+      "url": "https://www.plagenoire.de/"
     }
   ]
 }
