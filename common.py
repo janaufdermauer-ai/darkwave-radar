@@ -52,7 +52,7 @@ AMBIGUOUS_BANDS = {
 # Absolute K.-o.-Begriffe: fliegen immer raus (auch wenn "post-punk" im Pressetext steht)
 STRICT_BLACKLIST = (
     "melodic hardcore", "visual kei", "j-pop", "k-pop, "hip-hop", "hip-hop", "nu metal", "nu-metal", "hip-hop", "hip hop", "reggae", "rocksteady", "dancehall",
-    "metalcore", "deathcore", "screamo", "take me out", "modern love", "king kong kicks", "dada dance", "schlager", "karneval", "rockabilly", "thrash metal",
+    "metalcore", "deathcore", "screamo", "take me out", "modern love", "king kong kicks", "psychobilly", "dada dance", "schlager", "karneval", "rockabilly", "thrash metal", "power metal", "modern metal",
 )
 
 # Fremdgenres/Partyreihen: fliegen raus, wenn kein echtes Kern-Genre oder keine Whitelist-Band dabei ist
@@ -63,10 +63,10 @@ HARD_EXCLUDE_TERMS = (
     "deutschpunk", "streetpunk", "hardcore punk",
     "power-pop", "power pop",
     "hamburger schule", "indie pop", "indie-pop", "deutschpop", "german pop",
-    "metal", "death metal", "black metal", "heavy metal", "power metal", "modern metal",
+    "metal", "death metal", "black metal",
     "doom metal", "sludge", "stoner rock",
     "indie party", "indie-party", "indie disco", "indie-disco",
-    "britpop", "90s party", "90er party", "freestyle", "rap", "psychobilly", "bluesrock", "singer-songwriter",
+    "britpop", "90s party", "90er party", "freestyle", "rap", "bluesrock", "singer-songwriter",
 )
 
 CORE_SCENE_TERMS = {
