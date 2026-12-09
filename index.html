@@ -316,7 +316,7 @@
       align-items: center;
       padding: 0.9rem 1rem;
       border-bottom: 1px solid var(--border);
-      transition: background 0.12s ease, box-shadow 0.12s ease;
+      transition: background 0.12s ease;
     }
 
     .event-card:last-child {
@@ -326,11 +326,6 @@
 
     .event-card:hover {
       background: var(--surface-hover);
-    }
-
-    .event-card.interacted {
-      background: var(--surface-hover);
-      box-shadow: inset 0 0 0 1px var(--accent);
     }
 
     .event-date {
@@ -607,7 +602,6 @@
     let expandedMonths = new Set();
     let initializedMonths = false;
     let openPopoverId = null;
-    let lastInteractedEventId = null;
 
     const STAR_STORAGE_KEY = "szene_radar_starred_v1";
     let starredIds = new Set(JSON.parse(localStorage.getItem(STAR_STORAGE_KEY) || "[]"));
@@ -852,15 +846,6 @@
       URL.revokeObjectURL(link.href);
     }
 
-    function clearInteractedHighlight() {
-      if (lastInteractedEventId !== null) {
-        lastInteractedEventId = null;
-        document.querySelectorAll(".event-card.interacted").forEach(el => {
-          el.classList.remove("interacted");
-        });
-      }
-    }
-
     function render() {
       const container = document.getElementById("eventsContainer");
       const q = searchQuery.trim().toLowerCase();
@@ -951,7 +936,6 @@
           const eventHref = getEventLink(ev);
           const artists = extractArtists(ev.title);
           const isPopoverOpen = openPopoverId === evId;
-          const isInteracted = lastInteractedEventId === evId;
 
           const rawTags = (ev.tags || "")
             .split(",")
@@ -982,7 +966,7 @@
             : "";
 
           const card = document.createElement("article");
-          card.className = `event-card${isInteracted ? " interacted" : ""}`;
+          card.className = "event-card";
           card.innerHTML = `
             <div class="event-date">
               <strong>${formattedDate}</strong>
@@ -1009,30 +993,18 @@
             </div>
           `;
 
-          card.addEventListener("mouseenter", () => {
-            if (lastInteractedEventId && lastInteractedEventId !== evId) {
-              clearInteractedHighlight();
-            } else if (lastInteractedEventId === evId) {
-              lastInteractedEventId = null;
-              card.classList.remove("interacted");
-            }
-          });
-
           const listenBtn = card.querySelector(".listen-btn");
           if (listenBtn) {
             listenBtn.addEventListener("click", e => {
               e.stopPropagation();
-              clearInteractedHighlight();
               openPopoverId = openPopoverId === evId ? null : evId;
               render();
             });
           }
 
           card.querySelectorAll(".listen-links a").forEach(linkEl => {
-            linkEl.addEventListener("click", () => {
-              openPopoverId = null;
-              lastInteractedEventId = evId;
-              render();
+            linkEl.addEventListener("click", e => {
+              e.stopPropagation();
             });
           });
 
@@ -1064,6 +1036,13 @@
       }
     });
 
+    window.addEventListener("scroll", () => {
+      if (openPopoverId !== null) {
+        openPopoverId = null;
+        render();
+      }
+    }, { passive: true });
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && openPopoverId !== null) {
         openPopoverId = null;
@@ -1086,7 +1065,6 @@
         initializedMonths = false;
         expandedMonths.clear();
         openPopoverId = null;
-        lastInteractedEventId = null;
         applyMoodTheme();
         render();
       });
@@ -1098,7 +1076,6 @@
         btn.classList.add("active");
         currentType = btn.dataset.type;
         openPopoverId = null;
-        lastInteractedEventId = null;
         render();
       });
     });
@@ -1109,7 +1086,6 @@
         btn.classList.add("active");
         currentTime = btn.dataset.time;
         openPopoverId = null;
-        lastInteractedEventId = null;
         render();
       });
     });
@@ -1117,14 +1093,12 @@
     document.getElementById("citySelect").addEventListener("change", e => {
       currentCity = e.target.value;
       openPopoverId = null;
-      lastInteractedEventId = null;
       render();
     });
 
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
       openPopoverId = null;
-      lastInteractedEventId = null;
       render();
     });
 
@@ -1132,7 +1106,6 @@
       onlyStarred = !onlyStarred;
       e.currentTarget.classList.toggle("active", onlyStarred);
       openPopoverId = null;
-      lastInteractedEventId = null;
       render();
     });
 
@@ -1157,7 +1130,6 @@
       searchQuery = "";
       onlyStarred = false;
       openPopoverId = null;
-      lastInteractedEventId = null;
 
       document.querySelectorAll("#typeFilter .filter-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.type === "ALL");
