@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 21:30 Uhr",
+  "updated_at": "09.12.2026, 21:47 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -81,7 +81,7 @@
       "type": "party",
       "tags": "post punk, new wave, wave, ebm, dark electro, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about",
+      "url": "https://www.mtc-cologne.de/about#:~:text=DARK%20UNICORN",
       "scene": "darkwave"
     },
     {
@@ -140,7 +140,7 @@
       "type": "party",
       "tags": "spleen, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about",
+      "url": "https://www.mtc-cologne.de/about#:~:text=SPLEEN",
       "scene": "darkwave"
     },
     {
@@ -404,7 +404,7 @@
       "type": "concert",
       "tags": "noise rock, noise",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows",
+      "url": "https://www.eventim-light.com/de/a/69246458cc412f5f49bf0a94/?lang=de",
       "scene": "darkwave"
     },
     {
@@ -775,7 +775,7 @@
       "type": "concert",
       "tags": "post-punk, shoegaze",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows",
+      "url": "https://www.mtc-cologne.de/live-shows#:~:text=World%20News%20%E2%80%93%20Germany%202027%20Tour%20-%20K%C3%96LN%20I%20MTC%20Club",
       "scene": "darkwave"
     },
     {
