@@ -1,45 +1,35 @@
 {
-  "updated_at": "09.12.2026, 09:43 Uhr",
+  "updated_at": "09.12.2026, 10:21 Uhr",
   "events": [
     {
-      "date": "2026-12-11",
-      "time": "19:00",
-      "title": "Cubbie",
-      "venue": "MTC",
+      "date": "2027-02-17",
+      "time": "20:00",
+      "title": "WARHAUS",
+      "venue": "Live Music Hall",
       "city": "Köln",
-      "tags": "experimental",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "23:00",
-      "title": "DARK UNICORN",
-      "venue": "MTC",
-      "city": "Köln",
-      "tags": "post punk, new wave, wave, ebm, dark electro, party",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "23:00",
-      "title": "SPLEEN",
-      "venue": "MTC",
-      "city": "Köln",
-      "tags": "spleen, party",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about"
+      "tags": "Ref: warhaus",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/warhaus-2"
     },
     {
       "date": "2027-04-14",
       "time": "19:00",
-      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
-      "venue": "MTC",
+      "title": "NOUVELLE VAGUE",
+      "venue": "Live Music Hall",
       "city": "Köln",
-      "tags": "post-punk, shoegaze",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows"
+      "tags": "new wave, wave",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/nouvelle-vague"
+    },
+    {
+      "date": "2027-09-25",
+      "time": "18:00",
+      "title": "THE MISSION",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/the-mission-1"
     }
   ]
 }
