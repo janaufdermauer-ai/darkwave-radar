@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 11:21 Uhr",
+  "updated_at": "09.12.2026, 11:23 Uhr",
   "events": [
     {
       "date": "2026-12-25",
@@ -12,16 +12,6 @@
       "url": "https://www.darkstorm-festival.de/"
     },
     {
-      "date": "2027-01-29",
-      "time": "12:00",
-      "title": "Berlin Darknights (29.–30.01.2027)",
-      "venue": "Festsaal Kreuzberg",
-      "city": "Berlin",
-      "tags": "festival, darkwave, ebm, synthpop, industrial",
-      "source": "berlin-dark-nights.de",
-      "url": "https://berlin-dark-nights.de/"
-    },
-    {
       "date": "2027-02-12",
       "time": "12:00",
       "title": "Grauzone Festival (12.–14.02.2027)",
@@ -32,6 +22,16 @@
       "url": "https://www.grauzonefestival.nl/"
     },
     {
+      "date": "2027-03-12",
+      "time": "12:00",
+      "title": "EoNLY Festival (12.–13.03.2027)",
+      "venue": "Altes Stadtbad",
+      "city": "Leipzig",
+      "tags": "festival, ebm, dark electro, wave",
+      "source": "eonly-festival.de",
+      "url": "https://www.eonly-festival.de/"
+    },
+    {
       "date": "2027-03-20",
       "time": "12:00",
       "title": "E-Tropolis Festival (20.03.2027)",
@@ -40,6 +40,16 @@
       "tags": "festival, ebm, industrial, dark electro",
       "source": "etropolis-festival.de",
       "url": "https://www.etropolis-festival.de/"
+    },
+    {
+      "date": "2027-03-27",
+      "time": "12:00",
+      "title": "Dark East Festival (27.03.2027)",
+      "venue": "East Club",
+      "city": "Bischofswerda",
+      "tags": "festival, gothic, ebm, industrial",
+      "source": "tixforgigs.com",
+      "url": "https://www.tixforgigs.com/de-DE/Event/75462/dark-east-festival-2027-the-forest-awakens-east-club-bischofswerda"
     },
     {
       "date": "2027-05-14",
