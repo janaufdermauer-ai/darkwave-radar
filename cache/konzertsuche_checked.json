@@ -305,5 +305,154 @@
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar"
     }
+  },
+  "https://www.konzertsuche.de/konzert/cloe-hubbard-yard-club-8-april": {
+    "ts": 1796801202.2962883,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bergen-de-good-call-jaki-31-dezember": {
+    "ts": 1796801205.118205,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/keywest-club-bahnhof-ehrenfeld-24-februar": {
+    "ts": 1796801207.4853187,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jared-james-nichols-die-kantine-28-januar": {
+    "ts": 1796801209.9568748,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/ramon-jaki-15-januar": {
+    "ts": 1796801212.0805287,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/justin-nozuka-yuca-24-februar": {
+    "ts": 1796801214.816975,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bad-company-legacy-feat-dave-colwell-robert-hart-die-kantine-28-januar": {
+    "ts": 1796801217.3528955,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/nahko-jaki-klub-im-stadtgarten-12-maerz": {
+    "ts": 1796801219.609108,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/patina-records-club-bahnhof-ehrenfeld-25-februar": {
+    "ts": 1796801221.9237895,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/dave-hause-die-kantine-30-januar": {
+    "ts": 1796801224.31746,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/medium-build-stadtgarten-13-maerz-1": {
+    "ts": 1796801227.079804,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/timey-club-bahnhof-ehrenfeld-27-februar": {
+    "ts": 1796801229.6910372,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar": {
+    "ts": 1796801231.9960103,
+    "event": {
+      "date": "2027-01-30",
+      "time": "19:00",
+      "title": "Four Imaginary Boys",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar"
+    }
+  },
+  "https://www.konzertsuche.de/konzert/marianne-beaulieu-jaki-klub-im-stadtgarten-14-maerz": {
+    "ts": 1796801234.6214278,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/wizthemc-club-bahnhof-ehrenfeld-28-februar": {
+    "ts": 1796801237.4363446,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/henge-die-kantine-1-februar": {
+    "ts": 1796801239.686875,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/anna-erhard-jaki-klub-im-stadtgarten-17-maerz": {
+    "ts": 1796801242.5242589,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/liaze-yuca-1-maerz": {
+    "ts": 1796801244.7542703,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tommy-lefroy-die-kantine-9-februar": {
+    "ts": 1796801247.6232915,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kiefer-stadtgarten-19-maerz": {
+    "ts": 1796801249.8585725,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/connor-skinner-yuca-2-maerz": {
+    "ts": 1796801252.7827168,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar": {
+    "ts": 1796801255.0589116,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bluai-stadtgarten-studio-672-20-maerz": {
+    "ts": 1796801257.5274622,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/ceren-yuca-4-maerz": {
+    "ts": 1796801260.0807302,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/sofia-camara-die-kantine-12-februar": {
+    "ts": 1796801262.5769231,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/die-heiterkeit-jaki-klub-im-stadtgarten-21-maerz": {
+    "ts": 1796801265.0939722,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/drew-baldridge-club-bahnhof-ehrenfeld-4-maerz": {
+    "ts": 1796801267.711751,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kai-strauss-die-kantine-13-februar": {
+    "ts": 1796801270.345115,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/honahlei-jaki-klub-im-stadtgarten-25-maerz": {
+    "ts": 1796801273.287322,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/twocolors-yuca-6-maerz": {
+    "ts": 1796801276.1991942,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/quadeca-die-kantine-13-februar": {
+    "ts": 1796801278.590115,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/ash-grunwald-jaki-klub-im-stadtgarten-9-april": {
+    "ts": 1796801280.8886497,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/cunninlynguists-yuca-8-maerz": {
+    "ts": 1796801283.1083696,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/the-zac-schulze-gang-live-yard-club-15-februar": {
+    "ts": 1796801285.640796,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/botticelli-baby-stadtgarten-koeln-9-april": {
+    "ts": 1796801288.3360367,
+    "event": null
   }
 }

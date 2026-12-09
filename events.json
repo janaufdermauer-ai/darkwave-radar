@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 00:31 Uhr",
+  "updated_at": "09.12.2026, 07:24 Uhr",
   "events": [
     {
       "date": "2026-12-12",
@@ -205,6 +205,16 @@
       "city": "Köln",
       "tags": "new wave, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:00",
+      "title": "Four Imaginary Boys",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar"
     },
     {
       "date": "2027-01-30",
