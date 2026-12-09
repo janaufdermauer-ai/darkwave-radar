@@ -1,17 +1,25 @@
+import random
 import re
+import time
 from urllib.parse import urljoin
+import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 from common import (
     HEADERS,
+    STRICT_BLACKLIST,
     check_match,
+    clean_main_text,
     extract_date,
+    extract_json_ld_meta,
     extract_time,
     is_valid_event_date,
     log,
 )
 
 URL = "https://www.blue-shell.de/programm"
+FALLBACK_URL = "https://www.konzertsuche.de/koeln/blue-shell"
+BASE_KONZERTSUCHE = "https://www.konzertsuche.de"
 
 _MONTHS = {
     "jan": "01", "januar": "01",
@@ -33,47 +41,61 @@ _WIX_DATE_RE = re.compile(
     re.I,
 )
 _PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
+_SLUG_DATE_RE = re.compile(r"-(\d{1,2})-([a-zäöüß]+)(?:-(\d{4}))?$", re.I)
+
+_SESSION = requests.Session()
+_SESSION.headers.update(HEADERS)
 
 
-def _fetch_full_rendered_html():
-    """Öffnet blue-shell.de/programm mit Playwright und klickt alle 'Mehr laden'-Seiten durch."""
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent=HEADERS.get("User-Agent", ""),
-            locale="de-DE",
-        )
-        page = context.new_page()
-        page.goto(URL, wait_until="networkidle", timeout=45000)
-
-        # Warten bis die ersten Event-Items gerendert sind
+def _fetch_full_rendered_html(attempts=2):
+    """Öffnet blue-shell.de/programm mit Playwright, klickt 'Mehr laden' und fängt Timeouts ab."""
+    last_err = None
+    for attempt in range(1, attempts + 1):
         try:
-            page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
-        except Exception:
-            pass
-
-        # Bis zu 15x auf "Mehr laden" klicken, solange der Button sichtbar ist
-        for _ in range(15):
-            btn = page.locator('button[data-hook="load-more-button"]')
-            if btn.count() == 0 or not btn.first.is_visible():
-                break
-            prev_count = page.locator('li[data-hook="event-list-item"]').count()
-            try:
-                btn.first.scroll_into_view_if_needed(timeout=5000)
-                btn.first.click(timeout=5000)
-                # Warten bis neue Items dazugekommen sind oder kurze Pause
-                page.wait_for_function(
-                    f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
-                    timeout=6000,
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                context = browser.new_context(
+                    user_agent=HEADERS.get("User-Agent", ""),
+                    locale="de-DE",
                 )
-            except Exception:
-                page.wait_for_timeout(1500)
-                if page.locator('li[data-hook="event-list-item"]').count() <= prev_count:
-                    break
+                page = context.new_page()
+                page.set_default_timeout(20000)
 
-        html_content = page.content()
-        browser.close()
-        return html_content
+                # 'domcontentloaded' statt 'networkidle' verhindert Hänger durch Wix-Tracker
+                page.goto(URL, wait_until="domcontentloaded", timeout=25000)
+
+                try:
+                    page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
+                except Exception:
+                    pass
+
+                for _ in range(15):
+                    btn = page.locator('button[data-hook="load-more-button"]')
+                    if btn.count() == 0 or not btn.first.is_visible():
+                        break
+                    prev_count = page.locator('li[data-hook="event-list-item"]').count()
+                    try:
+                        btn.first.scroll_into_view_if_needed(timeout=4000)
+                        btn.first.click(timeout=4000)
+                        page.wait_for_function(
+                            f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
+                            timeout=6000,
+                        )
+                    except Exception:
+                        page.wait_for_timeout(1200)
+                        if page.locator('li[data-hook="event-list-item"]').count() <= prev_count:
+                            break
+
+                html_content = page.content()
+                browser.close()
+                return html_content
+        except Exception as e:
+            last_err = e
+            log(f"  [Blue Shell] Versuch {attempt}/{attempts} fehlgeschlagen: {e}")
+            if attempt < attempts:
+                time.sleep(3)
+
+    raise RuntimeError(f"Playwright-Timeout/-Fehler: {last_err}")
 
 
 def _parse_wix_date_parts(raw_text, fallback_year=2026):
@@ -201,16 +223,123 @@ def _parse_preview_list(soup):
     return found
 
 
-def scrape():
-    log("\n=== BLUE SHELL KÖLN (blue-shell.de) ===")
+def _date_from_slug(url, ref_year=2026):
+    slug = url.rstrip("/").rsplit("/", 1)[-1].lower()
+    m = _SLUG_DATE_RE.search(slug)
+    if not m:
+        return ""
+    day = int(m.group(1))
+    month = _MONTHS.get(m.group(2))
+    if not month or not (1 <= day <= 31):
+        return ""
+    year = int(m.group(3)) if m.group(3) else ref_year
+    candidate = f"{year}-{month}-{day:02d}"
+    if not is_valid_event_date(candidate) and not m.group(3):
+        candidate = f"{year + 1}-{month}-{day:02d}"
+    return candidate if is_valid_event_date(candidate) else ""
+
+
+def _fallback_konzertsuche():
+    """Notfall-Fallback über konzertsuche.de/koeln/blue-shell, wenn Wix timeoutet."""
+    log(f"  [Blue Shell] Nutze Fallback über {FALLBACK_URL}...")
     try:
-        rendered_html = _fetch_full_rendered_html()
+        time.sleep(random.uniform(1.5, 2.5))
+        r = _SESSION.get(FALLBACK_URL, timeout=12)
+        if not r.ok:
+            log(f"  [Blue Shell Fallback] HTTP {r.status_code}")
+            return []
+        r.encoding = "utf-8"
+        soup = BeautifulSoup(r.text, "html.parser")
     except Exception as e:
-        log(f"  [Blue Shell Playwright-Fehler] {e}")
+        log(f"  [Blue Shell Fallback Fehler] {e}")
         return []
 
-    soup = BeautifulSoup(rendered_html, "html.parser")
-    items = _parse_wix_event_list(soup) + _parse_preview_list(soup)
+    main = soup.find("main") or soup
+    candidates = []
+    seen_urls = set()
+    for a in main.find_all("a", href=True):
+        if a.find_parent(attrs={"data-placement": ["event-recommend", "event-history", "sold-out-timeline"]}):
+            continue
+        href = a["href"].strip()
+        if "/konzert/" not in href:
+            continue
+        full = urljoin(BASE_KONZERTSUCHE, href).split("#")[0].split("?")[0].rstrip("/")
+        if full in seen_urls:
+            continue
+        seen_urls.add(full)
+        preview = " ".join(a.get_text(" ", strip=True).split())
+        if any(bad in f"{preview} {full}".lower() for bad in STRICT_BLACKLIST):
+            continue
+        candidates.append((full, preview))
+
+    found = []
+    for k_url, preview in candidates:
+        try:
+            time.sleep(random.uniform(1.5, 2.3))
+            dr = _SESSION.get(k_url, timeout=12)
+            if not dr.ok:
+                continue
+            dr.encoding = "utf-8"
+            dsoup = BeautifulSoup(dr.text, "html.parser")
+        except Exception:
+            continue
+
+        json_title, json_date, json_time = extract_json_ld_meta(dsoup)
+        info_box = dsoup.find(attrs={"data-placement": "event-info"})
+        info_text = " ".join(info_box.get_text(" ", strip=True).split()) if info_box else ""
+        main_text = clean_main_text(dsoup)
+
+        date_str = (
+            json_date
+            if is_valid_event_date(json_date)
+            else (extract_date(info_text or main_text) or _date_from_slug(k_url))
+        )
+        if not is_valid_event_date(date_str):
+            continue
+
+        h1 = dsoup.select_one("h1.page-title") or dsoup.find("h1")
+        title = " ".join(h1.get_text(" ", strip=True).split()) if h1 else (json_title or preview)
+        if not title or any(w in title.lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
+            continue
+
+        desc_box = dsoup.find(attrs={"data-placement": "event-description"})
+        desc_text = " ".join(desc_box.get_text(" ", strip=True).split()) if desc_box else ""
+
+        matched, hits = check_match(f"{title}\n{info_text}\n{desc_text}\n{main_text}")
+        if not matched:
+            continue
+
+        time_str = json_time if (json_time and json_time != "--:--") else extract_time(info_text or main_text)
+        found.append({
+            "date": date_str,
+            "time": time_str,
+            "title": title[:160],
+            "venue": "Blue Shell",
+            "city": "Köln",
+            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "source": "konzertsuche.de",
+            "url": k_url,
+        })
+
+    return found
+
+
+def scrape():
+    log("\n=== BLUE SHELL KÖLN (blue-shell.de) ===")
+    items = []
+    used_fallback = False
+
+    try:
+        rendered_html = _fetch_full_rendered_html(attempts=2)
+        soup = BeautifulSoup(rendered_html, "html.parser")
+        items = _parse_wix_event_list(soup) + _parse_preview_list(soup)
+        if not soup.select('li[data-hook="event-list-item"]'):
+            items.extend(_fallback_konzertsuche())
+            used_fallback = True
+    except Exception as e:
+        log(f"  [Blue Shell Playwright-Fehler] {e}")
+        items = _fallback_konzertsuche()
+        used_fallback = True
 
     results = []
     seen = set()
@@ -219,7 +348,8 @@ def scrape():
         if key in seen:
             continue
         seen.add(key)
-        log(f"  [Blue Shell] {ev['date']} | {ev['title']} -> TREFFER ({ev['tags']})")
+        prefix = "[Blue Shell Fallback]" if used_fallback else "[Blue Shell]"
+        log(f"  {prefix} {ev['date']} | {ev['title']} -> TREFFER ({ev['tags']})")
         results.append(ev)
 
     results.sort(key=lambda x: (x["date"], x["time"]))
