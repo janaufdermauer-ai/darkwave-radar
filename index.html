@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Szene-Radar Rheinland · Post-Punk · Darkwave · EBM</title>
+  <title>Szene-Radar Rheinland · Darkwave &amp; Psych/Stoner</title>
   <style>
     :root {
       --bg: #0b0c0f;
@@ -32,6 +32,29 @@
       --festival-text: #fbd38d;
     }
 
+    /* Zweite Mood-Welt: Psych Rock / Stoner / Fuzz */
+    body.mood-psych {
+      --bg: #0f0d0a;
+      --surface: #181410;
+      --surface-hover: #221c16;
+      --border: #30271e;
+      --accent: #d97724;
+      --accent-soft: rgba(217, 119, 36, 0.18);
+      --tag-bg: #241e17;
+
+      --concert-color: #d97724;
+      --concert-soft: rgba(217, 119, 36, 0.2);
+      --concert-text: #fbd38d;
+
+      --party-color: #b45309;
+      --party-soft: rgba(180, 83, 9, 0.22);
+      --party-text: #fcd34d;
+
+      --festival-color: #16a34a;
+      --festival-soft: rgba(22, 163, 74, 0.18);
+      --festival-text: #86efac;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -44,6 +67,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.5;
       padding: 1.5rem 1rem 4rem;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -52,26 +76,75 @@
     }
 
     header {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
+      padding-bottom: 1.1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 1rem;
     }
 
-    header h1 {
+    .header-left h1 {
       font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
 
-    header p {
+    .header-left p {
       color: var(--text-muted);
       font-size: 0.9rem;
       margin-top: 0.2rem;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+
+    /* Mood-Switch (2 Welten) */
+    .mood-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .mood-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .mood-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .mood-btn[data-mood="darkwave"].active {
+      background: rgba(200, 75, 104, 0.22);
+      border-color: #c84b68;
+      color: #fff;
+    }
+
+    .mood-btn[data-mood="psych"].active {
+      background: rgba(217, 119, 36, 0.24);
+      border-color: #d97724;
+      color: #fff;
     }
 
     .meta-status {
@@ -124,9 +197,8 @@
       font-weight: 600;
     }
 
-    /* Farbliche Unterscheidung der Typ-Filter oben */
     .filter-btn[data-type="CONCERT"] {
-      border-color: rgba(200, 75, 104, 0.45);
+      border-color: color-mix(in srgb, var(--concert-color) 45%, transparent);
       color: var(--concert-text);
     }
     .filter-btn[data-type="CONCERT"]:hover {
@@ -139,7 +211,7 @@
     }
 
     .filter-btn[data-type="PARTY"] {
-      border-color: rgba(155, 93, 229, 0.45);
+      border-color: color-mix(in srgb, var(--party-color) 45%, transparent);
       color: var(--party-text);
     }
     .filter-btn[data-type="PARTY"]:hover {
@@ -152,7 +224,7 @@
     }
 
     .filter-btn[data-type="FESTIVAL"] {
-      border-color: rgba(224, 122, 43, 0.45);
+      border-color: color-mix(in srgb, var(--festival-color) 45%, transparent);
       color: var(--festival-text);
     }
     .filter-btn[data-type="FESTIVAL"]:hover {
@@ -298,25 +370,24 @@
       border-radius: 6px;
     }
 
-    /* Farbliche Typ-Tags an den Events */
     .tag.type-CONCERT {
       background: var(--concert-soft);
       color: var(--concert-text);
-      border: 1px solid rgba(200, 75, 104, 0.35);
+      border: 1px solid color-mix(in srgb, var(--concert-color) 35%, transparent);
       font-weight: 600;
     }
 
     .tag.type-PARTY {
       background: var(--party-soft);
       color: var(--party-text);
-      border: 1px solid rgba(155, 93, 229, 0.35);
+      border: 1px solid color-mix(in srgb, var(--party-color) 35%, transparent);
       font-weight: 600;
     }
 
     .tag.type-FESTIVAL {
       background: var(--festival-soft);
       color: var(--festival-text);
-      border: 1px solid rgba(224, 122, 43, 0.35);
+      border: 1px solid color-mix(in srgb, var(--festival-color) 35%, transparent);
       font-weight: 600;
     }
 
@@ -345,7 +416,18 @@
       border-radius: var(--radius);
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
+      .header-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .mood-switch {
+        width: 100%;
+      }
+      .mood-btn {
+        flex: 1;
+        justify-content: center;
+      }
       .event-card {
         grid-template-columns: 1fr;
         gap: 0.5rem;
@@ -359,15 +441,25 @@
 <body>
   <div class="container">
     <header>
-      <div>
+      <div class="header-left">
         <h1>Szene-Radar Rheinland</h1>
-        <p>Post-Punk · Darkwave · EBM · Coldwave · Synthpop</p>
+        <p id="moodSubtitle">Post-Punk · Darkwave · EBM · Coldwave · Synthpop</p>
       </div>
-      <div class="meta-status" id="statusInfo">Lade Termine…</div>
+
+      <div class="header-right">
+        <div class="mood-switch" id="moodSwitch" role="tablist" aria-label="Musikwelt wählen">
+          <button class="mood-btn active" data-mood="darkwave" type="button">
+            <span>🦇</span> Post-Punk · Darkwave
+          </button>
+          <button class="mood-btn" data-mood="psych" type="button">
+            <span>🍄</span> Psych · Stoner · Fuzz
+          </button>
+        </div>
+        <div class="meta-status" id="statusInfo">Lade Termine…</div>
+      </div>
     </header>
 
     <section class="controls">
-      <!-- Hauptfilter: Alle / Konzerte / Party / Festivals -->
       <div class="filter-row">
         <div class="btn-group" id="typeFilter">
           <button class="filter-btn active" data-type="ALL">Alle</button>
@@ -383,7 +475,6 @@
         </div>
       </div>
 
-      <!-- Zeitfilter + Suche + Stadt -->
       <div class="filter-row">
         <div class="btn-group" id="timeFilter">
           <button class="time-btn active" data-time="ALL">Gesamter Zeitraum</button>
@@ -406,6 +497,7 @@
 
   <script>
     let allEvents = [];
+    let currentMood = localStorage.getItem("szene_radar_mood_v1") || "darkwave";
     let currentType = "ALL";
     let currentTime = "ALL";
     let currentCity = "ALL";
@@ -423,6 +515,18 @@
       "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
 
+    const PSYCH_HINTS = [
+      "psych", "psychedelic", "stoner", "doom", "sludge", "desert rock",
+      "space rock", "heavy psych", "acid rock", "fuzz", "occult rock",
+      "krautrock", "drone", "post-rock", "post rock", "noise-rock", "noise rock",
+      "shoegaze", "green lung", "colour haze", "kadavar", "all them witches",
+      "king buffalo", "elder", "uncle acid", "electric wizard", "monolord",
+      "truckfighters", "1000mods", "my sleeping karma", "causa sui", "earthless",
+      "kikagaku moyo", "king gizzard", "osees", "ty segall", "slift",
+      "black angels", "brian jonestown", "wooden shjips", "moon duo", "graveyard",
+      "blues pills", "russian circles", "sunn o)))", "boris"
+    ];
+
     function getEventId(ev) {
       return `${ev.date}|${ev.venue}|${ev.title}`.toLowerCase();
     }
@@ -430,6 +534,39 @@
     function saveStars() {
       localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify([...starredIds]));
       document.getElementById("starCount").textContent = starredIds.size;
+    }
+
+    function getEventScene(ev) {
+      if (ev.scene) {
+        const s = String(ev.scene).toLowerCase();
+        if (s === "both" || s === "psych" || s === "darkwave") return s;
+      }
+      const hay = `${ev.title || ""} ${ev.tags || ""}`.toLowerCase();
+      const isPsych = PSYCH_HINTS.some(term => hay.includes(term));
+      if (isPsych) {
+        const isDark = /(post-punk|darkwave|coldwave|ebm|goth|synth|new wave|ndw|batcave|deathrock)/.test(hay);
+        return isDark ? "both" : "psych";
+      }
+      return "darkwave";
+    }
+
+    function matchesMood(ev) {
+      const scene = getEventScene(ev);
+      if (scene === "both") return true;
+      return scene === currentMood;
+    }
+
+    function applyMoodTheme() {
+      const isPsych = currentMood === "psych";
+      document.body.classList.toggle("mood-psych", isPsych);
+
+      document.getElementById("moodSubtitle").textContent = isPsych
+        ? "Psych Rock · Stoner · Fuzz · Space Rock · Doom · Krautrock"
+        : "Post-Punk · Darkwave · EBM · Coldwave · Synthpop";
+
+      document.querySelectorAll("#moodSwitch .mood-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mood === currentMood);
+      });
     }
 
     function getEventType(ev) {
@@ -495,9 +632,9 @@
       return true;
     }
 
-    function updateTypeCounts(events) {
-      const counts = { ALL: events.length, CONCERT: 0, PARTY: 0, FESTIVAL: 0 };
-      events.forEach(ev => {
+    function updateTypeCounts(moodEvents) {
+      const counts = { ALL: moodEvents.length, CONCERT: 0, PARTY: 0, FESTIVAL: 0 };
+      moodEvents.forEach(ev => {
         counts[getEventType(ev)]++;
       });
 
@@ -558,7 +695,10 @@
       const container = document.getElementById("eventsContainer");
       const q = searchQuery.trim().toLowerCase();
 
-      const filtered = allEvents.filter(ev => {
+      const moodEvents = allEvents.filter(matchesMood);
+      updateTypeCounts(moodEvents);
+
+      const filtered = moodEvents.filter(ev => {
         if (currentType !== "ALL" && getEventType(ev) !== currentType) return false;
         if (!matchesTimeWindow(ev.date)) return false;
         if (currentCity !== "ALL" && (ev.city || "") !== currentCity) return false;
@@ -571,10 +711,10 @@
       });
 
       document.getElementById("statusInfo").textContent =
-        `${filtered.length} von ${allEvents.length} Terminen angezeigt`;
+        `${filtered.length} von ${moodEvents.length} Terminen in dieser Welt`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">Keine Termine für diese Filterauswahl gefunden.</div>`;
+        container.innerHTML = `<div class="empty-state">Keine Termine in dieser Welt für deine Filterauswahl gefunden.</div>`;
         return;
       }
 
@@ -700,6 +840,17 @@
         .replace(/"/g, "&quot;");
     }
 
+    document.querySelectorAll("#moodSwitch .mood-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMood = btn.dataset.mood;
+        localStorage.setItem("szene_radar_mood_v1", currentMood);
+        initializedMonths = false;
+        expandedMonths.clear();
+        applyMoodTheme();
+        render();
+      });
+    });
+
     document.querySelectorAll("#typeFilter .filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#typeFilter .filter-btn").forEach(b => b.classList.remove("active"));
@@ -735,7 +886,8 @@
     });
 
     document.getElementById("toggleAllMonthsBtn").addEventListener("click", e => {
-      const allKeys = [...new Set(allEvents.map(ev => ev.date.slice(0, 7)))];
+      const moodEvents = allEvents.filter(matchesMood);
+      const allKeys = [...new Set(moodEvents.map(ev => ev.date.slice(0, 7)))];
       const allOpen = allKeys.every(k => expandedMonths.has(k));
       if (allOpen) {
         expandedMonths.clear();
@@ -767,6 +919,7 @@
     });
 
     async function init() {
+      applyMoodTheme();
       saveStars();
       try {
         const res = await fetch(`events.json?t=${Date.now()}`);
@@ -778,7 +931,6 @@
           .filter(ev => ev.date && ev.date >= todayIso)
           .sort((a, b) => a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || ""));
 
-        updateTypeCounts(allEvents);
         populateCities(allEvents);
         render();
       } catch (err) {
