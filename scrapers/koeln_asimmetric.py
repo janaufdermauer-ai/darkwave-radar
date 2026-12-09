@@ -1,8 +1,10 @@
 from datetime import datetime
 import re
+from urllib.parse import quote
 from common import (
     NOW,
     check_match,
+    classify_event_type,
     extract_time,
     fetch_soup,
     is_valid_event_date,
@@ -74,7 +76,6 @@ def scrape():
         if " ".join(ln.split())
     ]
 
-    # Event-Blöcke an einzeiligen ("21. Dez") ODER zweizeiligen ("21." + "Dez") Datumsangaben schneiden
     blocks = []
     current_date = ""
     current_lines = []
@@ -132,7 +133,7 @@ def scrape():
             continue
 
         block_text = f"{title}\n" + "\n".join(body_lines)
-        matched, hits = check_match(block_text)
+        matched, hits = check_match(block_text, title=title)
         if not matched:
             continue
 
@@ -143,6 +144,9 @@ def scrape():
         seen.add(key)
 
         tags_str = ", ".join(dict.fromkeys(hits))[:120]
+        ev_type = classify_event_type(title, text=block_text, tags=hits, source="asimmetric.de")
+        event_url = f"{URL}#:~:text={quote(title[:80])}"
+
         log(f"  [Asimmetric] {date_str} | {title} -> TREFFER ({tags_str})")
         results.append({
             "date": date_str,
@@ -150,8 +154,10 @@ def scrape():
             "title": title[:160],
             "venue": "Asimmetric Bar",
             "city": "Köln",
+            "type": ev_type,
             "tags": tags_str,
             "source": "asimmetric.de",
+            "url": event_url,
         })
 
     results.sort(key=lambda x: (x["date"], x["time"]))
