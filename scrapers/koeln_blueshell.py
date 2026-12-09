@@ -48,7 +48,7 @@ _SESSION.headers.update(HEADERS)
 
 
 def _fetch_full_rendered_html(attempts=2):
-    """Öffnet blue-shell.de/programm mit Playwright, klickt 'Mehr laden' und fängt Timeouts ab."""
+    """Öffnet blue-shell.de/programm mit Playwright, schließt Banner und klickt alle 'Mehr laden'-Seiten durch."""
     last_err = None
     for attempt in range(1, attempts + 1):
         try:
@@ -57,34 +57,45 @@ def _fetch_full_rendered_html(attempts=2):
                 context = browser.new_context(
                     user_agent=HEADERS.get("User-Agent", ""),
                     locale="de-DE",
+                    viewport={"width": 1280, "height": 1600},
                 )
                 page = context.new_page()
                 page.set_default_timeout(20000)
 
-                # 'domcontentloaded' statt 'networkidle' verhindert Hänger durch Wix-Tracker
-                page.goto(URL, wait_until="domcontentloaded", timeout=25000)
-
                 try:
-                    page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
-                except Exception:
-                    pass
+                    page.goto(URL, wait_until="domcontentloaded", timeout=25000)
+                except Exception as nav_err:
+                    log(f"  [Blue Shell] Navigation-Hinweis: {nav_err}")
 
-                for _ in range(15):
+                page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
+
+                # Wix-Cookie-Banner schließen, falls es über dem Button liegt
+                for label in ("Alle akzeptieren", "Akzeptieren", "Alle zulassen"):
+                    cookie_btn = page.get_by_role("button", name=label)
+                    if cookie_btn.count() > 0 and cookie_btn.first.is_visible():
+                        try:
+                            cookie_btn.first.click(timeout=2000)
+                            page.wait_for_timeout(500)
+                        except Exception:
+                            pass
+
+                # Bis zu 15x auf "Mehr laden" klicken (mit dispatch_event gegen Overlays)
+                for step in range(1, 16):
                     btn = page.locator('button[data-hook="load-more-button"]')
-                    if btn.count() == 0 or not btn.first.is_visible():
+                    if btn.count() == 0:
                         break
                     prev_count = page.locator('li[data-hook="event-list-item"]').count()
                     try:
                         btn.first.scroll_into_view_if_needed(timeout=4000)
-                        btn.first.click(timeout=4000)
+                        btn.first.dispatch_event("click")
                         page.wait_for_function(
                             f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
-                            timeout=6000,
+                            timeout=7000,
                         )
+                        new_count = page.locator('li[data-hook="event-list-item"]').count()
+                        log(f"  [Blue Shell] Mehr laden #{step}: {prev_count} -> {new_count} Items")
                     except Exception:
-                        page.wait_for_timeout(1200)
-                        if page.locator('li[data-hook="event-list-item"]').count() <= prev_count:
-                            break
+                        break
 
                 html_content = page.content()
                 browser.close()
