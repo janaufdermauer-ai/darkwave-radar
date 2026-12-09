@@ -5,7 +5,8 @@ import requests
 from bs4 import BeautifulSoup
 from common import (
     HEADERS, TODAY, log, fetch_soup, clean_main_text,
-    extract_date, extract_time, extract_json_ld_meta, check_match
+    extract_date, extract_time, extract_json_ld_meta, check_match,
+    classify_event_type,
 )
 
 URL = "https://www.gebaeude9.de/programmn25.html"
@@ -22,8 +23,8 @@ def _fetch_event_detail(session, url, snippet):
     try:
         r = session.get(url, headers=HEADERS, timeout=6)
         r.raise_for_status()
-        # Gebäude 9 nutzt teils ISO-8859-1 / Windows-1252 oder UTF-8
-        r.encoding = r.apparent_encoding or "utf-8"
+        if not r.encoding or r.encoding.lower() == "iso-8859-1":
+            r.encoding = "cp1252"
         sub_soup = BeautifulSoup(r.text, "html.parser")
     except Exception:
         return None
@@ -34,7 +35,6 @@ def _fetch_event_detail(session, url, snippet):
     h = sub_soup.find(["h1", "h2", "h3"])
     raw_title = ld_title or (h.get_text(" ", strip=True) if h else "")
     if not raw_title:
-        # Fallback: erste aussagekräftige Zeile aus dem Snippet
         raw_title = snippet.split("–")[0].split("|")[0][:90]
     title = re.sub(r"\s+", " ", raw_title).strip()
     if not title or len(title) < 2:
@@ -45,19 +45,22 @@ def _fetch_event_detail(session, url, snippet):
     if time_str == "--:--":
         time_str = extract_time(snippet)
 
-    matched, hits = check_match(f"{title}\n{snippet}\n{full_text}")
+    matched, hits = check_match(f"{title}\n{snippet}\n{full_text}", title=title)
     if not matched or (date and date < TODAY):
         return None
 
     display_date = date or "????-??-??"
+    ev_type = classify_event_type(title, text=full_text, tags=hits, source="gebaeude9.de")
     return {
         "date": display_date,
         "time": time_str,
         "title": title,
         "venue": "Gebäude 9",
         "city": "Köln",
+        "type": ev_type,
         "tags": ", ".join(hits[:4]),
         "source": "gebaeude9.de",
+        "url": url,
         "_hits_preview": ", ".join(hits[:3]),
     }
 
