@@ -1,8 +1,9 @@
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import urlparse
 from common import (
+    NOW,
     extract_date,
     fetch_soup,
     is_valid_event_date,
@@ -30,10 +31,7 @@ FESTIVALS = [
         "venue": "Diverse Locations",
         "city": "Leipzig",
         "url": "https://www.wave-gotik-treffen.de/",
-        "fallback_urls": [
-            "https://www.wave-gotik-treffen.de/news.php",
-            "https://www.wave-gotik-treffen.de/info.php",
-        ],
+        "rule": "pentecost",
         "tags": "festival, gothic, darkwave, ebm, post-punk",
     },
     {
@@ -58,18 +56,33 @@ FESTIVALS = [
         "tags": "festival, gothic, dark folk, darkwave",
     },
     {
-        "name": "Synästhesie Festival",
-        "venue": "Kulturbrauerei",
-        "city": "Berlin",
-        "url": "https://www.synaesthesiefestival.de/",
-        "tags": "festival, post-punk, shoegaze, krautrock",
-    },
-    {
         "name": "M'era Luna",
         "venue": "Flugplatz",
         "city": "Hildesheim",
         "url": "https://www.meraluna.de/",
         "tags": "festival, gothic, darkwave, ebm",
+    },
+    {
+        "name": "Eastside Festival",
+        "venue": "Karlsbad",
+        "city": "Halle (Saale)",
+        "url": "https://www.eastside-festival.de/",
+        "tags": "festival, post-punk, darkwave, ebm, synthpop",
+    },
+    {
+        "name": "Berlin Darknights",
+        "venue": "Festsaal Kreuzberg",
+        "city": "Berlin",
+        "url": "https://berlin-dark-nights.de/",
+        "tags": "festival, darkwave, ebm, synthpop, industrial",
+    },
+    {
+        "name": "Dark Storm Festival",
+        "venue": "Stadthalle",
+        "city": "Chemnitz",
+        "url": "https://www.darkstorm-festival.de/",
+        "rule": "christmas",
+        "tags": "festival, dark electro, ebm, gothic",
     },
 ]
 
@@ -106,6 +119,47 @@ _RANGE_NUM_RE = re.compile(
     r"\b(\d{1,2})\.(?:(\d{1,2})\.)?\s*(?:[-–—&/]|bis)\s*(\d{1,2})\.(\d{1,2})\.(202[5-9])\b",
     re.I,
 )
+
+
+def _easter_sunday(year):
+    """Berechnet Ostersonntag nach der Gregorianischen Osterformel."""
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return datetime(year, month, day)
+
+
+def _next_wgt_dates():
+    """Berechnet das nächste WGT-Wochenende (Freitag vor Pfingsten bis Pfingstmontag)."""
+    for yr in (NOW.year, NOW.year + 1):
+        easter = _easter_sunday(yr)
+        pentecost_sunday = easter + timedelta(days=49)
+        start_dt = pentecost_sunday - timedelta(days=2)
+        end_dt = pentecost_sunday + timedelta(days=1)
+        start_iso = start_dt.strftime("%Y-%m-%d")
+        if is_valid_event_date(start_iso):
+            return start_iso, end_dt.strftime("%Y-%m-%d")
+    return "", ""
+
+
+def _next_christmas_date():
+    """Nächster 25. Dezember (1. Weihnachtsfeiertag)."""
+    for yr in (NOW.year, NOW.year + 1):
+        cand = f"{yr:04d}-12-25"
+        if is_valid_event_date(cand):
+            return cand, ""
+    return "", ""
 
 
 def _format_duration_label(start_iso, end_iso):
@@ -209,17 +263,18 @@ def scrape():
     results = []
 
     for fest in FESTIVALS:
-        urls_to_check = [fest["url"]] + fest.get("fallback_urls", [])
         start_iso, end_iso = "", ""
+        rule = fest.get("rule")
 
-        for check_url in urls_to_check:
-            soup = fetch_soup(check_url, timeout=12)
-            if not soup:
-                continue
-            text = _build_searchable_text(soup)
-            start_iso, end_iso = _extract_direct_festival_dates(soup, text)
-            if start_iso:
-                break
+        if rule == "pentecost":
+            start_iso, end_iso = _next_wgt_dates()
+        else:
+            soup = fetch_soup(fest["url"], timeout=12)
+            if soup:
+                text = _build_searchable_text(soup)
+                start_iso, end_iso = _extract_direct_festival_dates(soup, text)
+            if not start_iso and rule == "christmas":
+                start_iso, end_iso = _next_christmas_date()
 
         if not start_iso:
             log(f"  [Festival] {fest['name']}: Noch kein zukünftiges Datum gefunden.")
