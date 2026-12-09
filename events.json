@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 09:30 Uhr",
+  "updated_at": "09.12.2026, 09:38 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -12,22 +12,22 @@
       "url": "https://www.mtc-cologne.de/live-shows"
     },
     {
+      "date": "2026-12-12",
+      "time": "23:00",
+      "title": "DARK UNICORN",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "post punk, new wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about"
+    },
+    {
       "date": "2027-01-30",
       "time": "19:00",
       "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
       "venue": "MTC",
       "city": "Köln",
       "tags": "noise rock, noise",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows"
-    },
-    {
-      "date": "2027-04-14",
-      "time": "19:00",
-      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
-      "venue": "MTC",
-      "city": "Köln",
-      "tags": "post-punk, shoegaze",
       "source": "mtc-cologne.de",
       "url": "https://www.mtc-cologne.de/live-shows"
     }
