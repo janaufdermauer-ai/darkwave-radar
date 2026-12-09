@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from common import (
     TODAY, log, fetch_soup, clean_main_text,
-    extract_time, check_match
+    extract_time, check_match, classify_event_type
 )
 
 URL = "https://qrushapp.de/eventfinder/bonn/locations/namenlos-bonn"
@@ -40,7 +40,6 @@ def extract_qrush_main_description(soup):
     if not soup:
         return ""
     text = clean_main_text(soup)
-    # Alles abschneiden, was zu "Weitere Events" / "Ähnliche Events" gehört
     cutoff_markers = [
         "weitere events",
         "ähnliche events",
@@ -98,9 +97,8 @@ def scrape():
 
         date = parse_qrush_date(combined)
         time_str = extract_time(snippet) or extract_time(detail_text)
-        matched, hits = check_match(f"{title}\n{detail_text}")
+        matched, hits = check_match(f"{title}\n{detail_text}", title=title)
 
-        # Partynamen wie "just like heaven" nur zulassen, wenn sie wirklich im Titel vorkommen
         title_low = title.lower()
         filtered_hits = [
             h for h in hits
@@ -114,6 +112,7 @@ def scrape():
             continue
 
         display_date = date or "????-??-??"
+        ev_type = classify_event_type(title, text=detail_text, tags=filtered_hits, source="Qrush")
         log(f"  [Qrush] {display_date} | {title} -> TREFFER ({', '.join(filtered_hits[:3])})")
         results.append({
             "date": display_date,
@@ -121,8 +120,10 @@ def scrape():
             "title": title,
             "venue": "Namenlos",
             "city": "Bonn",
+            "type": ev_type,
             "tags": ", ".join(filtered_hits[:4]),
             "source": "Qrush",
+            "url": url,
         })
         time.sleep(0.25)
 
