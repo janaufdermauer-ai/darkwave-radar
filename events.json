@@ -1,18 +1,6 @@
 {
-  "updated_at": "09.12.2026, 17:25 Uhr",
+  "updated_at": "09.12.2026, 17:41 Uhr",
   "events": [
-    {
-      "date": "2026-12-11",
-      "time": "19:00",
-      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "new wave, ndw, wave, party",
-      "source": "blue-shell.de",
-      "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-5",
-      "type": "party",
-      "scene": "darkwave"
-    },
     {
       "date": "2026-12-11",
       "time": "19:00",
@@ -101,7 +89,7 @@
       "tags": "post rock",
       "source": "rhine.askapunk.de",
       "type": "concert",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-15",
@@ -112,7 +100,7 @@
       "tags": "noise rock",
       "source": "sonic-ballroom.de",
       "type": "concert",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-16",
@@ -238,18 +226,6 @@
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/false-lefty-3/",
       "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-16",
-      "time": "19:00",
-      "title": "SWEET DREAMS - 80s-Party (ab 19:00 Uhr)",
-      "venue": "Blue Shell",
-      "city": "Köln",
-      "tags": "new wave, ndw, wave, party",
-      "source": "blue-shell.de",
-      "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-6",
-      "type": "party",
       "scene": "darkwave"
     },
     {
@@ -410,7 +386,7 @@
       "tags": "noise rock, noise",
       "source": "mtc-cologne.de",
       "url": "https://www.mtc-cologne.de/live-shows",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-30",
@@ -615,7 +591,7 @@
       "tags": "shoegaze, dreampop",
       "source": "carlswerk-victoria.com",
       "type": "concert",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-18",
@@ -671,7 +647,7 @@
       "tags": "post-rock",
       "source": "gebaeude9.de",
       "type": "concert",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-25",
@@ -682,7 +658,7 @@
       "tags": "post rock",
       "source": "rhine.askapunk.de",
       "type": "concert",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-27",
@@ -763,7 +739,7 @@
       "tags": "post-punk, shoegaze",
       "source": "mtc-cologne.de",
       "url": "https://www.mtc-cologne.de/live-shows",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-17",
