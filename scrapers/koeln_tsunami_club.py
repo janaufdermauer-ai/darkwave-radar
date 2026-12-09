@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from common import (
     HEADERS,
     check_match,
+    classify_event_type,
     clean_main_text,
     extract_date,
     extract_json_ld_meta,
@@ -70,7 +71,7 @@ def _fetch_event_detail(session, url, slug_date):
     meta_text = "\n".join(
         (m.get("content") or "").strip()
         for m in sub_soup.find_all("meta")
-        if m.get("content")
+        if m.content
     )
     ld_title, ld_date, ld_time = extract_json_ld_meta(sub_soup)
 
@@ -88,7 +89,7 @@ def _fetch_event_detail(session, url, slug_date):
         return None
 
     searchable = f"{title}\n{full_text}\n{meta_text}"
-    matched, hits = check_match(searchable)
+    matched, hits = check_match(searchable, title=title)
     if not matched:
         return None
 
@@ -97,6 +98,7 @@ def _fetch_event_detail(session, url, slug_date):
         return None
 
     time_str = ld_time if (ld_time and ld_time != "--:--") else extract_time(searchable)
+    ev_type = classify_event_type(title, text=full_text, tags=filtered_hits, source="tsunami-club.de")
 
     return {
         "date": date,
@@ -104,8 +106,10 @@ def _fetch_event_detail(session, url, slug_date):
         "title": title,
         "venue": "Tsunami Club",
         "city": "Köln",
+        "type": ev_type,
         "tags": ", ".join(filtered_hits[:4]),
         "source": "tsunami-club.de",
+        "url": url,
         "_hits_preview": ", ".join(filtered_hits[:3]),
     }
 
