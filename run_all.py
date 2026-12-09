@@ -18,11 +18,12 @@ from scrapers import (
     koeln_tsunami_club,
     koeln_livemusichall,
     koeln_mtc,
+    festivals,
 )
 
 # Leer lassen [] für ALLE Venues.
-# Für isolierte Tests z. B. ["mtc"] oder [koeln_mtc] eintragen
-ONLY_VENUES = [koeln_livemusichall,koeln_gebaeude9]
+# Für isolierte Tests z. B. ["mtc"], [festivals] oder [koeln_livemusichall, koeln_gebaeude9] eintragen
+ONLY_VENUES = [fesivals]
 
 SCRAPERS = [
     bonn_kult41.scrape,
@@ -42,6 +43,7 @@ SCRAPERS = [
     koeln_carlswerk.scrape,
     koeln_livemusichall.scrape,
     koeln_mtc.scrape,
+    festivals.scrape,
 ]
 
 
