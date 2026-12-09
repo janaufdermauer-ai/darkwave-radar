@@ -43,6 +43,7 @@ def _fetch_event_detail(session, url, snippet):
         "city": "Bonn",
         "tags": ", ".join(hits[:4]),
         "source": "Kult41",
+        "url": url,
         "_hits_preview": ", ".join(hits[:3]),
     }
 
