@@ -174,7 +174,8 @@
       gap: 0.4rem;
     }
 
-    button {
+    button,
+    .listen-link {
       background: var(--surface);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -183,11 +184,14 @@
       font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
-    button:hover {
+    button:hover,
+    .listen-link:hover {
       background: var(--surface-hover);
       color: var(--text);
+      border-color: var(--accent);
     }
 
     button.active {
@@ -393,14 +397,30 @@
 
     .event-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.35rem;
       align-items: center;
+      justify-content: flex-end;
     }
 
-    .icon-btn {
-      padding: 0.38rem 0.6rem;
-      font-size: 0.85rem;
-      line-height: 1;
+    .icon-btn,
+    .listen-link {
+      padding: 0.38rem 0.58rem;
+      font-size: 0.8rem;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .listen-link.bc {
+      color: #67e8f9;
+      border-color: rgba(103, 232, 249, 0.28);
+    }
+
+    .listen-link.yt {
+      color: #fca5a5;
+      border-color: rgba(252, 165, 165, 0.28);
     }
 
     .icon-btn.starred {
@@ -534,6 +554,18 @@
     function saveStars() {
       localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify([...starredIds]));
       document.getElementById("starCount").textContent = starredIds.size;
+    }
+
+    function extractArtistQuery(rawTitle) {
+      let t = String(rawTitle || "").trim();
+      t = t.replace(/^(?:Carlswerk Victoria|Club Volta)\s*\/\/\s*/i, "");
+      t = t.replace(/\s*\/\/\s*\d{2}\.\d{2}\.\d{4}.*$/, "");
+      t = t.replace(/\s*\/\s*(?:MTC|KÖLN|COLOGNE|LIVE).*$/i, "");
+      t = t.replace(/\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?\s*\d{1,2}\.\d{2}\.\d{4}.*$/i, "");
+      t = t.replace(/\[[^\]]+\]/g, "").replace(/\([^)]+\)/g, "");
+      t = t.split(/\s+(?:\+|\/|&|feat\.|with|support:)\s+/i)[0];
+      t = t.split(/\s+[–—]\s+/)[0];
+      return t.replace(/\s+/g, " ").trim() || String(rawTitle || "").trim();
     }
 
     function getEventScene(ev) {
@@ -789,12 +821,22 @@
           const isStarred = starredIds.has(evId);
           const evType = getEventType(ev);
           const eventHref = getEventLink(ev);
-          const hasDirectUrl = Boolean(ev.url && ev.url.trim() && ev.url.trim() !== "#");
+          const artistQuery = extractArtistQuery(ev.title);
+
+          const bcUrl = `https://bandcamp.com/search?q=${encodeURIComponent(artistQuery)}`;
+          const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistQuery + " band")}`;
 
           const rawTags = (ev.tags || "")
             .split(",")
             .map(t => t.trim())
             .filter(Boolean);
+
+          const listenButtonsHtml = evType !== "PARTY"
+            ? `
+              <a class="listen-link bc" href="${bcUrl}" target="_blank" rel="noopener noreferrer" title="Auf Bandcamp reinhören (${escapeHtml(artistQuery)})">🎧 BC</a>
+              <a class="listen-link yt" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="Auf YouTube anhören (${escapeHtml(artistQuery)})">▶ YT</a>
+            `
+            : "";
 
           const card = document.createElement("article");
           card.className = "event-card";
@@ -805,10 +847,10 @@
             </div>
             <div>
               <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(ev.title)} ${hasDirectUrl ? "↗" : "🔍"}
+                ${escapeHtml(ev.title)}
               </a>
               <div class="event-venue">
-                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}${ev.source ? " · " + escapeHtml(ev.source) : ""}
+                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
               </div>
               <div class="tags">
                 <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
@@ -816,6 +858,7 @@
               </div>
             </div>
             <div class="event-actions">
+              ${listenButtonsHtml}
               <button class="icon-btn star-btn ${isStarred ? "starred" : ""}" title="Merken">
                 ${isStarred ? "★" : "☆"}
               </button>
