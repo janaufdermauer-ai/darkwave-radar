@@ -1,4 +1,5 @@
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 from common import (
@@ -62,7 +63,7 @@ def _fetch_detail_about_text(detail_url):
     if not detail_url or detail_url == EVENTS_URL:
         return ""
 
-    dsoup = fetch_soup(detail_url, timeout=10)
+    dsoup = fetch_soup(detail_url, timeout=8)
     if not dsoup:
         return ""
 
@@ -81,7 +82,6 @@ def _fetch_detail_about_text(detail_url):
     if about_el:
         lines = []
         for p in about_el.find_all(["p", "div", "h1", "h2", "h3", "li"]):
-            # Nur Blatt-Absätze mit Text mitnehmen, um Duplikate aus verschachtelten divs zu vermeiden
             if p.find(["p", "div", "h1", "h2", "h3", "li"]):
                 continue
             txt = " ".join(p.get_text(" ", strip=True).split())
@@ -106,10 +106,10 @@ def _load_rendered_html():
                 viewport={"width": 1280, "height": 1800},
             )
             page = context.new_page()
-            page.set_default_timeout(15000)
+            page.set_default_timeout(12000)
 
-            page.goto(EVENTS_URL, wait_until="domcontentloaded", timeout=20000)
-            page.wait_for_selector('[data-hook="event-list-item"]', timeout=12000)
+            page.goto(EVENTS_URL, wait_until="domcontentloaded", timeout=15000)
+            page.wait_for_selector('[data-hook="event-list-item"]', timeout=10000)
 
             for _ in range(15):
                 btn = page.locator('[data-hook="load-more-button"]')
@@ -119,9 +119,9 @@ def _load_rendered_html():
                     if not btn.first.is_visible():
                         break
                     prev_count = page.locator('[data-hook="event-list-item"]').count()
-                    btn.first.scroll_into_view_if_needed(timeout=2000)
-                    btn.first.click(timeout=3000)
-                    page.wait_for_timeout(700)
+                    btn.first.scroll_into_view_if_needed(timeout=1500)
+                    btn.first.click(timeout=2000)
+                    page.wait_for_timeout(500)
                     new_count = page.locator('[data-hook="event-list-item"]').count()
                     if new_count <= prev_count:
                         break
@@ -147,7 +147,7 @@ def scrape():
     items = soup.select('#wix-events-widget [data-hook="event-list-item"]') or soup.select('[data-hook="event-list-item"]')
     log(f"  [Helios 37] {len(items)} Event-Einträge gefunden.")
 
-    results = []
+    candidates = []
     seen = set()
 
     for li in items:
@@ -180,14 +180,58 @@ def scrape():
         key = (date_str, title.lower())
         if key in seen:
             continue
+        seen.add(key)
 
-        # 1. Schneller Check auf Titel + Listen-Beschreibung (ohne Zusatz-Request)
-        matched, hits = check_match(list_blob, title=title, use_artist_lookup=False)
+        candidates.append({
+            "date_str": date_str,
+            "date_raw": date_raw,
+            "title": title,
+            "loc_raw": loc_raw,
+            "desc": desc,
+            "list_blob": list_blob,
+            "url": url,
+        })
 
-        # 2. Detailseite nachladen, falls noch kein direkter Treffer da ist
-        detail_text = ""
-        if not matched and url and url != EVENTS_URL:
-            detail_text = _fetch_detail_about_text(url)
+    # 1. Direkt-Matches prüfen & Liste für paralleles Detailseiten-Laden aufbauen
+    direct_matches = {}
+    need_detail = []
+
+    for idx, c in enumerate(candidates):
+        matched, hits = check_match(c["list_blob"], title=c["title"], use_artist_lookup=False)
+        if matched:
+            direct_matches[idx] = hits
+        elif c["url"] and c["url"] != EVENTS_URL:
+            need_detail.append((idx, c["url"]))
+
+    # 2. Detailseiten parallel in 8 Threads laden
+    detail_texts = {}
+    if need_detail:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            future_map = {
+                pool.submit(_fetch_detail_about_text, url): idx
+                for idx, url in need_detail
+            }
+            for fut in as_completed(future_map):
+                idx = future_map[fut]
+                try:
+                    detail_texts[idx] = fut.result()
+                except Exception:
+                    detail_texts[idx] = ""
+
+    # 3. Auswerten
+    results = []
+    for idx, c in enumerate(candidates):
+        title = c["title"]
+        date_str = c["date_str"]
+        date_raw = c["date_raw"]
+        desc = c["desc"]
+        list_blob = c["list_blob"]
+        url = c["url"]
+        detail_text = detail_texts.get(idx, "")
+
+        if idx in direct_matches:
+            hits = direct_matches[idx]
+        else:
             if detail_text:
                 low_detail = detail_text.lower()
                 if any(b in low_detail for b in STRICT_BLACKLIST):
@@ -195,15 +239,11 @@ def scrape():
                 if any(w in low_detail for w in ("abgesagt", "fällt aus", "cancelled")):
                     continue
                 matched, hits = check_match(f"{list_blob}\n{detail_text}", title=title, use_artist_lookup=True)
+            else:
+                matched, hits = check_match(list_blob, title=title, use_artist_lookup=True)
 
-        # 3. Letzter Fallback: Artist-Lookup nur auf den Titel
-        if not matched:
-            matched, hits = check_match(list_blob, title=title, use_artist_lookup=True)
-
-        if not matched:
-            continue
-
-        seen.add(key)
+            if not matched:
+                continue
 
         time_str = extract_time(date_raw)
         if time_str == "--:--":
@@ -211,7 +251,7 @@ def scrape():
             if m_beginn:
                 time_str = f"{int(m_beginn.group(1)):02d}:{m_beginn.group(2) or '00'}"
 
-        venue = _parse_venue(loc_raw, title)
+        venue = _parse_venue(c["loc_raw"], title)
         tags_str = ", ".join(dict.fromkeys(hits))[:120]
         full_text = f"{desc}\n{detail_text}".strip()
         ev_type = classify_event_type(title, text=full_text, tags=hits, source="helios37.de")
