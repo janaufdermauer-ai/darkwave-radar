@@ -21,7 +21,7 @@ from scrapers import (
 )
 
 # Leer lassen [] für ALLE Venues.
-# Für isolierte Tests Teilnamen eintragen, z. B. ["mtc"] oder ["blueshell", "livemusichall"]
+# Für isolierte Tests z. B. ["mtc"] oder [koeln_mtc] eintragen
 ONLY_VENUES = [koeln_mtc]
 
 SCRAPERS = [
@@ -45,10 +45,20 @@ SCRAPERS = [
 ]
 
 
+def _normalize_filter(item):
+    if isinstance(item, str):
+        return item.strip().lower()
+    if hasattr(item, "__name__") and hasattr(item, "__file__"):  # Modul wie koeln_mtc
+        return item.__name__.lower()
+    if hasattr(item, "__module__"):  # Funktion wie koeln_mtc.scrape
+        return item.__module__.lower()
+    return ""
+
+
 def _select_scrapers():
-    # Optionaler Start über Terminal: python run_all.py mtc blueshell
     cli_filters = [arg.strip().lower() for arg in sys.argv[1:] if arg.strip()]
-    filters = cli_filters or [v.strip().lower() for v in ONLY_VENUES if v.strip()]
+    raw_filters = cli_filters if cli_filters else ONLY_VENUES
+    filters = [f for f in (_normalize_filter(v) for v in raw_filters) if f]
 
     if not filters:
         return SCRAPERS
