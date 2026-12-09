@@ -1,6 +1,6 @@
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urljoin
-from bs4 import BeautifulSoup
 from common import (
     STRICT_BLACKLIST,
     check_match,
@@ -22,7 +22,6 @@ _VENUE_MAP = {
 
 
 def _parse_date_and_venue(meta_text):
-    """Zerlegt z. B. '09.12.2026 - YUCA' oder '08.03.2027' in (date_str, venue)."""
     clean = " ".join(str(meta_text or "").split())
     date_str = extract_date(clean)
 
@@ -68,7 +67,6 @@ def _collect_overview_cards(soup):
         site_category = tag_nodes[1] if len(tag_nodes) > 1 else ""
         status_badges = " ".join(tag_nodes[2:]).lower()
 
-        # Falls Status ('Abgesagt') direkt im zweiten oder weiteren Tag steht
         if site_category.lower() in ("abgesagt", "cancelled"):
             continue
         if any(w in status_badges for w in ("abgesagt", "cancelled", "fällt aus")):
@@ -89,58 +87,92 @@ def _collect_overview_cards(soup):
     return cards
 
 
+def _fetch_detail_text(url):
+    if not url or url == EVENTS_URL:
+        return ""
+    detail_soup = fetch_soup(url, timeout=8)
+    if not detail_soup:
+        return ""
+    main_el = detail_soup.find("main") or detail_soup.body or detail_soup
+    return "\n".join(line.strip() for line in main_el.get_text("\n").splitlines() if line.strip())
+
+
 def scrape():
     log("\n=== CLUB BAHNHOF EHRENFELD (clubbahnhofehrenfeld.de) ===")
-    soup = fetch_soup(EVENTS_URL, timeout=15)
+    soup = fetch_soup(EVENTS_URL, timeout=12)
     if not soup:
         return []
 
     cards = _collect_overview_cards(soup)
     log(f"  [CBE] {len(cards)} zukünftige Event-Kacheln gefunden.")
 
-    results = []
+    # 1. Vorfiltern & direkte Titel-Matches sofort mitnehmen
+    direct_matches = {}
+    need_detail = []
     seen = set()
 
-    for card in cards:
+    for idx, card in enumerate(cards):
+        title = card["title"]
+        date_str = card["date"]
+        site_cat = card["site_category"].lower()
+
+        key = (date_str, title.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+
+        if any(b in title.lower() for b in STRICT_BLACKLIST):
+            continue
+
+        # Culture Events (Talks, Lesungen, Samba-Runden) direkt überspringen
+        if site_cat == "culture event":
+            continue
+
+        matched, hits = check_match(title, title=title, use_artist_lookup=False)
+        if matched:
+            direct_matches[idx] = (hits, "")
+        else:
+            need_detail.append((idx, card))
+
+    # 2. Detailseiten für die verbleibenden Kandidaten parallel (8 Threads) laden
+    detail_texts = {}
+    if need_detail:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            future_map = {
+                pool.submit(_fetch_detail_text, card["url"]): idx
+                for idx, card in need_detail
+            }
+            for fut in as_completed(future_map):
+                idx = future_map[fut]
+                try:
+                    detail_texts[idx] = fut.result()
+                except Exception:
+                    detail_texts[idx] = ""
+
+    # 3. Auswerten
+    results = []
+    for idx, card in enumerate(cards):
         title = card["title"]
         date_str = card["date"]
         url = card["url"]
         site_cat = card["site_category"]
 
-        key = (date_str, title.lower())
-        if key in seen:
+        if idx in direct_matches:
+            hits, detail_text = direct_matches[idx]
+        elif idx in detail_texts:
+            detail_text = detail_texts[idx]
+            low_detail = detail_text.lower()
+            if any(b in low_detail for b in STRICT_BLACKLIST):
+                continue
+            if any(w in low_detail for w in ("abgesagt", "fällt aus", "cancelled")):
+                continue
+
+            blob = f"{title}\n{detail_text}".strip()
+            matched, hits = check_match(blob, title=title, use_artist_lookup=True)
+            if not matched:
+                continue
+        else:
             continue
-
-        low_title = title.lower()
-        if any(b in low_title for b in STRICT_BLACKLIST):
-            continue
-
-        # 1. Schneller Check nur auf den Titel (ohne extra HTTP-Request)
-        matched, hits = check_match(title, title=title, use_artist_lookup=False)
-
-        # 2. Detailseite nur nachladen, wenn der Titel allein noch keinen Treffer ergab
-        detail_text = ""
-        if not matched and url != EVENTS_URL:
-            detail_soup = fetch_soup(url, timeout=10)
-            if detail_soup:
-                main_el = detail_soup.find("main") or detail_soup.body or detail_soup
-                detail_text = "\n".join(
-                    line.strip() for line in main_el.get_text("\n").splitlines() if line.strip()
-                )
-                if any(b in detail_text.lower() for b in STRICT_BLACKLIST):
-                    continue
-                if any(w in detail_text.lower() for w in ("abgesagt", "fällt aus", "cancelled")):
-                    continue
-                matched, hits = check_match(f"{title}\n{detail_text}", title=title, use_artist_lookup=True)
-
-        # 3. Falls immer noch kein Match: Bandcamp/Wikidata für den Titel prüfen
-        if not matched:
-            matched, hits = check_match(title, title=title, use_artist_lookup=True)
-
-        if not matched:
-            continue
-
-        seen.add(key)
 
         tags_list = list(dict.fromkeys(hits))
         if site_cat.lower() == "party" and "party" not in [t.lower() for t in tags_list]:
