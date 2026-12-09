@@ -147,5 +147,163 @@
   "https://www.konzertsuche.de/konzert/dillon-stadtgarten-koeln-9-dezember": {
     "ts": 1796774932.6540182,
     "event": null
+  },
+  "https://www.konzertsuche.de/konzert/ami-warning-club-bahnhof-ehrenfeld-13-maerz": {
+    "ts": 1796776392.7167168,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kontrollverlust-die-kantine-12-dezember": {
+    "ts": 1796776394.6270967,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/maustetytoet-stadtgarten-koeln-10-dezember": {
+    "ts": 1796776396.8956661,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/taera-yuca-9-dezember": {
+    "ts": 1796776399.1500015,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/mika-noe-mika-noe-die-kantine-yard-club-14-dezember": {
+    "ts": 1796776401.6514535,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jake-xerxes-fussel-stadtgarten-11-dezember": {
+    "ts": 1796776404.2714107,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/marleys-ghost-a-tribute-to-bob-marley-club-bahnhof-ehrenfeld-cbe-10-dezember": {
+    "ts": 1796776406.320469,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/steve-n-seagulls-die-kantine-18-dezember": {
+    "ts": 1796776408.4912517,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/gin-bali-noelia-jaki-11-dezember": {
+    "ts": 1796776410.908212,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/paulk-yuca-10-dezember": {
+    "ts": 1796776413.3208277,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kant-die-kantine-19-dezember": {
+    "ts": 1796776415.7362597,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/beat-down-babylon-celebrates-30-years-of-kingstone-sound-stadtgarten-konzertsaal-cafe-12-dezember": {
+    "ts": 1796776417.910744,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/siloe-club-bahnhof-ehrenfeld-16-dezember": {
+    "ts": 1796776420.5653527,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/vinta-die-kantine-19-dezember": {
+    "ts": 1796776423.1314754,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/swinging-christmas-paul-heller-invites-tijn-trommelen-stadtgarten-13-dezember": {
+    "ts": 1796776425.8022292,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jamin-club-bahnhof-ehrenfeld-17-dezember": {
+    "ts": 1796776428.336997,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/queen-kings-die-kantine-20-dezember": {
+    "ts": 1796776430.5003822,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/city-of-the-sun-jaki-klub-im-stadtgarten-15-dezember": {
+    "ts": 1796776432.626448,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/zate-club-bahnhof-ehrenfeld-15-januar": {
+    "ts": 1796776435.1847684,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/holly-humberstone-die-kantine-5-januar": {
+    "ts": 1796776437.4420922,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jaki-presents-public-amusement-jaki-18-dezember": {
+    "ts": 1796776439.770962,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jero19-yuca-22-januar": {
+    "ts": 1796776442.2953508,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar": {
+    "ts": 1796776445.2874634,
+    "event": {
+      "date": "2027-01-15",
+      "time": "19:00",
+      "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "post punk, goth, gothic, Ref: joy division",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar"
+    }
+  },
+  "https://www.konzertsuche.de/konzert/korsi-feiert-yalda-wintersonnenwende-jaki-19-dezember": {
+    "ts": 1796776447.621459,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/2lade-yuca-30-januar": {
+    "ts": 1796776450.583754,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/anais-wuensch-dir-was-extrawuensche-tour-2026-die-kantine-yard-club-20-januar": {
+    "ts": 1796776453.0431576,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/eos-chamber-orchestra-feat-bastian-stein-niels-klein-stadtgarten-20-dezember": {
+    "ts": 1796776455.7611604,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/oscar-lindsey-yuca-12-februar": {
+    "ts": 1796776458.581206,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/rory-die-kantine-23-januar": {
+    "ts": 1796776461.5176296,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/christmas-groove-by-cologne-sessions-alaaf-and-kickin-jaki-25-dezember": {
+    "ts": 1796776464.4171164,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/toomanystrikers-world-tour-cologne-club-bahnhof-ehrenfeld-17-februar": {
+    "ts": 1796776467.2945375,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/forgotten-sons-die-kantine-23-januar": {
+    "ts": 1796776470.1797178,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jamaram-stadtgarten-29-dezember": {
+    "ts": 1796776472.4587712,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jakuzi-yuca-17-februar": {
+    "ts": 1796776474.9505715,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar": {
+    "ts": 1796776477.6195955,
+    "event": {
+      "date": "2027-01-25",
+      "time": "19:00",
+      "title": "The Ocean, A.A. Williams Special Guest",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "goth, gothic",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar"
+    }
   }
 }
