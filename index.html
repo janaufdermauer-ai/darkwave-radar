@@ -19,6 +19,7 @@
       --we: #c084fc;
       --soon: #34d399;
       --party: #f59e0b;
+      --fest: #38bdf8;
       --star: #fbbf24;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -221,6 +222,15 @@
       text-transform: uppercase;
       margin-left: 6px;
     }
+    .fest-pill {
+      color: var(--fest);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0 4px;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
     .title {
       color: var(--accent);
       font-weight: 600;
@@ -314,6 +324,7 @@
       <button class="active" data-type="ALL">Live & DJ</button>
       <button data-type="LIVE">Nur Live</button>
       <button data-type="PARTY">Party / DJ</button>
+      <button data-type="FESTIVAL">Festivals</button>
       <span class="sep">|</span>
       <button id="star-toggle" type="button">★ 0</button>
     </div>
@@ -373,7 +384,18 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isFestivalEvent(e) {
+      const tags = String(e.tags || "")
+        .toLowerCase()
+        .split(",")
+        .map(t => t.trim());
+      if (tags.includes("festival")) return true;
+      const title = String(e.title || "").toLowerCase();
+      return /\bfestival\b/.test(title);
+    }
+
     function isPartyEvent(e) {
+      if (isFestivalEvent(e)) return false;
       const blob = `${e.title || ""} ${e.tags || ""}`.toLowerCase();
       return PARTY_HINTS.some(h => blob.includes(h)) || /\bdj\b/.test(blob);
     }
@@ -413,7 +435,10 @@
       else if (diff === 1) soonBadge = `<span class="soon-pill">Morgen</span>`;
       else if (diff > 1 && diff <= 6) soonBadge = `<span class="soon-pill">Diese Woche</span>`;
 
-      const typeBadge = isPartyEvent(e) ? `<span class="type-pill">DJ / Party</span>` : "";
+      let typeBadge = "";
+      if (isFestivalEvent(e)) typeBadge = `<span class="fest-pill">Festival</span>`;
+      else if (isPartyEvent(e)) typeBadge = `<span class="type-pill">DJ / Party</span>`;
+
       return `<span class="date-badge">${base} · ${esc(e.time || "--:--")}</span>${soonBadge}${typeBadge}`;
     }
 
@@ -557,8 +582,10 @@
         }
 
         if (currentType !== "ALL") {
+          const fest = isFestivalEvent(e);
           const party = isPartyEvent(e);
-          if (currentType === "LIVE" && party) return false;
+          if (currentType === "FESTIVAL" && !fest) return false;
+          if (currentType === "LIVE" && (party || fest)) return false;
           if (currentType === "PARTY" && !party) return false;
         }
 
@@ -756,7 +783,7 @@
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "/" && document.activeElement !== searchInput) {
-        ev.preventDefault();https://github.com/janaufdermauer-ai/darkwave-radar/blob/main/index.html
+        ev.preventDefault();
         searchInput.focus();
       } else if (ev.key === "Escape" && searchQuery) {
         searchInput.value = "";
