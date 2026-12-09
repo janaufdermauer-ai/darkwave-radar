@@ -98,7 +98,6 @@ def _build_tags_str(hits, title, desc, start_time, ends_late, force_party=False)
 
 
 def _extract_wix_iframe_urls(page_url):
-    """Liest die eingebetteten filesusr.com-Widget-URLs direkt aus dem Seiten-HTML (ohne Browser)."""
     soup = fetch_soup(page_url, timeout=10)
     if not soup:
         return []
@@ -216,7 +215,7 @@ def _parse_party_soup(soup):
 
 
 def _scrape_fast_via_iframes():
-    """Versucht die Wix-iFrames direkt per HTTP zu laden (ohne Playwright)."""
+    """Versucht die Wix-iFrames direkt per HTTP zu laden."""
     items = []
     live_ok = False
     party_ok = False
@@ -239,12 +238,28 @@ def _scrape_fast_via_iframes():
             party_ok = True
             break
 
-    return items, (live_ok and party_ok)
+    return items, live_ok, party_ok
 
 
-def _scrape_with_playwright_fallback():
-    """Fallback nur falls Wix die iFrames nicht statisch im HTML ausliefert."""
+def _wait_and_extract_frame_soup(page, url, css_selector):
+    page.goto(url, wait_until="domcontentloaded", timeout=15000)
+    for _ in range(18):
+        for frame in page.frames:
+            try:
+                if frame.locator(css_selector).count() > 0:
+                    return BeautifulSoup(frame.content(), "html.parser")
+            except Exception:
+                continue
+        page.wait_for_timeout(300)
+    return None
+
+
+def _scrape_missing_with_playwright(need_live, need_party):
+    """Lädt nur den Teil per Playwright nach, dessen iFrame per HTTP noch nicht sichtbar war (ohne Klicken)."""
     items = []
+    if not need_live and not need_party:
+        return items
+
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -256,21 +271,19 @@ def _scrape_with_playwright_fallback():
             page = context.new_page()
             page.set_default_timeout(12000)
 
-            page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=15000)
-            page.wait_for_timeout(1500)
-            for frame in page.frames:
-                soup = BeautifulSoup(frame.content(), "html.parser")
-                if soup.select(".calendar-list-event__header"):
-                    items.extend(_parse_live_soup(soup))
-                    break
+            if need_live:
+                lsoup = _wait_and_extract_frame_soup(page, LIVE_URL, ".calendar-list-event__header")
+                if lsoup:
+                    headers = lsoup.select(".calendar-list-event__header")
+                    log(f"  [MTC Live] {len(headers)} Kacheln via Playwright geladen.")
+                    items.extend(_parse_live_soup(lsoup))
 
-            page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=15000)
-            page.wait_for_timeout(1500)
-            for frame in page.frames:
-                soup = BeautifulSoup(frame.content(), "html.parser")
-                if soup.select(".calendar-board-event__container"):
-                    items.extend(_parse_party_soup(soup))
-                    break
+            if need_party:
+                psoup = _wait_and_extract_frame_soup(page, PARTY_URL, ".calendar-board-event__container")
+                if psoup:
+                    cards = psoup.select(".calendar-board-event__container")
+                    log(f"  [MTC Party] {len(cards)} Kacheln via Playwright geladen.")
+                    items.extend(_parse_party_soup(psoup))
 
             browser.close()
     except Exception as e:
@@ -280,10 +293,15 @@ def _scrape_with_playwright_fallback():
 
 def scrape():
     log("\n=== MTC COLOGNE (mtc-cologne.de) ===")
-    items, complete = _scrape_fast_via_iframes()
-    if not complete:
-        log("  [MTC Cologne] Nutze Playwright-Fallback...")
-        items = _scrape_with_playwright_fallback()
+    items, live_ok, party_ok = _scrape_fast_via_iframes()
+
+    if not live_ok or not party_ok:
+        items.extend(
+            _scrape_missing_with_playwright(
+                need_live=not live_ok,
+                need_party=not party_ok,
+            )
+        )
 
     results = []
     seen = set()
