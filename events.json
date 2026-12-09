@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 16:33 Uhr",
+  "updated_at": "09.12.2026, 16:53 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -11,6 +11,17 @@
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-5",
       "type": "party"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "OPUS KINK",
+      "venue": "Helios 37",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "post-punk, wave, industrial, spleen",
+      "source": "helios37.de",
+      "url": "https://www.helios37.de/event-details/opus-kink"
     },
     {
       "date": "2026-12-12",
@@ -325,6 +336,17 @@
     },
     {
       "date": "2027-01-30",
+      "time": "19:00",
+      "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "noise rock, noise",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
+    },
+    {
+      "date": "2027-01-30",
       "time": "20:00",
       "title": "Badtime [Antwerp] / Camy Huot [Rotterdam]",
       "venue": "Sonic Ballroom",
@@ -394,6 +416,17 @@
       "tags": "post punk, art punk",
       "source": "sonic-ballroom.de",
       "type": "concert"
+    },
+    {
+      "date": "2027-02-17",
+      "time": "--:--",
+      "title": "JAKUZI",
+      "venue": "YUCA",
+      "city": "Köln",
+      "type": "festival",
+      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056"
     },
     {
       "date": "2027-02-17",
@@ -552,6 +585,17 @@
     },
     {
       "date": "2027-03-27",
+      "time": "--:--",
+      "title": "BexBlu & Paul Stephan",
+      "venue": "YUCA",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "new wave, wave",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12120/27-03-2027-bexblu-and-paul-stephan-5095435-2"
+    },
+    {
+      "date": "2027-03-27",
       "time": "12:00",
       "title": "Dark East Festival (27.03.2027)",
       "venue": "East Club",
@@ -591,6 +635,17 @@
       "source": "livemusichall.de",
       "url": "https://www.livemusichall.de/event-details/nouvelle-vague",
       "type": "concert"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
+      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "post-punk, shoegaze",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
     },
     {
       "date": "2027-04-17",
