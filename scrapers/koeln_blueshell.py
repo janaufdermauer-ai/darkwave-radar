@@ -47,6 +47,17 @@ _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
 
 
+def _find_event_frame(page):
+    """Findet das Frame (Hauptseite oder Wix-iFrame), in dem die Event-Liste liegt."""
+    for frame in page.frames:
+        try:
+            if frame.locator('li[data-hook="event-list-item"]').count() > 0:
+                return frame
+        except Exception:
+            continue
+    return page.main_frame
+
+
 def _fetch_full_rendered_html(attempts=2):
     """Öffnet blue-shell.de/programm mit Playwright, schließt Banner und klickt alle 'Mehr laden'-Seiten durch."""
     last_err = None
@@ -57,7 +68,7 @@ def _fetch_full_rendered_html(attempts=2):
                 context = browser.new_context(
                     user_agent=HEADERS.get("User-Agent", ""),
                     locale="de-DE",
-                    viewport={"width": 1280, "height": 1600},
+                    viewport={"width": 1280, "height": 2000},
                 )
                 page = context.new_page()
                 page.set_default_timeout(20000)
@@ -68,36 +79,55 @@ def _fetch_full_rendered_html(attempts=2):
                     log(f"  [Blue Shell] Navigation-Hinweis: {nav_err}")
 
                 page.wait_for_selector('li[data-hook="event-list-item"]', timeout=15000)
+                page.wait_for_timeout(1500)
 
-                # Wix-Cookie-Banner schließen, falls es über dem Button liegt
-                for label in ("Alle akzeptieren", "Akzeptieren", "Alle zulassen"):
-                    cookie_btn = page.get_by_role("button", name=label)
-                    if cookie_btn.count() > 0 and cookie_btn.first.is_visible():
+                # Cookie-Banner in allen Frames schließen
+                for frame in page.frames:
+                    for label in ("Alle akzeptieren", "Akzeptieren", "Alle zulassen", "Zustimmen"):
                         try:
-                            cookie_btn.first.click(timeout=2000)
-                            page.wait_for_timeout(500)
+                            cbtn = frame.get_by_role("button", name=label)
+                            if cbtn.count() > 0 and cbtn.first.is_visible():
+                                cbtn.first.click(timeout=2000)
+                                page.wait_for_timeout(500)
                         except Exception:
                             pass
 
-                # Bis zu 15x auf "Mehr laden" klicken (mit dispatch_event gegen Overlays)
-                for step in range(1, 16):
-                    btn = page.locator('button[data-hook="load-more-button"]')
+                target_frame = _find_event_frame(page)
+                log(f"  [Blue Shell] Event-Frame URL: {target_frame.url}")
+
+                # Bis zu 20x auf "Mehr laden" klicken
+                for step in range(1, 21):
+                    # Nach unten scrollen, damit Wix Lazy-Widgets mountet
+                    page.evaluate("window.scrollBy(0, 1200)")
+                    page.wait_for_timeout(500)
+
+                    btn = target_frame.locator('button[data-hook="load-more-button"]')
                     if btn.count() == 0:
-                        break
-                    prev_count = page.locator('li[data-hook="event-list-item"]').count()
-                    try:
-                        btn.first.scroll_into_view_if_needed(timeout=4000)
-                        btn.first.dispatch_event("click")
-                        page.wait_for_function(
-                            f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
-                            timeout=7000,
-                        )
-                        new_count = page.locator('li[data-hook="event-list-item"]').count()
-                        log(f"  [Blue Shell] Mehr laden #{step}: {prev_count} -> {new_count} Items")
-                    except Exception:
+                        btn = target_frame.get_by_role("button", name=re.compile(r"Mehr laden", re.I))
+
+                    if btn.count() == 0:
+                        log(f"  [Blue Shell] Kein 'Mehr laden'-Button mehr vorhanden (nach {step - 1} Klicks).")
                         break
 
-                html_content = page.content()
+                    prev_count = target_frame.locator('li[data-hook="event-list-item"]').count()
+                    try:
+                        btn.first.scroll_into_view_if_needed(timeout=4000)
+                        btn.first.click(force=True, timeout=5000)
+                        target_frame.wait_for_function(
+                            f'document.querySelectorAll(\'li[data-hook="event-list-item"]\').length > {prev_count}',
+                            timeout=8000,
+                        )
+                        new_count = target_frame.locator('li[data-hook="event-list-item"]').count()
+                        log(f"  [Blue Shell] Mehr laden #{step}: {prev_count} -> {new_count} Items")
+                    except Exception as click_err:
+                        log(f"  [Blue Shell] Mehr laden Stopp bei Schritt {step}: {click_err}")
+                        break
+
+                html_content = target_frame.content()
+                # Vorschau steht meist im Hauptdokument, falls Widget im iFrame liegt
+                if target_frame != page.main_frame:
+                    html_content += "\n" + page.main_frame.content()
+
                 browser.close()
                 return html_content
         except Exception as e:
@@ -164,6 +194,7 @@ def _parse_wix_event_list(soup):
             continue
 
         matched, hits = check_match(f"{title}\n{desc}")
+        log(f"  [Blue Shell Item] {date_str} {time_str} | {title} | {desc} -> match={matched}")
         if not matched:
             continue
 
