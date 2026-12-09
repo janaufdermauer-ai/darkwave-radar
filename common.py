@@ -96,7 +96,7 @@ PSYCH_KEYWORDS = [
     "occult rock", "retro rock", "vintage rock", "70s rock",
     "krautrock", "garage psych", "garage rock", "surf rock",
     "prog rock", "progressive rock",
-    "psychedelic", "stoner", "fuzz", "doom", "drone", "post-rock", "post rock", "noise-rock", "noise rock", "shoegaze",
+    "psychedelic", "stoner", "fuzz", "doom", "drone",
 ]
 
 PSYCH_BANDS = [
@@ -119,7 +119,7 @@ PSYCH_CORE_TERMS = {
     "desert rock", "desert-rock", "fuzz rock",
     "doom metal", "sludge", "sludge metal",
     "occult rock", "retro rock", "vintage rock", "70s rock",
-    "krautrock", "garage psych", "post-rock", "post rock", "noise-rock", "noise rock", "shoegaze",
+    "krautrock", "garage psych",
 }
 
 PSYCH_WEAK_TERMS = {
@@ -135,11 +135,10 @@ PSYCH_WEAK_TERMS = {
 }
 
 PSYCH_EXCLUDE_TERMS = (
-    "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
+    "post punk, "post-punk", "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
     "ndw", "nndw", "schlager", "karneval", "hip-hop", "hip hop", "rap", "freestyle",
     "pop-punk", "pop punk", "ska-punk", "ska punk", "deutschpop", "german pop",
-    "death metal", "black metal", "metalcore", "deathcore", "power metal", "thrash metal",
-    "90s party", "90er party", "80s party", "80er party",
+    "death metal", "black metal", "metalcore", "deathcore", "power metal", "thrash metal", "modern metal",
 )
 
 # Gemeinsame Basis-Listen (für Rückwärtskompatibilität & schnelle Checks)
@@ -152,15 +151,13 @@ AMBIGUOUS_BANDS = {
 }
 
 STRICT_BLACKLIST = (
-    "post-hardcore", "post hardcore",
-    "melodic hardcore",
+    "post-hardcore", "post hardcore", "melodic hardcore",
     "visual kei", "visual-kei", "j-rock", "jrock", "j-pop", "k-pop",
     "hip-hop", "hip hop", "nu metal", "nu-metal",
     "reggae", "rocksteady", "dancehall",
     "metalcore", "deathcore", "screamo",
     "take me out", "modern love", "king kong kicks", "dada dance",
-    "psychobilly", "rockabilly", "schlager", "karneval",
-    "thrash metal", "power metal", "modern metal",
+    "psychobilly", "rockabilly", "schlager", "karneval", "90s party", "90er party", "80s party", "80er party", 
 )
 
 _DARKWAVE_EXCLUDE_RE = re.compile(
