@@ -36,7 +36,6 @@ _EN_ORDINAL_DATE_RE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-zäöü�
 
 
 def _find_widget_frame(page, selector):
-    """Findet das Frame (Hauptseite oder iFrame), in dem der übergebene Selektor liegt."""
     for frame in page.frames:
         try:
             if frame.locator(selector).count() > 0:
@@ -46,7 +45,7 @@ def _find_widget_frame(page, selector):
     return page.main_frame
 
 
-def _wait_for_selector_any_frame(page, selector, retries=25):
+def _wait_for_selector_any_frame(page, selector, retries=20):
     for _ in range(retries):
         for frame in page.frames:
             try:
@@ -54,7 +53,7 @@ def _wait_for_selector_any_frame(page, selector, retries=25):
                     return True
             except Exception:
                 continue
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(400)
     return False
 
 
@@ -64,14 +63,13 @@ def _dismiss_cookies(page):
             try:
                 cbtn = frame.get_by_role("button", name=re.compile(label, re.I))
                 if cbtn.count() > 0 and cbtn.first.is_visible():
-                    cbtn.first.click(timeout=2000)
-                    page.wait_for_timeout(300)
+                    cbtn.first.click(timeout=1500)
+                    page.wait_for_timeout(200)
             except Exception:
                 pass
 
 
 def _resolve_date(day_raw, month_raw, text_blob):
-    """Baut YYYY-MM-DD aus Tag/Monat und ermittelt das passende Jahr aus Text oder Gültigkeit."""
     try:
         day = int(re.sub(r"\D", "", day_raw))
     except ValueError:
@@ -96,7 +94,6 @@ def _resolve_date(day_raw, month_raw, text_blob):
 
 
 def _parse_time_range(time_raw):
-    """Extrahiert Startzeit (HH:MM) und prüft, ob die Endzeit in die Nacht hineinragt."""
     m_range = _TIME_RANGE_RE.search(time_raw)
     if m_range:
         start_str, end_str = m_range.group(1), m_range.group(2)
@@ -133,70 +130,47 @@ def _build_tags_str(hits, title, desc, start_time, ends_late, force_party=False)
     return ", ".join(tags_list)[:120]
 
 
-def _fetch_live_shows_html(attempts=2):
-    """Lädt mtc-cologne.de/live-shows und klappt alle Event-Kacheln auf."""
-    last_err = None
-    for attempt in range(1, attempts + 1):
+def _scrape_live_on_page(page):
+    """Lädt und parst live-shows auf der bestehenden Playwright-Page."""
+    try:
+        page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=20000)
+    except Exception as nav_err:
+        log(f"  [MTC Live] Navigation-Hinweis: {nav_err}")
+
+    if not _wait_for_selector_any_frame(page, ".calendar-list-event__header"):
+        log("  [MTC Live] Event-Calendar-Widget nicht gefunden.")
+        return []
+
+    _dismiss_cookies(page)
+    target_frame = _find_widget_frame(page, ".calendar-list-event__header")
+
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(500)
+
+    headers = target_frame.locator(".calendar-list-event__header")
+    total = headers.count()
+    log(f"  [MTC Live] {total} Event-Kacheln gefunden.")
+
+    # Nur Kacheln aufklicken, die nicht schon auf STRICT_BLACKLIST stehen
+    for idx in range(total):
+        hdr = headers.nth(idx)
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True)
-                context = browser.new_context(
-                    user_agent=HEADERS.get("User-Agent", ""),
-                    locale="de-DE",
-                    viewport={"width": 1280, "height": 2000},
-                )
-                page = context.new_page()
-                page.set_default_timeout(20000)
+            cls = hdr.get_attribute("class") or ""
+            if "calendar-list-event__header--open" in cls:
+                continue
+            preview = hdr.inner_text().lower()
+            if any(b in preview for b in STRICT_BLACKLIST):
+                continue
+            hdr.click(force=True, timeout=1500)
+            page.wait_for_timeout(40)
+        except Exception:
+            continue
 
-                try:
-                    page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=25000)
-                except Exception as nav_err:
-                    log(f"  [MTC Live] Navigation-Hinweis: {nav_err}")
-
-                if not _wait_for_selector_any_frame(page, ".calendar-list-event__header"):
-                    raise RuntimeError("Event-Calendar-Widget (.calendar-list-event__header) nicht gefunden.")
-
-                _dismiss_cookies(page)
-                target_frame = _find_widget_frame(page, ".calendar-list-event__header")
-
-                for _ in range(4):
-                    page.evaluate("window.scrollBy(0, 1200)")
-                    page.wait_for_timeout(400)
-
-                headers = target_frame.locator(".calendar-list-event__header")
-                total = headers.count()
-                log(f"  [MTC Live] {total} Event-Kacheln im Widget gefunden.")
-
-                for idx in range(total):
-                    hdr = headers.nth(idx)
-                    try:
-                        cls = hdr.get_attribute("class") or ""
-                        if "calendar-list-event__header--open" not in cls:
-                            hdr.scroll_into_view_if_needed(timeout=2000)
-                            hdr.click(force=True, timeout=3000)
-                            page.wait_for_timeout(120)
-                    except Exception:
-                        continue
-
-                page.wait_for_timeout(400)
-                html = target_frame.content()
-                browser.close()
-                return html
-        except Exception as e:
-            last_err = e
-            log(f"  [MTC Live] Versuch {attempt}/{attempts} fehlgeschlagen: {e}")
-            if attempt < attempts:
-                time.sleep(3)
-
-    raise RuntimeError(f"Playwright-Fehler MTC Live: {last_err}")
-
-
-def _parse_live_shows(html):
-    soup = BeautifulSoup(html, "html.parser")
-    headers = soup.select(".calendar-list-event__header")
+    page.wait_for_timeout(200)
+    soup = BeautifulSoup(target_frame.content(), "html.parser")
     found = []
 
-    for hdr in headers:
+    for hdr in soup.select(".calendar-list-event__header"):
         name_el = hdr.select_one(".calendar-list-event__name")
         day_el = hdr.select_one(".calendar-list-event__date__day")
         month_el = hdr.select_one(".calendar-list-event__date__month")
@@ -223,15 +197,11 @@ def _parse_live_shows(html):
         if any(w in f"{title} {full_desc}".lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
             continue
 
-        if any(bad in f"{title} {full_desc}".lower() for bad in STRICT_BLACKLIST):
-            continue
-
         date_str = _resolve_date(day_raw, month_raw, f"{title}\n{full_desc}")
         if not is_valid_event_date(date_str):
             continue
 
         start_time, ends_late = _parse_time_range(time_raw)
-
         matched, hits = check_match(f"{title}\n{full_desc}")
         if not matched:
             continue
@@ -250,79 +220,35 @@ def _parse_live_shows(html):
     return found
 
 
-def _fetch_party_cards_with_details(attempts=2):
-    """Lädt mtc-cologne.de/about und klickt Board-Kacheln an, um die Langbeschreibungen einzusammeln."""
-    last_err = None
-    for attempt in range(1, attempts + 1):
-        try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True)
-                context = browser.new_context(
-                    user_agent=HEADERS.get("User-Agent", ""),
-                    locale="de-DE",
-                    viewport={"width": 1280, "height": 2000},
-                )
-                page = context.new_page()
-                page.set_default_timeout(20000)
+def _scrape_party_on_page(page):
+    """Lädt und parst /about auf derselben Playwright-Page; klickt nur unklare Kacheln an."""
+    try:
+        page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=20000)
+    except Exception as nav_err:
+        log(f"  [MTC Party] Navigation-Hinweis: {nav_err}")
 
-                try:
-                    page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=25000)
-                except Exception as nav_err:
-                    log(f"  [MTC Party] Navigation-Hinweis: {nav_err}")
+    if not _wait_for_selector_any_frame(page, ".calendar-board-event__container"):
+        log("  [MTC Party] Keine Board-Kacheln auf /about gefunden.")
+        return []
 
-                if not _wait_for_selector_any_frame(page, ".calendar-board-event__container"):
-                    log("  [MTC Party] Keine Board-Kacheln (.calendar-board-event__container) auf /about gefunden.")
-                    browser.close()
-                    return []
+    _dismiss_cookies(page)
+    target_frame = _find_widget_frame(page, ".calendar-board-event__container")
 
-                _dismiss_cookies(page)
-                target_frame = _find_widget_frame(page, ".calendar-board-event__container")
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(500)
 
-                for _ in range(4):
-                    page.evaluate("window.scrollBy(0, 1200)")
-                    page.wait_for_timeout(400)
+    cards = target_frame.locator(".calendar-board-event__container")
+    total = cards.count()
+    log(f"  [MTC Party] {total} Party-Kacheln auf /about gefunden.")
 
-                cards = target_frame.locator(".calendar-board-event__container")
-                total = cards.count()
-                log(f"  [MTC Party] {total} Party-Kacheln auf /about gefunden.")
-
-                collected = []
-                for idx in range(total):
-                    card = cards.nth(idx)
-                    try:
-                        card_html = card.inner_html()
-                    except Exception:
-                        continue
-
-                    # Falls beim Klicken ein Modal/Drawer aufgeht, den geöffneten Detailtext abgreifen
-                    long_desc_text = ""
-                    try:
-                        card.scroll_into_view_if_needed(timeout=2000)
-                        card.click(force=True, timeout=3000)
-                        page.wait_for_timeout(250)
-                        details = target_frame.locator(".calendar-event-details__long-description")
-                        if details.count() > 0:
-                            long_desc_text = details.last.inner_text().strip()
-                    except Exception:
-                        long_desc_text = ""
-
-                    collected.append((card_html, long_desc_text))
-
-                browser.close()
-                return collected
-        except Exception as e:
-            last_err = e
-            log(f"  [MTC Party] Versuch {attempt}/{attempts} fehlgeschlagen: {e}")
-            if attempt < attempts:
-                time.sleep(3)
-
-    raise RuntimeError(f"Playwright-Fehler MTC Party: {last_err}")
-
-
-def _parse_party_cards(card_entries):
     found = []
+    for idx in range(total):
+        card = cards.nth(idx)
+        try:
+            card_html = card.inner_html()
+        except Exception:
+            continue
 
-    for card_html, clicked_desc in card_entries:
         csoup = BeautifulSoup(card_html, "html.parser")
         h2 = csoup.select_one(".calendar-board-event__content h2") or csoup.find("h2")
         sub_p = csoup.select_one(".calendar-board-event__content p")
@@ -332,18 +258,37 @@ def _parse_party_cards(card_entries):
         short_desc = " ".join(sub_p.get_text(" ", strip=True).split()) if sub_p else ""
         time_raw = " ".join(time_span.get_text(" ", strip=True).split()) if time_span else ""
 
-        # Falls bereits im DOM unter der Kachel eine Langbeschreibung steckt, ebenfalls mitnehmen
-        inline_long = csoup.select_one(".calendar-event-details__long-description")
-        inline_desc = " ".join(inline_long.get_text(" ", strip=True).split()) if inline_long else ""
-
-        full_desc = " ".join(part for part in (short_desc, inline_desc, clicked_desc) if part).strip()
         if not title:
             continue
 
-        if any(w in f"{title} {full_desc}".lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
+        preview_blob = f"{title}\n{short_desc}"
+        if any(w in preview_blob.lower() for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
+            continue
+        if any(bad in preview_blob.lower() for bad in STRICT_BLACKLIST):
             continue
 
-        if any(bad in f"{title} {full_desc}".lower() for bad in STRICT_BLACKLIST):
+        # Erst prüfen, ob Titel + Kurzbeschreibung schon direkt matchen (spart Klicks!)
+        matched, hits = check_match(preview_blob)
+        full_desc = short_desc
+
+        # Nur wenn noch kein Match vorliegt, Kachel anklicken um Langbeschreibung zu prüfen
+        if not matched:
+            try:
+                card.click(force=True, timeout=1500)
+                page.wait_for_timeout(120)
+                details = target_frame.locator(".calendar-event-details__long-description")
+                if details.count() > 0:
+                    clicked_desc = " ".join(details.last.inner_text().split())
+                    full_desc = f"{short_desc} {clicked_desc}".strip()
+                    matched, hits = check_match(f"{title}\n{full_desc}")
+                    # Modal/Detailansicht wieder schließen, falls ein Close-Button existiert
+                    close_btn = target_frame.locator('[aria-label*="close" i], .calendar-event-details__close')
+                    if close_btn.count() > 0 and close_btn.first.is_visible():
+                        close_btn.first.click(timeout=1000)
+            except Exception:
+                pass
+
+        if not matched:
             continue
 
         date_str = ""
@@ -355,11 +300,6 @@ def _parse_party_cards(card_entries):
             continue
 
         start_time, ends_late = _parse_time_range(time_raw)
-
-        matched, hits = check_match(f"{title}\n{full_desc}")
-        if not matched:
-            continue
-
         found.append({
             "date": date_str,
             "time": start_time,
@@ -379,16 +319,22 @@ def scrape():
     items = []
 
     try:
-        live_html = _fetch_live_shows_html(attempts=2)
-        items.extend(_parse_live_shows(live_html))
-    except Exception as e:
-        log(f"  [MTC Live Fehler] {e}")
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=HEADERS.get("User-Agent", ""),
+                locale="de-DE",
+                viewport={"width": 1280, "height": 2000},
+            )
+            page = context.new_page()
+            page.set_default_timeout(15000)
 
-    try:
-        party_entries = _fetch_party_cards_with_details(attempts=2)
-        items.extend(_parse_party_cards(party_entries))
+            items.extend(_scrape_live_on_page(page))
+            items.extend(_scrape_party_on_page(page))
+
+            browser.close()
     except Exception as e:
-        log(f"  [MTC Party Fehler] {e}")
+        log(f"  [MTC Cologne Playwright-Fehler] {e}")
 
     results = []
     seen = set()
