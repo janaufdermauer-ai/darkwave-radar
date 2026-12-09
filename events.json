@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 17:05 Uhr",
+  "updated_at": "09.12.2026, 17:25 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -10,7 +10,8 @@
       "tags": "new wave, ndw, wave, party",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-5",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-11",
@@ -21,7 +22,8 @@
       "type": "concert",
       "tags": "post-punk, wave, industrial, spleen",
       "source": "helios37.de",
-      "url": "https://www.helios37.de/event-details/opus-kink"
+      "url": "https://www.helios37.de/event-details/opus-kink",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-12",
@@ -29,9 +31,32 @@
       "title": "Carlswerk Victoria // Green Lung // 12.12.2026",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
-      "tags": "goth, gothic",
+      "tags": "goth, gothic, stoner metal, stoner, doom, Ref: green lung",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:00",
+      "title": "GREEN LUNG + HIGH ON FIRE",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "stoner, doom, Ref: green lung, Ref: high on fire",
+      "source": "rhine.askapunk.de",
+      "type": "concert",
+      "scene": "psych"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "The Moobies + Keine Faxxen",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk",
+      "source": "Kult41",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-12",
@@ -41,7 +66,8 @@
       "city": "Köln",
       "tags": "new wave, ndw, wave",
       "source": "asimmetric.de",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-12",
@@ -51,7 +77,8 @@
       "city": "Bonn",
       "tags": "postpunk, wave, goth, gothic",
       "source": "Qrush",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-12",
@@ -62,7 +89,8 @@
       "type": "party",
       "tags": "post punk, new wave, wave, ebm, dark electro, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about"
+      "url": "https://www.mtc-cologne.de/about",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-15",
@@ -72,7 +100,8 @@
       "city": "Köln",
       "tags": "post rock",
       "source": "rhine.askapunk.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2026-12-15",
@@ -82,7 +111,8 @@
       "city": "Köln",
       "tags": "noise rock",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2026-12-16",
@@ -92,7 +122,8 @@
       "city": "Köln",
       "tags": "post-punk, avantgarde, ndw, nndw",
       "source": "tsunami-club.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-19",
@@ -102,7 +133,8 @@
       "city": "Bonn",
       "tags": "dark wave, new wave, wave, ebm",
       "source": "Qrush",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-19",
@@ -113,7 +145,8 @@
       "type": "party",
       "tags": "spleen, party",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about"
+      "url": "https://www.mtc-cologne.de/about",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-21",
@@ -123,7 +156,8 @@
       "city": "Köln",
       "tags": "experimental, drone, noise",
       "source": "asimmetric.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-25",
@@ -134,7 +168,8 @@
       "tags": "festival, dark electro, ebm, gothic",
       "source": "darkstorm-festival.de",
       "url": "https://www.darkstorm-festival.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2026-12-27",
@@ -144,7 +179,19 @@
       "city": "Köln",
       "tags": "post-punk, no wave, wave",
       "source": "asimmetric.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, dark wave, wave, goth",
+      "source": "Kult41",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-09",
@@ -155,7 +202,8 @@
       "tags": "postpunk, new wave, wave, goth, party",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/k-a-l-e-i-d-o-s-c-o-p-e-n-4-winter-special",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-14",
@@ -165,7 +213,8 @@
       "city": "Köln",
       "tags": "post punk",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-15",
@@ -176,7 +225,8 @@
       "tags": "post punk, goth, gothic, Ref: joy division",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-16",
@@ -187,7 +237,8 @@
       "tags": "post-punk, postpunk",
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/false-lefty-3/",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-16",
@@ -198,7 +249,8 @@
       "tags": "new wave, ndw, wave, party",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/sweet-dreams-80s-party-ab-19-00-uhr-6",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-20",
@@ -208,7 +260,8 @@
       "city": "Köln",
       "tags": "gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-23",
@@ -219,7 +272,8 @@
       "tags": "ebm",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/dead-lights-xpq-21-co-headliner-1",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-23",
@@ -229,7 +283,31 @@
       "city": "Köln",
       "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "20:00",
+      "title": "The Travis Bickle Experience [Köln] / The Crambones [Mainz]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "tags": "psychedelic, fuzz",
+      "source": "sonic-ballroom.de",
+      "type": "concert",
+      "scene": "psych"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "19:00",
+      "title": "SKYJOGGERS · IN DEN GARAGEN",
+      "venue": "Garagen Club",
+      "city": "Köln",
+      "type": "festival",
+      "tags": "space rock",
+      "source": "helios37.de",
+      "url": "https://www.helios37.de/event-details/skyjoggers-in-den-garagen",
+      "scene": "psych"
     },
     {
       "date": "2027-01-25",
@@ -240,7 +318,8 @@
       "tags": "goth, gothic",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar",
-      "type": "party"
+      "type": "party",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-27",
@@ -250,7 +329,8 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-27",
@@ -260,7 +340,8 @@
       "city": "Köln",
       "tags": "post-punk, experimental, deathrock",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-28",
@@ -271,7 +352,8 @@
       "tags": "avantgarde",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/too-many-zooz-club-bahnhof-ehrenfeld-28-januar",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-28",
@@ -279,9 +361,10 @@
       "title": "Kulk [Norwich] / Schleppe [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
-      "tags": "noise-rock",
+      "tags": "noise-rock, sludge, stoner",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2027-01-29",
@@ -291,7 +374,8 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-30",
@@ -301,7 +385,8 @@
       "city": "Köln",
       "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-30",
@@ -312,7 +397,8 @@
       "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-01-30",
@@ -323,7 +409,8 @@
       "type": "concert",
       "tags": "noise rock, noise",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows"
+      "url": "https://www.mtc-cologne.de/live-shows",
+      "scene": "both"
     },
     {
       "date": "2027-01-30",
@@ -333,7 +420,8 @@
       "city": "Köln",
       "tags": "dark wave, minimal wave, wave, gothic",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-02",
@@ -343,7 +431,8 @@
       "city": "Köln",
       "tags": "post-punk, new wave, wave, goth",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-03",
@@ -353,7 +442,19 @@
       "city": "Köln",
       "tags": "post-punk, darkwave, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "postpunk, darkwave, goth",
+      "source": "Kult41",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-12",
@@ -364,7 +465,8 @@
       "tags": "festival, post-punk, darkwave, coldwave",
       "source": "grauzonefestival.nl",
       "url": "https://www.grauzonefestival.nl/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-14",
@@ -375,7 +477,8 @@
       "tags": "postpunk, wave, Ref: and the banshees",
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-16",
@@ -385,7 +488,8 @@
       "city": "Köln",
       "tags": "post punk, art punk",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-17",
@@ -396,7 +500,8 @@
       "type": "festival",
       "tags": "post-punk, darkwave, new wave, wave, synth-pop",
       "source": "clubbahnhofehrenfeld.de",
-      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056"
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-17",
@@ -407,7 +512,8 @@
       "tags": "Ref: warhaus",
       "source": "livemusichall.de",
       "url": "https://www.livemusichall.de/event-details/warhaus-2",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-18",
@@ -415,9 +521,10 @@
       "title": "Glut [Wien] / Artemis Jade [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
-      "tags": "post-punk, experimental",
+      "tags": "post-punk, experimental, psychedelic, doom",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2027-02-19",
@@ -428,7 +535,8 @@
       "tags": "post-punk, darkwave, goth",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/darkways-cult-noir",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-19",
@@ -438,7 +546,8 @@
       "city": "Köln",
       "tags": "post-punk, ndw",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-20",
@@ -448,7 +557,8 @@
       "city": "Köln",
       "tags": "post-punk, postpunk, industrial",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-21",
@@ -458,7 +568,8 @@
       "city": "Köln",
       "tags": "post-punk, synth-pop",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-27",
@@ -469,7 +580,8 @@
       "tags": "post-punk, darkwave, coldwave, new wave, wave",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/this-eternal-decay-silent-runners",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-02",
@@ -479,7 +591,8 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-12",
@@ -490,7 +603,8 @@
       "tags": "festival, ebm, dark electro, wave",
       "source": "eonly-festival.de",
       "url": "https://www.eonly-festival.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-13",
@@ -500,7 +614,8 @@
       "city": "Köln",
       "tags": "shoegaze, dreampop",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2027-03-18",
@@ -510,7 +625,8 @@
       "city": "Köln",
       "tags": "synthwave",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-20",
@@ -520,7 +636,8 @@
       "city": "Köln",
       "tags": "post-punk, goth",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-20",
@@ -531,7 +648,19 @@
       "tags": "festival, ebm, industrial, dark electro",
       "source": "etropolis-festival.de",
       "url": "https://www.etropolis-festival.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-03-22",
+      "time": "19:00",
+      "title": "SLIFT Mo 22.03.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "space-rock, Ref: slift",
+      "source": "gebaeude9.de",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-03-25",
@@ -541,7 +670,8 @@
       "city": "Köln",
       "tags": "post-rock",
       "source": "gebaeude9.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2027-03-25",
@@ -551,7 +681,19 @@
       "city": "Köln",
       "tags": "post rock",
       "source": "rhine.askapunk.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "both"
+    },
+    {
+      "date": "2027-03-27",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Mastodon // 27.03.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "sludge, sludge metal",
+      "source": "carlswerk-victoria.com",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-03-27",
@@ -562,7 +704,8 @@
       "type": "concert",
       "tags": "new wave, wave",
       "source": "clubbahnhofehrenfeld.de",
-      "url": "https://www.clubbahnhofehrenfeld.de/events/12120/27-03-2027-bexblu-and-paul-stephan-5095435-2"
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12120/27-03-2027-bexblu-and-paul-stephan-5095435-2",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-27",
@@ -573,7 +716,19 @@
       "tags": "festival, gothic, ebm, industrial",
       "source": "tixforgigs.com",
       "url": "https://www.tixforgigs.com/de-DE/Event/75462/dark-east-festival-2027-the-forest-awakens-east-club-bischofswerda",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-01",
+      "time": "19:00",
+      "title": "Gothic Tumult",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, darkwave, new wave, wave",
+      "source": "Kult41",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-10",
@@ -583,7 +738,8 @@
       "city": "Köln",
       "tags": "dream pop",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-14",
@@ -591,10 +747,11 @@
       "title": "NOUVELLE VAGUE",
       "venue": "Live Music Hall",
       "city": "Köln",
-      "tags": "new wave",
+      "tags": "new wave, wave",
       "source": "livemusichall.de",
       "url": "https://www.livemusichall.de/event-details/nouvelle-vague",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-14",
@@ -605,7 +762,19 @@
       "type": "concert",
       "tags": "post-punk, shoegaze",
       "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/live-shows"
+      "url": "https://www.mtc-cologne.de/live-shows",
+      "scene": "both"
+    },
+    {
+      "date": "2027-04-17",
+      "time": "--:--",
+      "title": "Carlswerk Victoria // Moonspell // 17.04.2027",
+      "venue": "Carlswerk Victoria",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "carlswerk-victoria.com",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-17",
@@ -616,7 +785,8 @@
       "tags": "ebm, industrial",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-04-27",
@@ -626,7 +796,19 @@
       "city": "Köln",
       "tags": "goth, ebm",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-05-12",
+      "time": "--:--",
+      "title": "Club Volta // 1000mods // 12.05.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "stoner rock, 70s rock, psychedelic, stoner, Ref: 1000mods",
+      "source": "carlswerk-victoria.com",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-05-14",
@@ -637,7 +819,8 @@
       "tags": "festival, gothic, darkwave, ebm, post-punk",
       "source": "wave-gotik-treffen.de",
       "url": "https://www.wave-gotik-treffen.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-05-15",
@@ -648,7 +831,30 @@
       "tags": "post-punk, darkwave, synthpop",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/nite-hinfort",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-05-17",
+      "time": "11:00",
+      "title": "Club Volta // Dragged Into Sunlight / Mizmor / This Gift Is A Curse // 17.05.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "tags": "doom metal, doom",
+      "source": "carlswerk-victoria.com",
+      "type": "concert",
+      "scene": "psych"
+    },
+    {
+      "date": "2027-05-18",
+      "time": "19:00",
+      "title": "WINDHAND Di. 18.05.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "tags": "fuzz, doom, Ref: windhand",
+      "source": "gebaeude9.de",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-05-22",
@@ -658,7 +864,19 @@
       "city": "Köln",
       "tags": "post-punk, dark wave, wave, synth-pop, industrial",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "19:00",
+      "title": "JOSEPH BOYS + ILLEGALE FARBEN",
+      "venue": "Kult41",
+      "city": "Bonn",
+      "tags": "post-punk, ndw",
+      "source": "Kult41",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-07-01",
@@ -668,7 +886,8 @@
       "city": "Köln",
       "tags": "postpunk",
       "source": "gebaeude9.de",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-07-24",
@@ -679,7 +898,8 @@
       "tags": "festival, gothic, ebm, darkwave",
       "source": "amphi-festival.de",
       "url": "https://www.amphi-festival.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-08-07",
@@ -690,7 +910,8 @@
       "tags": "festival, gothic, darkwave, ebm",
       "source": "meraluna.de",
       "url": "https://www.meraluna.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-08-12",
@@ -701,7 +922,8 @@
       "tags": "festival, gothic, dark folk, darkwave",
       "source": "stella-nomine-festival.com",
       "url": "https://www.stella-nomine-festival.com/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     },
     {
       "date": "2027-08-17",
@@ -711,7 +933,8 @@
       "city": "Köln",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-09-25",
@@ -722,7 +945,20 @@
       "tags": "gothic",
       "source": "livemusichall.de",
       "url": "https://www.livemusichall.de/event-details/the-mission-1",
-      "type": "concert"
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-11-13",
+      "time": "--:--",
+      "title": "Conic Rose",
+      "venue": "Club Bahnhof Ehrenfeld",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "krautrock",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12076/13-11-2027-conic-rose-5055638-2",
+      "scene": "psych"
     },
     {
       "date": "2027-11-26",
@@ -733,7 +969,8 @@
       "tags": "festival, gothic, darkwave, ebm",
       "source": "plagenoire.de",
       "url": "https://www.plagenoire.de/",
-      "type": "festival"
+      "type": "festival",
+      "scene": "darkwave"
     }
   ]
 }
