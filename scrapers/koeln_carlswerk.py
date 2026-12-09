@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from common import (
     HEADERS,
     check_match,
+    classify_event_type,
     extract_time,
     is_valid_event_date,
     log,
@@ -42,7 +43,6 @@ def _collect_event_urls_from_sitemap():
 
 
 def _parse_event_meta(url, date_str):
-    # Social-Crawler-UA sorgt bei SSR-Meta-Cloud-Functions zuverlässig für volle OG-/Meta-Tags
     meta_headers = {
         **HEADERS,
         "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
@@ -66,10 +66,8 @@ def _parse_event_meta(url, date_str):
     page_title = " ".join(soup.title.get_text(" ", strip=True).split()) if soup.title else ""
 
     raw_title = og_title or page_title
-    # Seitensuffix wie " – Carlswerk Victoria" / " | Club Volta" abschneiden
     title = re.split(r"\s+[–\-|]\s+(?:Carlswerk|Club Volta)", raw_title, maxsplit=1, flags=re.I)[0].strip()
     if not title or "carlswerk victoria & club volta" in title.lower():
-        # Fallback: Slug aus der URL lesbar machen
         slug = url.rsplit("/", 1)[-1][11:]
         title = slug.replace("-", " ").title()
 
@@ -77,13 +75,14 @@ def _parse_event_meta(url, date_str):
         return None
 
     full_meta = "\n".join(part for part in (title, page_title, og_desc, meta_desc) if part)
-    matched, hits = check_match(full_meta)
+    matched, hits = check_match(full_meta, title=title)
     if not matched:
         return None
 
     venue = "Club Volta" if "club volta" in full_meta.lower() else "Carlswerk Victoria"
     time_str = extract_time(full_meta)
     tags_str = ", ".join(dict.fromkeys(hits))[:120]
+    ev_type = classify_event_type(title, text=full_meta, tags=hits, source="carlswerk-victoria.com")
 
     return {
         "date": date_str,
@@ -91,8 +90,10 @@ def _parse_event_meta(url, date_str):
         "title": title[:160],
         "venue": venue,
         "city": "Köln",
+        "type": ev_type,
         "tags": tags_str,
         "source": "carlswerk-victoria.com",
+        "url": url,
     }
 
 
