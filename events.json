@@ -1,6 +1,16 @@
 {
-  "updated_at": "09.12.2026, 07:24 Uhr",
+  "updated_at": "09.12.2026, 09:15 Uhr",
   "events": [
+    {
+      "date": "2026-12-11",
+      "time": "19:00",
+      "title": "Cubbie",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "experimental",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
+    },
     {
       "date": "2026-12-12",
       "time": "--:--",
@@ -381,6 +391,16 @@
       "city": "Bonn",
       "tags": "post-punk, darkwave, new wave, goth",
       "source": "Kult41"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
+      "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
+      "venue": "MTC",
+      "city": "Köln",
+      "tags": "post-punk, shoegaze",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/live-shows"
     },
     {
       "date": "2027-04-17",
