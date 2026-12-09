@@ -44,7 +44,7 @@ def _find_widget_frame(page, selector):
     return page.main_frame
 
 
-def _wait_for_selector_any_frame(page, selector, retries=20):
+def _wait_for_selector_any_frame(page, selector, retries=15):
     for _ in range(retries):
         for frame in page.frames:
             try:
@@ -52,7 +52,7 @@ def _wait_for_selector_any_frame(page, selector, retries=20):
                     return True
             except Exception:
                 continue
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(300)
     return False
 
 
@@ -62,8 +62,8 @@ def _dismiss_cookies(page):
             try:
                 cbtn = frame.get_by_role("button", name=re.compile(label, re.I))
                 if cbtn.count() > 0 and cbtn.first.is_visible():
-                    cbtn.first.click(timeout=1500)
-                    page.wait_for_timeout(200)
+                    cbtn.first.click(timeout=1000)
+                    page.wait_for_timeout(150)
             except Exception:
                 pass
 
@@ -130,9 +130,9 @@ def _build_tags_str(hits, title, desc, start_time, ends_late, force_party=False)
 
 
 def _scrape_live_on_page(page):
-    """Lädt und parst live-shows auf der bestehenden Playwright-Page."""
+    """Lädt und parst live-shows – klickt NUR relevante zukünftige Kacheln auf."""
     try:
-        page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=20000)
+        page.goto(LIVE_URL, wait_until="domcontentloaded", timeout=15000)
     except Exception as nav_err:
         log(f"  [MTC Live] Navigation-Hinweis: {nav_err}")
 
@@ -144,27 +144,56 @@ def _scrape_live_on_page(page):
     target_frame = _find_widget_frame(page, ".calendar-list-event__header")
 
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(300)
 
+    # 1. Erst alle geschlossenen Kacheln blitzschnell per BeautifulSoup vorfiltern
+    initial_soup = BeautifulSoup(target_frame.content(), "html.parser")
+    initial_headers = initial_soup.select(".calendar-list-event__header")
+    log(f"  [MTC Live] {len(initial_headers)} Event-Kacheln gefunden.")
+
+    indices_to_open = []
+    for idx, hdr in enumerate(initial_headers):
+        cls = " ".join(hdr.get("class") or [])
+        if "calendar-list-event__header--open" in cls:
+            continue
+
+        name_el = hdr.select_one(".calendar-list-event__name")
+        day_el = hdr.select_one(".calendar-list-event__date__day")
+        month_el = hdr.select_one(".calendar-list-event__date__month")
+        short_el = hdr.select_one(".calendar-list-event__short-description")
+
+        title = " ".join(name_el.get_text(" ", strip=True).split()) if name_el else ""
+        day_raw = day_el.get_text(strip=True) if day_el else ""
+        month_raw = month_el.get_text(strip=True) if month_el else ""
+        short_desc = " ".join(short_el.get_text(" ", strip=True).split()) if short_el else ""
+
+        if not title or not day_raw or not month_raw:
+            continue
+
+        preview_low = f"{title} {short_desc}".lower()
+        if any(w in preview_low for w in ("abgesagt", "fällt aus", "cancelled", "verlegt")):
+            continue
+        if any(b in preview_low for b in STRICT_BLACKLIST):
+            continue
+
+        # Vergangene Termine sofort überspringen, ohne im Browser zu klicken!
+        if not is_valid_event_date(_resolve_date(day_raw, month_raw, f"{title}\n{short_desc}")):
+            continue
+
+        indices_to_open.append(idx)
+
+    # 2. Nur noch die gültigen Zukunftstermine im Browser öffnen (mit kurzem Timeout)
     headers = target_frame.locator(".calendar-list-event__header")
-    total = headers.count()
-    log(f"  [MTC Live] {total} Event-Kacheln gefunden.")
-
-    for idx in range(total):
-        hdr = headers.nth(idx)
+    for idx in indices_to_open:
         try:
-            cls = hdr.get_attribute("class") or ""
-            if "calendar-list-event__header--open" in cls:
-                continue
-            preview = hdr.inner_text().lower()
-            if any(b in preview for b in STRICT_BLACKLIST):
-                continue
-            hdr.click(force=True, timeout=1500)
-            page.wait_for_timeout(40)
+            headers.nth(idx).click(force=True, timeout=400)
+            page.wait_for_timeout(20)
         except Exception:
             continue
 
-    page.wait_for_timeout(150)
+    if indices_to_open:
+        page.wait_for_timeout(120)
+
     soup = BeautifulSoup(target_frame.content(), "html.parser")
     found = []
 
@@ -200,9 +229,12 @@ def _scrape_live_on_page(page):
             continue
 
         start_time, ends_late = _parse_time_range(time_raw)
-        matched, hits = check_match(f"{title}\n{full_desc}")
+        matched, hits = check_match(f"{title}\n{full_desc}", title=title)
         if not matched:
             continue
+
+        tags_str = _build_tags_str(hits, title, full_desc, start_time, ends_late, force_party=False)
+        ev_type = "party" if "party" in tags_str.lower() else "concert"
 
         found.append({
             "date": date_str,
@@ -210,7 +242,8 @@ def _scrape_live_on_page(page):
             "title": title[:160],
             "venue": "MTC",
             "city": "Köln",
-            "tags": _build_tags_str(hits, title, full_desc, start_time, ends_late, force_party=False),
+            "type": ev_type,
+            "tags": tags_str,
             "source": "mtc-cologne.de",
             "url": LIVE_URL,
         })
@@ -221,7 +254,7 @@ def _scrape_live_on_page(page):
 def _scrape_party_on_page(page):
     """Lädt /about und parst die Board-Kacheln direkt aus der Übersicht ohne Klicken."""
     try:
-        page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=20000)
+        page.goto(PARTY_URL, wait_until="domcontentloaded", timeout=15000)
     except Exception as nav_err:
         log(f"  [MTC Party] Navigation-Hinweis: {nav_err}")
 
@@ -233,7 +266,7 @@ def _scrape_party_on_page(page):
     target_frame = _find_widget_frame(page, ".calendar-board-event__container")
 
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(300)
 
     soup = BeautifulSoup(target_frame.content(), "html.parser")
     cards = soup.select(".calendar-board-event__container")
@@ -258,16 +291,17 @@ def _scrape_party_on_page(page):
         if any(bad in preview_blob.lower() for bad in STRICT_BLACKLIST):
             continue
 
-        matched, hits = check_match(preview_blob)
-        if not matched:
-            continue
-
+        # Erst Datum prüfen, bevor teure Bandcamp-Lookups laufen!
         date_str = ""
         m_en = _EN_ORDINAL_DATE_RE.search(time_raw) or _EN_ORDINAL_DATE_RE.search(short_desc)
         if m_en:
             date_str = _resolve_date(m_en.group(1), m_en.group(2), preview_blob)
 
         if not is_valid_event_date(date_str):
+            continue
+
+        matched, hits = check_match(preview_blob, title=title)
+        if not matched:
             continue
 
         start_time, ends_late = _parse_time_range(time_raw)
@@ -277,6 +311,7 @@ def _scrape_party_on_page(page):
             "title": title[:160],
             "venue": "MTC",
             "city": "Köln",
+            "type": "party",
             "tags": _build_tags_str(hits, title, short_desc, start_time, ends_late, force_party=True),
             "source": "mtc-cologne.de",
             "url": PARTY_URL,
@@ -298,7 +333,7 @@ def scrape():
                 viewport={"width": 1280, "height": 2000},
             )
             page = context.new_page()
-            page.set_default_timeout(15000)
+            page.set_default_timeout(12000)
 
             items.extend(_scrape_live_on_page(page))
             items.extend(_scrape_party_on_page(page))
