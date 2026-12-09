@@ -1,5 +1,24 @@
 from common import log, save_events_json
-from scrapers import bonn_kult41, bonn_namenlos, bonn_rpz, bonn_alte_vhs, bonn_bla, bonn_darkparty, konzertsuche, koeln_blueshell, koeln_em_druegge_pitter, koeln_carlswerk, koeln_gebaeude9, koeln_asimmetric, koeln_sonicballroom, rhine_askapunk, koeln_tsunami_club
+from scrapers import (
+    bonn_kult41,
+    bonn_namenlos,
+    bonn_rpz,
+    bonn_alte_vhs,
+    bonn_bla,
+    bonn_darkparty,
+    konzertsuche,
+    koeln_blueshell,
+    koeln_em_druegge_pitter,
+    koeln_carlswerk,
+    koeln_gebaeude9,
+    koeln_asimmetric,
+    koeln_sonicballroom,
+    rhine_askapunk,
+    koeln_tsunami_club,
+)
+
+# Für den isolierten Blue-Shell-Test auf True lassen – danach wieder auf False setzen!
+ONLY_BLUESHELL = True
 
 SCRAPERS = [
     bonn_kult41.scrape,
@@ -21,8 +40,10 @@ SCRAPERS = [
 
 
 def main():
+    active_scrapers = [koeln_blueshell.scrape] if ONLY_BLUESHELL else SCRAPERS
+
     all_events = []
-    for scrape_fn in SCRAPERS:
+    for scrape_fn in active_scrapers:
         all_events.extend(scrape_fn())
 
     if not all_events:
