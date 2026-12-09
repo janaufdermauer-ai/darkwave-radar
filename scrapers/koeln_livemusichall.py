@@ -11,8 +11,6 @@ from common import (
     extract_time,
     is_valid_event_date,
     log,
-    lookup_artist_genres,
-    match_bands_in_title,
 )
 
 URL = "https://www.livemusichall.de/veranstaltungen"
@@ -37,7 +35,6 @@ _WIX_DATE_RE = re.compile(
     re.I,
 )
 _PARTY_KEYWORDS = ("party", "dj", "clubnacht", "dance", "disco", "aftershow")
-_SCENE_EVENTS = ("gothic tumult", "a night like this", "dark night awake", "spleen", "just like heaven")
 _RELOCATED_MARKERS = (
     "verlegt in",
     "im helios37",
@@ -238,19 +235,7 @@ def scrape():
         if not is_valid_event_date(date_str):
             continue
 
-        # 1. Direkt im Titel/Text & Whitelist prüfen
         matched, hits = check_match(blob, title=title)
-        if not matched:
-            hits = match_bands_in_title(title)
-            hits.extend(ev for ev in _SCENE_EVENTS if ev in low_blob)
-            matched = bool(hits)
-
-        # 2. Falls noch kein Treffer: Bandcamp/Wikidata-Genres aus Cache oder einmalig abrufen
-        if not matched:
-            ext_genres = lookup_artist_genres(title)
-            if ext_genres:
-                matched, hits = check_match(f"{title}\n{', '.join(ext_genres)}", title=title)
-
         if not matched:
             continue
 
