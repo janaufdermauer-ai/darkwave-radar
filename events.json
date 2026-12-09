@@ -1,6 +1,16 @@
 {
-  "updated_at": "09.12.2026, 10:49 Uhr",
+  "updated_at": "09.12.2026, 11:11 Uhr",
   "events": [
+    {
+      "date": "2027-02-12",
+      "time": "12:00",
+      "title": "Grauzone Festival (12.–14.02.2027)",
+      "venue": "Paard & Innenstadt",
+      "city": "Den Haag",
+      "tags": "festival, post-punk, darkwave, coldwave",
+      "source": "grauzonefestival.nl",
+      "url": "https://www.grauzonefestival.nl/"
+    },
     {
       "date": "2027-03-20",
       "time": "12:00",
@@ -22,6 +32,16 @@
       "url": "https://www.amphi-festival.de/"
     },
     {
+      "date": "2027-08-07",
+      "time": "12:00",
+      "title": "M'era Luna (07.–08.08.2027)",
+      "venue": "Flugplatz",
+      "city": "Hildesheim",
+      "tags": "festival, gothic, darkwave, ebm",
+      "source": "meraluna.de",
+      "url": "https://www.meraluna.de/"
+    },
+    {
       "date": "2027-08-12",
       "time": "12:00",
       "title": "Stella Nomine Festival (12.–14.08.2027)",
@@ -30,6 +50,16 @@
       "tags": "festival, gothic, dark folk, darkwave",
       "source": "stella-nomine-festival.com",
       "url": "https://www.stella-nomine-festival.com/"
+    },
+    {
+      "date": "2027-11-26",
+      "time": "12:00",
+      "title": "Plage Noire (26.–27.11.2027)",
+      "venue": "Weissenhäuser Strand",
+      "city": "Wangels",
+      "tags": "festival, gothic, darkwave, ebm",
+      "source": "plagenoire.de",
+      "url": "https://www.plagenoire.de/"
     }
   ]
 }
