@@ -1,5 +1,5 @@
 {
-  "updated_at": "09.12.2026, 17:41 Uhr",
+  "updated_at": "09.12.2026, 21:30 Uhr",
   "events": [
     {
       "date": "2026-12-11",
@@ -19,9 +19,10 @@
       "title": "Carlswerk Victoria // Green Lung // 12.12.2026",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "goth, gothic, stoner metal, stoner, doom, Ref: green lung",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2026-12-12-green-lung",
       "scene": "both"
     },
     {
@@ -43,6 +44,7 @@
       "city": "Bonn",
       "tags": "post-punk",
       "source": "Kult41",
+      "url": "https://kult41.de/events/the-moobies-keine-faxxen",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -52,9 +54,10 @@
       "title": "Tanz den Gummitwist",
       "venue": "Asimmetric Bar",
       "city": "Köln",
+      "type": "party",
       "tags": "new wave, ndw, wave",
       "source": "asimmetric.de",
-      "type": "party",
+      "url": "https://asimmetric.de/#:~:text=Tanz%20den%20Gummitwist",
       "scene": "darkwave"
     },
     {
@@ -63,9 +66,10 @@
       "title": "Just Like Heaven",
       "venue": "Namenlos",
       "city": "Bonn",
+      "type": "concert",
       "tags": "postpunk, wave, goth, gothic",
       "source": "Qrush",
-      "type": "concert",
+      "url": "https://qrushapp.de/eventfinder/bonn/events/just-like-heaven-121226",
       "scene": "darkwave"
     },
     {
@@ -97,9 +101,10 @@
       "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "noise rock",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte#:~:text=Arabrot",
       "scene": "darkwave"
     },
     {
@@ -108,9 +113,10 @@
       "title": "3 Stündchen Da Da Dance",
       "venue": "Tsunami Club",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, avantgarde, ndw, nndw",
       "source": "tsunami-club.de",
-      "type": "concert",
+      "url": "https://tsunami-club.de/3-stuendchen-pop/261216/",
       "scene": "darkwave"
     },
     {
@@ -119,9 +125,10 @@
       "title": "DEVOTIONAL Depeche Mode Special",
       "venue": "Namenlos",
       "city": "Bonn",
+      "type": "party",
       "tags": "dark wave, new wave, wave, ebm",
       "source": "Qrush",
-      "type": "party",
+      "url": "https://qrushapp.de/eventfinder/bonn/events/devotional-depeche-mode-special-191226",
       "scene": "darkwave"
     },
     {
@@ -142,9 +149,10 @@
       "title": "Myrtus Sessio 2 mit N+Baltzer & Karla Jacobe",
       "venue": "Asimmetric Bar",
       "city": "Köln",
+      "type": "concert",
       "tags": "experimental, drone, noise",
       "source": "asimmetric.de",
-      "type": "concert",
+      "url": "https://asimmetric.de/#:~:text=Myrtus%20Sessio%202%20mit%20N%2BBaltzer%20%26%20Karla%20Jacobe",
       "scene": "darkwave"
     },
     {
@@ -165,9 +173,10 @@
       "title": "Plusminty",
       "venue": "Asimmetric Bar",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, no wave, wave",
       "source": "asimmetric.de",
-      "type": "concert",
+      "url": "https://asimmetric.de/#:~:text=Plusminty",
       "scene": "darkwave"
     },
     {
@@ -178,6 +187,7 @@
       "city": "Bonn",
       "tags": "postpunk, dark wave, wave, goth",
       "source": "Kult41",
+      "url": "https://kult41.de/events/gothic-tumult-21",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -199,9 +209,10 @@
       "title": "Korte Am Nil [Köln] / Octo [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post punk",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Korte%20Am%20Nil",
       "scene": "darkwave"
     },
     {
@@ -234,9 +245,10 @@
       "title": "Carlswerk Victoria // Black Veil Brides // 20.01.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-01-20-black-veil-brides",
       "scene": "darkwave"
     },
     {
@@ -257,9 +269,10 @@
       "title": "SMILE + DIE ANSTALT + SILK Sa. 23.01.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 22 � + Geb�hre",
       "venue": "Gebäude 9",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, minimal synth, synth-punk, ebm",
       "source": "gebaeude9.de",
-      "type": "concert",
+      "url": "https://www.gebaeude9.de/smile-1-27.html",
       "scene": "darkwave"
     },
     {
@@ -268,9 +281,10 @@
       "title": "The Travis Bickle Experience [Köln] / The Crambones [Mainz]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "psychedelic, fuzz",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=The%20Travis%20Bickle%20Experience",
       "scene": "psych"
     },
     {
@@ -303,9 +317,10 @@
       "title": "Carlswerk Victoria // Anne Clark & Band // 27.01.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-01-27-anne-clark",
       "scene": "darkwave"
     },
     {
@@ -314,9 +329,10 @@
       "title": "Whippets [Wisconsin] / Brave Men Run [Mönchengladbach/Neuss]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, experimental, deathrock",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Whippets",
       "scene": "darkwave"
     },
     {
@@ -337,9 +353,10 @@
       "title": "Kulk [Norwich] / Schleppe [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "noise-rock, sludge, stoner",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Kulk",
       "scene": "both"
     },
     {
@@ -348,9 +365,10 @@
       "title": "Club Volta // Fake Names // 29.01.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-01-29-fake-names",
       "scene": "darkwave"
     },
     {
@@ -359,9 +377,10 @@
       "title": "Club Volta // Dina Summer & Die Selektion // 30.01.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "festival",
       "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-01-30-die-selektion-dina-summer",
       "scene": "darkwave"
     },
     {
@@ -394,9 +413,10 @@
       "title": "Badtime [Antwerp] / Camy Huot [Rotterdam]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "festival",
       "tags": "dark wave, minimal wave, wave, gothic",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
       "scene": "darkwave"
     },
     {
@@ -405,9 +425,10 @@
       "title": "Federale [Portland] / Soma [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, new wave, wave, goth",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Federale",
       "scene": "darkwave"
     },
     {
@@ -416,9 +437,10 @@
       "title": "Carlswerk Victoria // She Wants Revenge // 03.02.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, darkwave, gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-02-03-she-wants-revenge",
       "scene": "darkwave"
     },
     {
@@ -429,6 +451,7 @@
       "city": "Bonn",
       "tags": "postpunk, darkwave, goth",
       "source": "Kult41",
+      "url": "https://kult41.de/events/gothic-tumult-22",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -462,9 +485,10 @@
       "title": "Dana [Columbus] / Toshiko Ödland [Bonn]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post punk, art punk",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dana",
       "scene": "darkwave"
     },
     {
@@ -497,9 +521,10 @@
       "title": "Glut [Wien] / Artemis Jade [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "festival",
       "tags": "post-punk, experimental, psychedelic, doom",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Glut",
       "scene": "both"
     },
     {
@@ -520,9 +545,10 @@
       "title": "Bärchen Und Die Milchbubis [Hannover] / MetzgerButcher [Bonn]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, ndw",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=B%C3%A4rchen%20Und%20Die%20Milchbubis",
       "scene": "darkwave"
     },
     {
@@ -531,9 +557,10 @@
       "title": "Tube Alloys [Los Angeles] / Manic Liberation [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, postpunk, industrial",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Tube%20Alloys",
       "scene": "darkwave"
     },
     {
@@ -542,9 +569,10 @@
       "title": "Club Volta // CHARLOTTE ADIGÉRY & BOLIS PUPUL // 21.02.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "festival",
       "tags": "post-punk, synth-pop",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-02-21-charlotte-adigery-bolis-pupul",
       "scene": "darkwave"
     },
     {
@@ -565,9 +593,10 @@
       "title": "Dramatist [Bremen] / Ziddaz [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
-      "type": "concert",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=8&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
       "scene": "darkwave"
     },
     {
@@ -588,9 +617,10 @@
       "title": "Carlswerk Victoria // Trentemøller // 13.03.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "shoegaze, dreampop",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-03-13-trentemller",
       "scene": "darkwave"
     },
     {
@@ -599,9 +629,10 @@
       "title": "Carlswerk Victoria // Carpenter Brut // 18.03.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "synthwave",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-03-18-carpenter-brut",
       "scene": "darkwave"
     },
     {
@@ -610,9 +641,10 @@
       "title": "Club Volta // End of Green // 20.03.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, goth",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-03-20-end-of-green",
       "scene": "darkwave"
     },
     {
@@ -633,9 +665,10 @@
       "title": "SLIFT Mo 22.03.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
       "venue": "Gebäude 9",
       "city": "Köln",
+      "type": "concert",
       "tags": "space-rock, Ref: slift",
       "source": "gebaeude9.de",
-      "type": "concert",
+      "url": "https://www.gebaeude9.de/slift-3-27.html",
       "scene": "psych"
     },
     {
@@ -644,9 +677,10 @@
       "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
       "venue": "Gebäude 9",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-rock",
       "source": "gebaeude9.de",
-      "type": "concert",
+      "url": "https://www.gebaeude9.de/emma-ruth-rundle-3-27.html",
       "scene": "darkwave"
     },
     {
@@ -666,9 +700,10 @@
       "title": "Carlswerk Victoria // Mastodon // 27.03.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "sludge, sludge metal",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-03-27-mastodon",
       "scene": "psych"
     },
     {
@@ -703,6 +738,7 @@
       "city": "Bonn",
       "tags": "post-punk, darkwave, new wave, wave",
       "source": "Kult41",
+      "url": "https://kult41.de/events/gothic-tumult-23",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -712,9 +748,10 @@
       "title": "Club Volta // Flower Face // 10.04.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "concert",
       "tags": "dream pop",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-04-10-flower-face",
       "scene": "darkwave"
     },
     {
@@ -747,9 +784,10 @@
       "title": "Carlswerk Victoria // Moonspell // 17.04.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "concert",
       "tags": "gothic",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-04-17-moonspell",
       "scene": "darkwave"
     },
     {
@@ -770,9 +808,10 @@
       "title": "Club Volta // A Split-Second, Best of Dirk Ivens, The Invincible Spirit // 27.03.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "festival",
       "tags": "goth, ebm",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-04-27-a-split-second-best-of-dirk-ivens-the-invincible-spirit",
       "scene": "darkwave"
     },
     {
@@ -781,9 +820,10 @@
       "title": "Club Volta // 1000mods // 12.05.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "festival",
       "tags": "stoner rock, 70s rock, psychedelic, stoner, Ref: 1000mods",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-05-12-1000mods",
       "scene": "psych"
     },
     {
@@ -816,9 +856,10 @@
       "title": "Club Volta // Dragged Into Sunlight / Mizmor / This Gift Is A Curse // 17.05.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "concert",
       "tags": "doom metal, doom",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-05-17-dragged-into-sunlight-mizmor-this-gift-is-a-curse",
       "scene": "psych"
     },
     {
@@ -827,9 +868,10 @@
       "title": "WINDHAND Di. 18.05.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
       "venue": "Gebäude 9",
       "city": "Köln",
+      "type": "concert",
       "tags": "fuzz, doom, Ref: windhand",
       "source": "gebaeude9.de",
-      "type": "concert",
+      "url": "https://www.gebaeude9.de/windhand-5-27.html",
       "scene": "psych"
     },
     {
@@ -838,9 +880,10 @@
       "title": "Club Volta // Echoes of Rebellion 2027 // 22.05.2027",
       "venue": "Club Volta",
       "city": "Köln",
+      "type": "concert",
       "tags": "post-punk, dark wave, wave, synth-pop, industrial",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-05-22-echoes-of-rebellion-2027",
       "scene": "darkwave"
     },
     {
@@ -851,6 +894,7 @@
       "city": "Bonn",
       "tags": "post-punk, ndw",
       "source": "Kult41",
+      "url": "https://kult41.de/events/joseph-boys-illegale-farben",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -860,9 +904,10 @@
       "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
       "venue": "Gebäude 9",
       "city": "Köln",
+      "type": "concert",
       "tags": "postpunk",
       "source": "gebaeude9.de",
-      "type": "concert",
+      "url": "https://www.gebaeude9.de/traitrs-7-27.html",
       "scene": "darkwave"
     },
     {
@@ -907,9 +952,10 @@
       "title": "Carlswerk Victoria // The Cult // 17.08.2027",
       "venue": "Carlswerk Victoria",
       "city": "Köln",
+      "type": "festival",
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
-      "type": "concert",
+      "url": "https://carlswerk-victoria.com/event/2027-08-17-the-cult",
       "scene": "darkwave"
     },
     {
