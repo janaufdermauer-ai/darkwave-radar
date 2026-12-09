@@ -1,13 +1,14 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 import re
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from bs4 import BeautifulSoup
 import requests
 from common import (
     HEADERS,
     NOW,
     check_match,
+    classify_event_type,
     extract_date,
     extract_time,
     fetch_soup,
@@ -126,7 +127,7 @@ def _collect_pagination_urls(soup, base_url):
     return pages[:MAX_PAGES_PER_SECTION]
 
 
-def _parse_sonic_soup(soup):
+def _parse_sonic_soup(soup, page_url):
     events = []
     seen = set()
 
@@ -181,7 +182,7 @@ def _parse_sonic_soup(soup):
             continue
 
         block_text = "\n".join(lines)
-        matched, hits = check_match(block_text)
+        matched, hits = check_match(block_text, title=title)
         if not matched:
             continue
 
@@ -195,14 +196,22 @@ def _parse_sonic_soup(soup):
         seen.add(key)
 
         time_str = _extract_sonic_time(block_text)
+        ev_type = "party" if "/parties" in page_url else classify_event_type(
+            title, text=block_text, tags=filtered_hits, source="sonic-ballroom.de"
+        )
+        anchor_text = title.split("[")[0].split("/")[0].strip() or title
+        event_url = f"{page_url}#:~:text={quote(anchor_text[:70])}"
+
         events.append({
             "date": date,
             "time": time_str,
             "title": title,
             "venue": "Sonic Ballroom",
             "city": "Köln",
+            "type": ev_type,
             "tags": ", ".join(filtered_hits[:4]),
             "source": "sonic-ballroom.de",
+            "url": event_url,
         })
 
     return events
@@ -213,9 +222,9 @@ def _fetch_page(session, url):
         r = session.get(url, headers=HEADERS, timeout=10)
         r.raise_for_status()
         r.encoding = "utf-8"
-        return BeautifulSoup(r.text, "html.parser")
+        return url, BeautifulSoup(r.text, "html.parser")
     except Exception:
-        return fetch_soup(url, timeout=10)
+        return url, fetch_soup(url, timeout=10)
 
 
 def scrape():
@@ -226,7 +235,7 @@ def scrape():
     with requests.Session() as session:
         page_urls = []
         for base in BASE_URLS:
-            first_soup = _fetch_page(session, base)
+            _, first_soup = _fetch_page(session, base)
             if not first_soup:
                 continue
             for p_url in _collect_pagination_urls(first_soup, base):
@@ -239,10 +248,10 @@ def scrape():
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             futures = [executor.submit(_fetch_page, session, u) for u in page_urls]
             for fut in as_completed(futures):
-                soup = fut.result()
+                page_url, soup = fut.result()
                 if not soup:
                     continue
-                for item in _parse_sonic_soup(soup):
+                for item in _parse_sonic_soup(soup, page_url):
                     key = (item["date"], item["title"].lower())
                     if key not in seen:
                         seen.add(key)
