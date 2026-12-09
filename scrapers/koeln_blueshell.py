@@ -43,6 +43,21 @@ _WIX_DATE_RE = re.compile(
 _PREVIEW_LINE_RE = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(.+)$")
 _SLUG_DATE_RE = re.compile(r"-(\d{1,2})-([a-zäöüß]+)(?:-(\d{4}))?$", re.I)
 
+_PARTY_KEYWORDS = (
+    "party",
+    "dj",
+    "clubnacht",
+    "dance",
+    "disco",
+    "aftershow",
+    "kaleidoscope",
+    "kaleidøscope",
+    "sweet dreams",
+    "ready to start",
+    "90s love",
+    "teenage dirtbag",
+)
+
 _SESSION = requests.Session()
 _SESSION.headers.update(HEADERS)
 
@@ -97,7 +112,6 @@ def _fetch_full_rendered_html(attempts=2):
 
                 # Bis zu 20x auf "Mehr laden" klicken
                 for step in range(1, 21):
-                    # Nach unten scrollen, damit Wix Lazy-Widgets mountet
                     page.evaluate("window.scrollBy(0, 1200)")
                     page.wait_for_timeout(500)
 
@@ -124,7 +138,6 @@ def _fetch_full_rendered_html(attempts=2):
                         break
 
                 html_content = target_frame.content()
-                # Vorschau steht meist im Hauptdokument, falls Widget im iFrame liegt
                 if target_frame != page.main_frame:
                     html_content += "\n" + page.main_frame.content()
 
@@ -137,6 +150,39 @@ def _fetch_full_rendered_html(attempts=2):
                 time.sleep(3)
 
     raise RuntimeError(f"Playwright-Timeout/-Fehler: {last_err}")
+
+
+def _build_tags_str(hits, title, desc, time_str, raw_date=""):
+    """Baut den Tag-String auf und ergänzt 'party' über Keywords, Startzeit oder Endzeit in der Nacht."""
+    tags_list = list(dict.fromkeys(hits))
+
+    start_hour = -1
+    if time_str and ":" in time_str:
+        try:
+            start_hour = int(time_str.split(":", 1)[0])
+        except ValueError:
+            start_hour = -1
+
+    # Prüft Endzeit aus z. B. "11. Dez. 2026, 19:00 – 12. Dez. 2026, 03:00"
+    ends_late = False
+    all_times = re.findall(r"\b(\d{1,2}):\d{2}\b", raw_date)
+    if len(all_times) >= 2:
+        try:
+            end_hour = int(all_times[-1])
+            ends_late = 0 <= end_hour <= 6
+        except ValueError:
+            ends_late = False
+
+    blob_lower = f"{title} {desc}".lower()
+    is_party = (
+        (start_hour >= 22 or 0 <= start_hour <= 4)
+        or ends_late
+        or any(w in blob_lower for w in _PARTY_KEYWORDS)
+    )
+    if is_party and "party" not in [t.lower() for t in tags_list]:
+        tags_list.append("party")
+
+    return ", ".join(tags_list)[:120]
 
 
 def _parse_wix_date_parts(raw_text, fallback_year=2026):
@@ -194,7 +240,6 @@ def _parse_wix_event_list(soup):
             continue
 
         matched, hits = check_match(f"{title}\n{desc}")
-        log(f"  [Blue Shell Item] {date_str} {time_str} | {title} | {desc} -> match={matched}")
         if not matched:
             continue
 
@@ -204,7 +249,7 @@ def _parse_wix_event_list(soup):
             "title": title[:160],
             "venue": "Blue Shell",
             "city": "Köln",
-            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "tags": _build_tags_str(hits, title, desc, time_str, raw_date),
             "source": "blue-shell.de",
             "url": ev_url,
         })
@@ -257,7 +302,7 @@ def _parse_preview_list(soup):
             "title": title[:160],
             "venue": "Blue Shell",
             "city": "Köln",
-            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "tags": _build_tags_str(hits, title, "", "", ""),
             "source": "blue-shell.de",
             "url": URL,
         })
@@ -358,7 +403,7 @@ def _fallback_konzertsuche():
             "title": title[:160],
             "venue": "Blue Shell",
             "city": "Köln",
-            "tags": ", ".join(dict.fromkeys(hits))[:120],
+            "tags": _build_tags_str(hits, title, desc_text, time_str, info_text),
             "source": "konzertsuche.de",
             "url": k_url,
         })
