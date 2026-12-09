@@ -1,3 +1,4 @@
+import sys
 from common import log, save_events_json
 from scrapers import (
     bonn_kult41,
@@ -19,8 +20,9 @@ from scrapers import (
     koeln_mtc,
 )
 
-# Für den isolierten Blue-Shell-Test auf True lassen – danach wieder auf False setzen!
-ONLY_BLUESHELL = False
+# Leer lassen [] für ALLE Venues.
+# Für isolierte Tests Teilnamen eintragen, z. B. ["mtc"] oder ["blueshell", "livemusichall"]
+ONLY_VENUES = [mtc]
 
 SCRAPERS = [
     bonn_kult41.scrape,
@@ -43,8 +45,27 @@ SCRAPERS = [
 ]
 
 
+def _select_scrapers():
+    # Optionaler Start über Terminal: python run_all.py mtc blueshell
+    cli_filters = [arg.strip().lower() for arg in sys.argv[1:] if arg.strip()]
+    filters = cli_filters or [v.strip().lower() for v in ONLY_VENUES if v.strip()]
+
+    if not filters:
+        return SCRAPERS
+
+    selected = [
+        fn for fn in SCRAPERS
+        if any(f in fn.__module__.lower() for f in filters)
+    ]
+    log(f"Isolierter Testmodus aktiv ({', '.join(filters)}) -> {[fn.__module__ for fn in selected]}")
+    return selected
+
+
 def main():
-    active_scrapers = [koeln_blueshell.scrape] if ONLY_BLUESHELL else SCRAPERS
+    active_scrapers = _select_scrapers()
+    if not active_scrapers:
+        log("\nKein passender Scraper für den Filter gefunden – Abbruch.")
+        return
 
     all_events = []
     for scrape_fn in active_scrapers:
