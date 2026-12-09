@@ -123,11 +123,6 @@ _PARTY_KEYWORDS_RE = re.compile(
     re.I,
 )
 
-_CONCERT_KEYWORDS_RE = re.compile(
-    r"\b(?:live|tour|support|special\s+guest|einlass|vorgruppe)\b|\s\+\s",
-    re.I,
-)
-
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
     "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
@@ -318,20 +313,14 @@ def classify_event_type(title, text="", tags=None, source=""):
     if "festival" in low_all or "wave-gotik-treffen" in low_t:
         return "festival"
 
-    # 1. Explizite Party-/DJ-Signale im Titel (z. B. "Tanz den Gummitwist", "Depeche Mode Special")
-    if _PARTY_KEYWORDS_RE.search(low_t):
+    # Explizite Party-/DJ-/Tanz-/Special-Signale (im Titel oder den Event-Tags)
+    if _PARTY_KEYWORDS_RE.search(low_t) or any(
+        _PARTY_KEYWORDS_RE.search(str(tag)) for tag in tag_list
+    ):
         return "party"
 
-    # 2. Explizite Konzert-Signale im Titel oder Band-Whitelist
-    if _CONCERT_KEYWORDS_RE.search(low_t) or match_bands_in_title(t):
-        return "concert"
-
-    # 3. Bandcamp/Wikidata-Check: Findet sich ein echter Artist zum Titel?
-    if lookup_artist_genres(t):
-        return "concert"
-
-    # 4. Kein Artist auf Bandcamp/Wikidata gefunden -> Eventreihe / Party (z. B. "Just Like Heaven")
-    return "party"
+    # Standard ist 'concert', damit Konzerte ohne Bandcamp-Treffer nicht fälschlich zu Partys werden
+    return "concert"
 
 
 # ==============================================================================
