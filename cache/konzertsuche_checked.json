@@ -650,5 +650,17 @@
   "https://www.konzertsuche.de/konzert/erda-club-bahnhof-ehrenfeld-30-maerz": {
     "ts": 1796851965.1645496,
     "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kiefer-stadtgarten-koeln-19-maerz": {
+    "ts": 1796973874.5578873,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/betty-ford-boys-yuca-4-april": {
+    "ts": 1796973877.400164,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/saul-williams-club-bahnhof-ehrenfeld-4-april": {
+    "ts": 1796973880.0197353,
+    "event": null
   }
 }
