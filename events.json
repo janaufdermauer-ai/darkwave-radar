@@ -1,65 +1,6 @@
 {
-  "updated_at": "12.12.2026, 07:05 Uhr",
+  "updated_at": "13.12.2026, 07:36 Uhr",
   "events": [
-    {
-      "date": "2026-12-12",
-      "time": "18:00",
-      "title": "GREEN LUNG + HIGH ON FIRE",
-      "venue": "Club Volta",
-      "city": "Köln",
-      "tags": "stoner, doom, Ref: green lung, Ref: high on fire",
-      "source": "rhine.askapunk.de",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "19:00",
-      "title": "The Moobies + Keine Faxxen",
-      "venue": "Kult41",
-      "city": "Bonn",
-      "tags": "post-punk",
-      "source": "Kult41",
-      "url": "https://kult41.de/events/the-moobies-keine-faxxen",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "21:00",
-      "title": "Tanz den Gummitwist",
-      "venue": "Asimmetric Bar",
-      "city": "Köln",
-      "type": "party",
-      "tags": "new wave, ndw, wave",
-      "source": "asimmetric.de",
-      "url": "https://asimmetric.de/#:~:text=Tanz%20den%20Gummitwist",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "22:00",
-      "title": "Just Like Heaven",
-      "venue": "Namenlos",
-      "city": "Bonn",
-      "type": "concert",
-      "tags": "postpunk, wave, goth, gothic",
-      "source": "Qrush",
-      "url": "https://qrushapp.de/eventfinder/bonn/events/just-like-heaven-121226",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-12",
-      "time": "23:00",
-      "title": "DARK UNICORN",
-      "venue": "MTC",
-      "city": "Köln",
-      "type": "party",
-      "tags": "post punk, new wave, wave, ebm, dark electro, party",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about#:~:text=DARK%20UNICORN",
-      "scene": "darkwave"
-    },
     {
       "date": "2026-12-15",
       "time": "19:00",
@@ -392,7 +333,7 @@
       "type": "festival",
       "tags": "dark wave, minimal wave, wave, gothic",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
       "scene": "darkwave"
     },
     {
@@ -536,7 +477,7 @@
       "type": "concert",
       "tags": "post-punk, postpunk, industrial",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Tube%20Alloys",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Tube%20Alloys",
       "scene": "darkwave"
     },
     {
