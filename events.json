@@ -1,5 +1,5 @@
 {
-  "updated_at": "13.12.2026, 07:36 Uhr",
+  "updated_at": "14.12.2026, 07:47 Uhr",
   "events": [
     {
       "date": "2026-12-15",
@@ -10,18 +10,6 @@
       "tags": "post rock",
       "source": "rhine.askapunk.de",
       "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-15",
-      "time": "20:00",
-      "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen]",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "noise rock",
-      "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte#:~:text=Arabrot",
       "scene": "darkwave"
     },
     {
@@ -138,7 +126,7 @@
       "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
       "venue": "Die Kantine",
       "city": "Köln",
-      "tags": "post punk, goth, gothic, Ref: joy division",
+      "tags": "post punk, gothic, Ref: joy division",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar",
       "type": "concert",
@@ -222,11 +210,11 @@
       "title": "The Ocean, A.A. Williams Special Guest",
       "venue": "Die Kantine",
       "city": "Köln",
-      "tags": "goth, gothic",
+      "tags": "gothic, progressive rock, stoner, fuzz, doom",
       "source": "konzertsuche.de",
       "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar",
       "type": "party",
-      "scene": "darkwave"
+      "scene": "both"
     },
     {
       "date": "2027-01-27",
@@ -254,15 +242,15 @@
     },
     {
       "date": "2027-01-28",
-      "time": "19:00",
+      "time": "--:--",
       "title": "Too Many Zooz",
       "venue": "Club Bahnhof Ehrenfeld",
       "city": "Köln",
-      "tags": "avantgarde",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/too-many-zooz-club-bahnhof-ehrenfeld-28-januar",
       "type": "concert",
-      "scene": "darkwave"
+      "tags": "sludge",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12025/28-01-2027-too-many-zooz-4968893-2",
+      "scene": "psych"
     },
     {
       "date": "2027-01-28",
@@ -298,18 +286,6 @@
       "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-01-30-die-selektion-dina-summer",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-30",
-      "time": "19:00",
-      "title": "Four Imaginary Boys",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "goth, gothic, Ref: and the banshees, Ref: joy division, Ref: the cure",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -395,6 +371,18 @@
       "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/",
       "type": "concert",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-02-15",
+      "time": "19:00",
+      "title": "UNCLE ACID & THE DEADBEATS, Conan Special Guest, Earth Tongue Special Guest",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner metal, psychedelic, stoner, fuzz, doom, Ref: uncle acid",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/uncle-acid-conan-earth-tongue-die-kantine-15-februar",
+      "type": "party",
+      "scene": "psych"
     },
     {
       "date": "2027-02-16",
