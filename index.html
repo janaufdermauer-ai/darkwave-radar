@@ -444,13 +444,26 @@
       text-underline-offset: 3px;
     }
 
-    /* Borderless Bookmark Toggle oben rechts (erst Stern in Schriftfarbe, dann Merken) */
+    /* Komplett rahmenloses Bookmark Toggle oben rechts — nie Kästchen/Focus-Box */
+    .star-pill,
+    .star-pill:hover,
+    .star-pill:focus,
+    .star-pill:focus-visible,
+    .star-pill:active,
+    .star-pill.active,
+    .star-pill.active:hover,
+    .star-pill.active:focus,
+    .star-pill.active:active {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
     .star-pill {
       grid-area: star;
       justify-self: end;
       align-self: start;
-      background: transparent;
-      border: none;
       color: var(--muted);
       padding: 2px 0 2px 6px;
       min-height: 24px;
@@ -464,11 +477,11 @@
       align-items: center;
       gap: 5px;
       transition: color 0.15s;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .star-pill:hover {
-      background: transparent;
-      border: none;
       color: var(--text);
     }
 
@@ -1232,7 +1245,9 @@
             });
           });
 
-          card.querySelector(".star-pill").addEventListener("click", () => {
+          const starPill = card.querySelector(".star-pill");
+          starPill.addEventListener("click", e => {
+            e.currentTarget.blur();
             if (starredIds.has(evId)) {
               starredIds.delete(evId);
             } else {
