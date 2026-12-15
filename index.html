@@ -19,7 +19,6 @@
       --text-soft: #dcdad4;
       --muted: #9896a3;
 
-      /* Faded 80s Xerox Poster Palette */
       --pink: #d89bc5;
       --pink-soft: rgba(216, 155, 197, 0.16);
       --pink-border: rgba(216, 155, 197, 0.42);
@@ -37,7 +36,6 @@
       --radius: 3px;
       --font-main: 'futura-pt', 'Futura PT', 'Futura', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      /* Event-Typen */
       --concert-color: var(--pink);
       --concert-soft: var(--pink-soft);
       --concert-border: var(--pink-border);
@@ -51,7 +49,6 @@
       --festival-border: var(--ochre-border);
     }
 
-    /* Zweite Mood-Welt: Psych Rock / Stoner / Fuzz (Xerox Ochre & Sage) */
     body.mood-psych {
       --bg: #0c0b09;
       --surface: #151310;
@@ -86,7 +83,6 @@
     body {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
     }
 
     body {
@@ -191,7 +187,7 @@
     header.is-stuck .meta-status {
       white-space: nowrap;
     }
-    /* Mood-Switch im scharfen 3px-Look */
+
     .mood-switch {
       display: inline-flex;
       background: var(--surface);
@@ -246,7 +242,6 @@
       padding: 0 14px;
     }
 
-    /* Filter-Leisten */
     .controls {
       display: flex;
       flex-direction: column;
@@ -325,7 +320,6 @@
       color: var(--ochre);
     }
 
-    /* Zeile unter den Filtern: Suche linksbündig, Städteauswahl rechtsbündig auf gleicher Höhe */
     .search-box {
       display: flex;
       flex-wrap: nowrap;
@@ -374,7 +368,6 @@
       border-color: var(--text);
     }
 
-    /* Monats-Gruppen */
     .month-group {
       margin-bottom: 12px;
       border: 1px solid var(--border);
@@ -426,7 +419,6 @@
       display: none;
     }
 
-    /* Event-Zeile (Desktop: 3 Spalten mit Merken oben rechts) */
     .event-card {
       display: grid;
       grid-template-columns: 108px 1fr auto;
@@ -485,7 +477,6 @@
       text-underline-offset: 3px;
     }
 
-    /* Komplett rahmenloses Bookmark Toggle oben rechts — nie Kästchen/Focus-Box */
     .star-pill,
     .star-pill:hover,
     .star-pill:focus,
@@ -757,7 +748,6 @@
       .search-box {
         gap: 6px;
       }
-      /* Mobile: Datum oben links, Merken-Button ganz oben rechts */
       .event-card {
         grid-template-columns: 1fr auto;
         grid-template-areas:
@@ -918,6 +908,12 @@
       "black angels", "brian jonestown", "wooden shjips", "moon duo", "graveyard",
       "blues pills", "russian circles", "sunn o)))", "boris"
     ];
+
+    function updateHeaderScrollState() {
+      const hdr = document.getElementById("siteHeader");
+      if (!hdr) return;
+      hdr.classList.toggle("is-stuck", window.scrollY > 40);
+    }
 
     function getEventId(ev) {
       return `${ev.date}|${ev.venue}|${ev.title}`.toLowerCase();
@@ -1353,12 +1349,6 @@
       });
     }
 
-    function updateHeaderStickyState() {
-      const hdr = document.getElementById("siteHeader");
-      if (!hdr) return;
-      hdr.classList.toggle("is-stuck", window.scrollY > 40);
-    }
-
     document.addEventListener("click", e => {
       if (!e.target.closest(".event-actions") && openPopoverId !== null) {
         openPopoverId = null;
@@ -1367,7 +1357,7 @@
     });
 
     window.addEventListener("scroll", () => {
-      updateHeaderStickyState();
+      updateHeaderScrollState();
       if (openPopoverId !== null) {
         openPopoverId = null;
         render();
@@ -1477,7 +1467,7 @@
     async function init() {
       applyMoodTheme();
       saveStars();
-      updateHeaderStickyState();
+      updateHeaderScrollState();
       try {
         const res = await fetch(`events.json?t=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
