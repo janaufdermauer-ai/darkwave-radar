@@ -388,12 +388,12 @@
     /* Event-Zeile */
     .event-card {
       display: grid;
-      grid-template-columns: 108px 1fr auto;
+      grid-template-columns: 108px 1fr;
       gap: 14px;
-      align-items: center;
+      align-items: start;
       padding: 13px 15px;
       border-bottom: 1px solid var(--border);
-      transition: background 0.12s ease;
+      transition: background 0.12s ease, border-color 0.2s ease;
     }
 
     .event-card:last-child {
@@ -409,6 +409,7 @@
       font-size: 0.8rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      padding-top: 2px;
     }
 
     .event-date strong {
@@ -417,6 +418,17 @@
       font-size: 0.94rem;
       font-weight: 600;
       letter-spacing: 0.04em;
+    }
+
+    .event-body {
+      min-width: 0;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .event-title {
@@ -435,6 +447,44 @@
       text-underline-offset: 3px;
     }
 
+    /* Borderless Bookmark Toggle oben rechts (erst Stern, dann Merken) */
+    .star-pill {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 2px 0 2px 4px;
+      min-height: 24px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s;
+    }
+
+    .star-pill:hover {
+      background: transparent;
+      border: none;
+      color: var(--text);
+    }
+
+    .star-pill.active {
+      color: var(--ochre);
+    }
+
+    .star-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--ochre);
+      flex-shrink: 0;
+      transform: translateY(-0.5px);
+    }
+
     .event-venue {
       font-size: 0.84rem;
       color: var(--muted);
@@ -442,11 +492,19 @@
       margin-top: 3px;
     }
 
+    .card-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 8px;
     }
 
     .tag {
@@ -491,22 +549,23 @@
       display: flex;
       gap: 6px;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       position: relative;
+      margin-left: auto;
     }
 
     .icon-btn {
       padding: 6px 9px;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       line-height: 1.1;
-      min-height: 32px;
+      min-height: 30px;
     }
 
     .listen-btn {
       padding: 6px 10px;
       font-size: 0.74rem;
       line-height: 1.1;
-      min-height: 32px;
+      min-height: 30px;
       color: var(--text);
       white-space: nowrap;
     }
@@ -594,12 +653,6 @@
       color: var(--text);
     }
 
-    .icon-btn.starred {
-      color: var(--ochre);
-      border-color: var(--ochre-border);
-      background: var(--ochre-soft);
-    }
-
     .empty-state {
       text-align: center;
       padding: 32px 16px;
@@ -648,14 +701,25 @@
       }
       .event-card {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 6px;
+      }
+      .event-date {
+        padding-top: 0;
+      }
+      .card-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
       }
       .event-actions {
-        justify-content: flex-end;
+        margin-left: 0;
+        justify-content: flex-start;
       }
       .listen-popover {
+        left: 0;
+        right: auto;
         min-width: 260px;
-        max-width: calc(100vw - 2.2rem);
+        max-width: calc(100vw - 3.2rem);
       }
       .listen-links a {
         padding: 5px 8px;
@@ -744,6 +808,18 @@
       "Januar", "Februar", "März", "April", "Mai", "Juni",
       "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
+
+    const STAR_OUTLINE_SVG = `
+      <svg class="star-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.09 17.9 20.66 12 17.56 6.1 20.66 7.23 14.09 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+      </svg>
+    `;
+
+    const STAR_FILLED_SVG = `
+      <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.09 17.9 20.66 12 17.56 6.1 20.66 7.23 14.09 2.45 9.44 9.05 8.48 12 2.5"></polygon>
+      </svg>
+    `;
 
     const KNOWN_PARTY_TITLES = [
       "gothic tumult",
@@ -1105,24 +1181,28 @@
               <strong>${formattedDate}</strong>
               <span>${ev.time || ""} Uhr</span>
             </div>
-            <div>
-              <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(ev.title)}
-              </a>
+            <div class="event-body">
+              <div class="card-top-row">
+                <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(ev.title)}
+                </a>
+                <button class="star-pill ${isStarred ? "active" : ""}" type="button" title="${isStarred ? "Aus Merkliste entfernen" : "Merken"}">
+                  ${isStarred ? `${STAR_FILLED_SVG}<span>Gemerkt</span>` : `${STAR_OUTLINE_SVG}<span>Merken</span>`}
+                </button>
+              </div>
               <div class="event-venue">
                 ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
               </div>
-              <div class="tags">
-                <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
-                ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+              <div class="card-bottom-row">
+                <div class="tags">
+                  <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
+                  ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+                </div>
+                <div class="event-actions">
+                  ${listenControlHtml}
+                  <button class="icon-btn ics-btn" type="button" title="In Kalender speichern (.ics)">+ .ics</button>
+                </div>
               </div>
-            </div>
-            <div class="event-actions">
-              ${listenControlHtml}
-              <button class="icon-btn star-btn ${isStarred ? "starred" : ""}" title="Merken">
-                ${isStarred ? "★" : "☆"}
-              </button>
-              <button class="icon-btn ics-btn" title="In Kalender speichern (.ics)">+ .ics</button>
             </div>
           `;
 
@@ -1141,7 +1221,7 @@
             });
           });
 
-          card.querySelector(".star-btn").addEventListener("click", () => {
+          card.querySelector(".star-pill").addEventListener("click", () => {
             if (starredIds.has(evId)) {
               starredIds.delete(evId);
             } else {
