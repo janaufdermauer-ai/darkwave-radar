@@ -385,11 +385,16 @@
       display: none;
     }
 
-    /* Event-Zeile */
+    /* Event-Zeile (Desktop: 3 Spalten mit Merken oben rechts) */
     .event-card {
       display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 14px;
+      grid-template-columns: 108px 1fr auto;
+      grid-template-areas:
+        "date title star"
+        "date venue star"
+        "date bottom bottom";
+      column-gap: 14px;
+      row-gap: 3px;
       align-items: start;
       padding: 13px 15px;
       border-bottom: 1px solid var(--border);
@@ -406,6 +411,7 @@
     }
 
     .event-date {
+      grid-area: date;
       font-size: 0.8rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
@@ -420,18 +426,9 @@
       letter-spacing: 0.04em;
     }
 
-    .event-body {
-      min-width: 0;
-    }
-
-    .card-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
     .event-title {
+      grid-area: title;
+      min-width: 0;
       font-weight: 600;
       font-size: 1.06rem;
       letter-spacing: 0.03em;
@@ -447,12 +444,15 @@
       text-underline-offset: 3px;
     }
 
-    /* Borderless Bookmark Toggle oben rechts (erst Stern, dann Merken) */
+    /* Borderless Bookmark Toggle oben rechts (erst Stern in Schriftfarbe, dann Merken) */
     .star-pill {
+      grid-area: star;
+      justify-self: end;
+      align-self: start;
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 2px 0 2px 4px;
+      padding: 2px 0 2px 6px;
       min-height: 24px;
       font-size: 0.72rem;
       font-weight: 600;
@@ -460,7 +460,6 @@
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -480,25 +479,26 @@
     .star-icon {
       width: 14px;
       height: 14px;
-      color: var(--ochre);
+      color: currentColor;
       flex-shrink: 0;
       transform: translateY(-0.5px);
     }
 
     .event-venue {
+      grid-area: venue;
       font-size: 0.84rem;
       color: var(--muted);
       letter-spacing: 0.02em;
-      margin-top: 3px;
     }
 
     .card-bottom-row {
+      grid-area: bottom;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 9px;
+      margin-top: 6px;
     }
 
     .tags {
@@ -559,6 +559,7 @@
       font-size: 0.74rem;
       line-height: 1.1;
       min-height: 30px;
+      color: var(--muted);
     }
 
     .listen-btn {
@@ -566,7 +567,7 @@
       font-size: 0.74rem;
       line-height: 1.1;
       min-height: 30px;
-      color: var(--text);
+      color: var(--muted);
       white-space: nowrap;
     }
 
@@ -699,12 +700,25 @@
         min-width: 0;
         max-width: none;
       }
+      /* Mobile: Datum oben links, Merken-Button ganz oben rechts */
       .event-card {
-        grid-template-columns: 1fr;
-        gap: 6px;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "date star"
+          "title title"
+          "venue venue"
+          "bottom bottom";
+        column-gap: 10px;
+        row-gap: 4px;
       }
       .event-date {
         padding-top: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .star-pill {
+        padding-top: 1px;
       }
       .card-bottom-row {
         flex-direction: column;
@@ -1149,7 +1163,8 @@
           const rawTags = (ev.tags || "")
             .split(",")
             .map(t => t.trim())
-            .filter(Boolean);
+            .filter(t => t && !(evType === "FESTIVAL" && t.toLowerCase() === "festival"))
+            .slice(0, 3);
 
           const popoverRowsHtml = artists.map(artist => {
             const bcUrl = `https://bandcamp.com/search?q=${encodeURIComponent(artist)}`;
@@ -1181,27 +1196,23 @@
               <strong>${formattedDate}</strong>
               <span>${ev.time || ""} Uhr</span>
             </div>
-            <div class="event-body">
-              <div class="card-top-row">
-                <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
-                  ${escapeHtml(ev.title)}
-                </a>
-                <button class="star-pill ${isStarred ? "active" : ""}" type="button" title="${isStarred ? "Aus Merkliste entfernen" : "Merken"}">
-                  ${isStarred ? `${STAR_FILLED_SVG}<span>Gemerkt</span>` : `${STAR_OUTLINE_SVG}<span>Merken</span>`}
-                </button>
+            <button class="star-pill ${isStarred ? "active" : ""}" type="button" title="${isStarred ? "Aus Merkliste entfernen" : "Merken"}">
+              ${isStarred ? `${STAR_FILLED_SVG}<span>Gemerkt</span>` : `${STAR_OUTLINE_SVG}<span>Merken</span>`}
+            </button>
+            <a class="event-title" href="${escapeHtml(eventHref)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(ev.title)}
+            </a>
+            <div class="event-venue">
+              ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
+            </div>
+            <div class="card-bottom-row">
+              <div class="tags">
+                <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
+                ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
               </div>
-              <div class="event-venue">
-                ${escapeHtml(ev.venue || "")}${ev.city ? " · " + escapeHtml(ev.city) : ""}
-              </div>
-              <div class="card-bottom-row">
-                <div class="tags">
-                  <span class="tag type-tag type-${evType}">${getTypeLabel(evType)}</span>
-                  ${rawTags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-                </div>
-                <div class="event-actions">
-                  ${listenControlHtml}
-                  <button class="icon-btn ics-btn" type="button" title="In Kalender speichern (.ics)">+ .ics</button>
-                </div>
+              <div class="event-actions">
+                ${listenControlHtml}
+                <button class="icon-btn ics-btn" type="button" title="In Kalender speichern (.ics)">+ .ics</button>
               </div>
             </div>
           `;
