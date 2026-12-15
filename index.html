@@ -32,8 +32,8 @@
       --ochre-soft: rgba(217, 182, 117, 0.16);
       --ochre-border: rgba(217, 182, 117, 0.44);
 
-      --accent: var(--pink);
-      --accent-soft: var(--pink-soft);
+      --accent: var(--text);
+      --accent-soft: var(--surface-2);
       --radius: 3px;
       --font-main: 'futura-pt', 'Futura PT', 'Futura', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -58,8 +58,8 @@
       --surface-2: #1d1a16;
       --border: #2e2922;
       --border-strong: #4d453a;
-      --accent: var(--ochre);
-      --accent-soft: var(--ochre-soft);
+      --accent: var(--text);
+      --accent-soft: var(--surface-2);
 
       --concert-color: var(--ochre);
       --concert-soft: var(--ochre-soft);
@@ -143,8 +143,8 @@
     }
 
     .brand span {
-      color: var(--accent);
-      font-weight: 500;
+      color: var(--text);
+      font-weight: 600;
     }
 
     .header-left p {
@@ -194,16 +194,12 @@
       background: var(--surface-2);
     }
 
-    .mood-btn[data-mood="darkwave"].active {
-      background: var(--pink-soft);
-      border-color: var(--pink-border);
-      color: var(--pink);
-    }
-
+    .mood-btn.active,
+    .mood-btn[data-mood="darkwave"].active,
     .mood-btn[data-mood="psych"].active {
-      background: var(--ochre-soft);
-      border-color: var(--ochre-border);
-      color: var(--ochre);
+      background: transparent;
+      border-color: var(--text);
+      color: var(--text);
     }
 
     .meta-status {
@@ -225,7 +221,7 @@
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       margin-bottom: 16px;
       width: 100%;
     }
@@ -251,12 +247,16 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 7px 11px;
+      height: 32px;
+      padding: 0 11px;
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
@@ -296,13 +296,14 @@
       color: var(--ochre);
     }
 
+    /* Zeile unter den Filtern: Suche linksbündig, Städteauswahl rechtsbündig auf gleicher Höhe */
     .search-box {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-wrap: nowrap;
+      gap: 8px;
       align-items: center;
-      flex: 1;
-      justify-content: flex-end;
+      justify-content: space-between;
+      width: 100%;
       min-width: 0;
     }
 
@@ -312,17 +313,27 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 8px 11px;
-      font-size: 0.88rem;
+      height: 32px;
+      font-size: 0.86rem;
       letter-spacing: 0.02em;
       outline: none;
-      max-width: 100%;
     }
 
     input[type="search"] {
       flex: 1;
-      min-width: 180px;
-      max-width: 320px;
+      min-width: 0;
+      padding: 0 11px;
+    }
+
+    select {
+      flex: 0 0 auto;
+      padding: 0 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      cursor: pointer;
     }
 
     input[type="search"]::placeholder {
@@ -346,6 +357,7 @@
 
     .month-header {
       width: 100%;
+      height: auto;
       background: transparent;
       border: none;
       border-radius: var(--radius) var(--radius) 0 0;
@@ -415,7 +427,7 @@
       font-size: 0.8rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      padding-top: 2px;
+      padding-top: 0;
     }
 
     .event-date strong {
@@ -464,6 +476,7 @@
       grid-area: star;
       justify-self: end;
       align-self: start;
+      height: auto;
       color: var(--muted);
       padding: 2px 0 2px 6px;
       min-height: 24px;
@@ -568,18 +581,18 @@
     }
 
     .icon-btn {
-      padding: 6px 9px;
+      height: 30px;
+      padding: 0 9px;
       font-size: 0.74rem;
       line-height: 1.1;
-      min-height: 30px;
       color: var(--muted);
     }
 
     .listen-btn {
-      padding: 6px 10px;
+      height: 30px;
+      padding: 0 10px;
       font-size: 0.74rem;
       line-height: 1.1;
-      min-height: 30px;
       color: var(--muted);
       white-space: nowrap;
     }
@@ -697,21 +710,12 @@
       }
       .mood-btn {
         flex: 1;
-        padding: 7px 6px;
+        padding: 0 6px;
         font-size: 0.68rem;
         letter-spacing: 0.08em;
       }
       .search-box {
-        width: 100%;
-        justify-content: stretch;
-      }
-      .search-box select {
-        width: 100%;
-      }
-      input[type="search"] {
-        width: 100%;
-        min-width: 0;
-        max-width: none;
+        gap: 6px;
       }
       /* Mobile: Datum oben links, Merken-Button ganz oben rechts */
       .event-card {
@@ -801,13 +805,13 @@
           <button class="time-btn" data-time="WEEKEND">Wochenende (Fr–So)</button>
           <button class="time-btn" data-time="NEXT14">Nächste 14 Tage</button>
         </div>
+      </div>
 
-        <div class="search-box">
-          <select id="citySelect">
-            <option value="ALL">Alle Städte</option>
-          </select>
-          <input type="search" id="searchInput" placeholder="Band, Club oder Genre suchen…" />
-        </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Band, Club oder Genre suchen…" />
+        <select id="citySelect">
+          <option value="ALL">Alle Städte</option>
+        </select>
       </div>
     </section>
 
@@ -900,6 +904,47 @@
         .filter(p => p.length >= 2 && !noiseRe.test(p));
 
       return artists.length > 0 ? artists.slice(0, 4) : [t.replace(/\s+/g, " ").trim()];
+    }
+
+    function normalizeForDedupe(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/å/gi, "a")
+        .replace(/ø/gi, "o")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function hasDirectUrl(ev) {
+      const u = String(ev.url || "").trim();
+      return u.length > 0 && u !== "#" && !u.includes("duckduckgo.com");
+    }
+
+    function deduplicateEvents(events) {
+      const byKey = new Map();
+      events.forEach(ev => {
+        const leadArtist = normalizeForDedupe(extractArtists(ev.title)[0] || ev.title);
+        const venueKey = normalizeForDedupe(ev.venue);
+        const key = `${ev.date}|${venueKey}|${leadArtist}`;
+        const existing = byKey.get(key);
+
+        if (!existing) {
+          byKey.set(key, ev);
+          return;
+        }
+
+        const existingHasUrl = hasDirectUrl(existing);
+        const currentHasUrl = hasDirectUrl(ev);
+
+        if (!existingHasUrl && currentHasUrl) {
+          byKey.set(key, ev);
+        } else if (existingHasUrl === currentHasUrl && (ev.tags || "").length > (existing.tags || "").length) {
+          byKey.set(key, ev);
+        }
+      });
+      return [...byKey.values()];
     }
 
     function getEventScene(ev) {
@@ -1391,9 +1436,11 @@
         const data = await res.json();
 
         const todayIso = new Date().toISOString().slice(0, 10);
-        allEvents = (Array.isArray(data) ? data : data.events || [])
+        const rawEvents = (Array.isArray(data) ? data : data.events || [])
           .filter(ev => ev.date && ev.date >= todayIso)
           .sort((a, b) => a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || ""));
+
+        allEvents = deduplicateEvents(rawEvents);
 
         populateCities(allEvents);
         render();
