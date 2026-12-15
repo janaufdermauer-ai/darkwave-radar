@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026, 07:47 Uhr",
+  "updated_at": "15.12.2026, 07:28 Uhr",
   "events": [
     {
       "date": "2026-12-15",
@@ -10,6 +10,18 @@
       "tags": "post rock",
       "source": "rhine.askapunk.de",
       "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "20:00",
+      "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "noise rock",
+      "source": "sonic-ballroom.de",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte#:~:text=Arabrot",
       "scene": "darkwave"
     },
     {
@@ -481,6 +493,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-02-25",
+      "time": "20:00",
+      "title": "Bahnhof Motte [Dresden] / Death Love and Acid [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "art-punk, wave",
+      "source": "sonic-ballroom.de",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Bahnhof%20Motte",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-02-27",
       "time": "19:00",
       "title": "THIS ETERNAL DECAY & SILENT RUNNERS",
@@ -529,6 +553,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-03-13",
+      "time": "19:00",
+      "title": "30 Jahre Underdog Recordstore mit MUFF POTTER, SCHRENG SCHRENG & LA LA, FLUPPE Aftershowpa",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "post-punk, shoegaze",
+      "source": "gebaeude9.de",
+      "url": "https://www.gebaeude9.de/30-jahre-Underdog-Recordstore-2027.html",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-03-18",
       "time": "--:--",
       "title": "Carlswerk Victoria // Carpenter Brut // 18.03.2027",
@@ -539,6 +575,18 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-03-18-carpenter-brut",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-03-18",
+      "time": "20:00",
+      "title": "Capacopter [Mannheim]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "stoner rock, stoner-rock, stoner, doom",
+      "source": "sonic-ballroom.de",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Capacopter",
+      "scene": "psych"
     },
     {
       "date": "2027-03-20",
@@ -657,18 +705,6 @@
       "tags": "dream pop",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-04-10-flower-face",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-04-14",
-      "time": "19:00",
-      "title": "NOUVELLE VAGUE",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "new wave, wave",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/nouvelle-vague",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -873,18 +909,6 @@
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-08-17-the-cult",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-09-25",
-      "time": "18:00",
-      "title": "THE MISSION",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "gothic",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/the-mission-1",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
