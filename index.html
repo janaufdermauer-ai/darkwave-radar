@@ -102,7 +102,7 @@
       font-family: var(--font-main);
     }
 
-    /* Editorial Sticky Header */
+    /* Aufgeräumter Sticky Header */
     header {
       position: sticky;
       top: 0;
@@ -111,8 +111,8 @@
       background: rgba(11, 11, 13, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-      padding: 12px 14px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
     }
 
     body.mood-psych header {
@@ -127,15 +127,16 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       font-weight: 600;
-      letter-spacing: 0.2em;
-      font-size: 0.98rem;
+      letter-spacing: 0.18em;
+      font-size: 0.94rem;
       text-transform: uppercase;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .brand span {
@@ -143,95 +144,11 @@
       font-weight: 600;
     }
 
-    .header-left p {
-      color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
     .header-right {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
-    .sticky-type-slot {
-      display: none;
-    }
-
-    /* Reduzierter Zustand nur wenn gescrollt wurde */
-    header.is-stuck {
-      padding: 8px 14px;
-    }
-
-    header.is-stuck .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 5px;
-    }
-
-    header.is-stuck .header-left {
-      order: 1;
-    }
-
-    header.is-stuck .header-right {
-      order: 2;
-      flex-direction: row;
-      align-items: center;
-      width: auto;
-      gap: 0;
-    }
-
-    header.is-stuck .brand {
-      font-size: 0.9rem;
-      letter-spacing: 0.16em;
-      white-space: nowrap;
-    }
-
-    header.is-stuck .header-left p,
-    header.is-stuck .mood-switch {
-      display: none;
-    }
-
-    header.is-stuck .meta-status {
-      white-space: nowrap;
-      font-size: 0.7rem;
-    }
-
-    header.is-stuck .sticky-type-slot {
-      order: 3;
-      flex-basis: 100%;
-      width: 100%;
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-top: 1px;
-    }
-
-    header.is-stuck .sticky-type-slot::-webkit-scrollbar {
-      display: none;
-    }
-
-    header.is-stuck .sticky-type-slot .btn-group {
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      gap: 4px;
-    }
-
-    header.is-stuck .sticky-type-slot button {
-      height: 24px;
-      padding: 0 7px;
-      font-size: 0.64rem;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      flex-shrink: 0;
+      gap: 10px;
+      margin-left: auto;
     }
 
     .mood-switch {
@@ -240,16 +157,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 2px;
-      gap: 4px;
+      gap: 3px;
     }
 
     .mood-btn {
       border: 1px solid transparent;
       border-radius: var(--radius);
-      padding: 6px 11px;
-      font-size: 0.72rem;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
       background: transparent;
@@ -258,6 +176,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
     }
 
     .mood-btn:hover {
@@ -274,11 +193,67 @@
     }
 
     .meta-status {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sticky-type-slot {
+      display: none;
+    }
+
+    /* Reduzierter Zustand nur wenn gescrollt wurde */
+    header.is-stuck {
+      padding: 8px 14px;
+    }
+
+    header.is-stuck .header-inner {
+      gap: 5px;
+    }
+
+    header.is-stuck .brand {
+      font-size: 0.88rem;
+      letter-spacing: 0.15em;
+    }
+
+    header.is-stuck .mood-switch {
+      display: none;
+    }
+
+    header.is-stuck .meta-status {
+      font-size: 0.68rem;
+    }
+
+    header.is-stuck .sticky-type-slot {
+      flex-basis: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 1px;
+    }
+
+    header.is-stuck .sticky-type-slot::-webkit-scrollbar {
+      display: none;
+    }
+
+    header.is-stuck .sticky-type-slot .btn-group {
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    header.is-stuck .sticky-type-slot button {
+      height: 24px;
+      padding: 0 7px;
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .container {
@@ -292,7 +267,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       width: 100%;
     }
 
@@ -303,13 +278,13 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      min-height: 32px;
+      min-height: 30px;
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
@@ -318,17 +293,18 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      height: 32px;
-      padding: 0 11px;
-      font-size: 0.74rem;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
     }
 
     button:hover {
@@ -367,6 +343,10 @@
       color: var(--ochre);
     }
 
+    #resetBtn.hidden {
+      display: none;
+    }
+
     .search-box {
       display: flex;
       flex-wrap: nowrap;
@@ -398,7 +378,7 @@
     select {
       flex: 0 0 auto;
       padding: 0 10px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -768,31 +748,58 @@
     }
 
     @media (max-width: 680px) {
-      .header-right {
-        align-items: flex-start;
-        width: 100%;
-      }
-      .mood-switch {
-        width: 100%;
-      }
-      .mood-btn {
-        flex: 1;
-        padding: 0 6px;
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-      }
-      header.is-stuck .brand {
-        font-size: 0.84rem;
+      .brand {
+        font-size: 0.82rem;
         letter-spacing: 0.14em;
       }
-      header.is-stuck .meta-status {
-        font-size: 0.68rem;
+      .header-right {
+        gap: 6px;
+      }
+      .mood-btn {
+        height: 25px;
+        padding: 0 7px;
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+      }
+      .meta-status {
+        font-size: 0.65rem;
+      }
+      header.is-stuck .brand {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
       }
       header.is-stuck .sticky-type-slot button {
         height: 23px;
         padding: 0 6px;
         font-size: 0.6rem;
         letter-spacing: 0.05em;
+      }
+
+      /* Einzeilige, ruhige Filter-Leisten auf Mobile ohne hässliche Einzel-Umbrüche */
+      #topFilterRow,
+      #timeFilterRow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 5px;
+      }
+      #topFilterRow::-webkit-scrollbar,
+      #timeFilterRow::-webkit-scrollbar {
+        display: none;
+      }
+      #typeFilter,
+      #utilityFilterGroup,
+      #timeFilter {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 4px;
+      }
+      .controls button {
+        height: 27px;
+        padding: 0 8px;
+        font-size: 0.64rem;
+        letter-spacing: 0.06em;
+        flex-shrink: 0;
       }
       .search-box {
         gap: 6px;
@@ -843,7 +850,6 @@
     <div class="header-inner">
       <div class="header-left">
         <div class="brand">SZENE-RADAR <span>RHEINLAND</span></div>
-        <p id="moodSubtitle">Post-Punk · Darkwave · EBM · Coldwave · Synthpop</p>
       </div>
 
       <div class="header-right">
@@ -875,15 +881,15 @@
         <div class="btn-group" id="utilityFilterGroup">
           <button id="starFilterBtn" title="Nur gemerkte Termine">★ Merkliste (<span id="starCount">0</span>)</button>
           <button id="toggleAllMonthsBtn">Alle öffnen</button>
-          <button id="resetBtn">Reset</button>
+          <button id="resetBtn" class="hidden">Reset</button>
         </div>
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row" id="timeFilterRow">
         <div class="btn-group" id="timeFilter">
           <button class="time-btn active" data-time="ALL">Gesamter Zeitraum</button>
           <button class="time-btn" data-time="TODAY">Heute</button>
-          <button class="time-btn" data-time="WEEKEND">Wochenende (Fr–So)</button>
+          <button class="time-btn" data-time="WEEKEND">Wochenende</button>
           <button class="time-btn" data-time="NEXT14">Nächste 14 Tage</button>
         </div>
       </div>
@@ -959,6 +965,18 @@
       "black angels", "brian jonestown", "wooden shjips", "moon duo", "graveyard",
       "blues pills", "russian circles", "sunn o)))", "boris"
     ];
+
+    function syncResetVisibility() {
+      const resetBtn = document.getElementById("resetBtn");
+      if (!resetBtn) return;
+      const hasActiveFilter =
+        currentType !== "ALL" ||
+        currentTime !== "ALL" ||
+        currentCity !== "ALL" ||
+        onlyStarred ||
+        searchQuery.trim().length > 0;
+      resetBtn.classList.toggle("hidden", !hasActiveFilter);
+    }
 
     function syncStickyTypeFilter() {
       const hdr = document.getElementById("siteHeader");
@@ -1079,10 +1097,6 @@
     function applyMoodTheme() {
       const isPsych = currentMood === "psych";
       document.body.classList.toggle("mood-psych", isPsych);
-
-      document.getElementById("moodSubtitle").textContent = isPsych
-        ? "Psych Rock · Stoner · Fuzz · Space Rock · Doom · Krautrock"
-        : "Post-Punk · Darkwave · EBM · Coldwave · Synthpop";
 
       document.querySelectorAll("#moodSwitch .mood-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.mood === currentMood);
@@ -1237,6 +1251,7 @@
     }
 
     function render() {
+      syncResetVisibility();
       const container = document.getElementById("eventsContainer");
       const q = searchQuery.trim().toLowerCase();
 
