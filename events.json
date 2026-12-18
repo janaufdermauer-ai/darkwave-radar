@@ -1,41 +1,6 @@
 {
-  "updated_at": "15.12.2026, 07:28 Uhr",
+  "updated_at": "18.12.2026, 10:28 Uhr",
   "events": [
-    {
-      "date": "2026-12-15",
-      "time": "19:00",
-      "title": "ÅRABROT + VOICES OF METROPOLIS",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "tags": "post rock",
-      "source": "rhine.askapunk.de",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-15",
-      "time": "20:00",
-      "title": "Arabrot [Haugesund] / Voices Of Metropolis [Siegen]",
-      "venue": "Sonic Ballroom",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "noise rock",
-      "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte#:~:text=Arabrot",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-16",
-      "time": "20:00",
-      "title": "3 Stündchen Da Da Dance",
-      "venue": "Tsunami Club",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "post-punk, avantgarde, ndw, nndw",
-      "source": "tsunami-club.de",
-      "url": "https://tsunami-club.de/3-stuendchen-pop/261216/",
-      "scene": "darkwave"
-    },
     {
       "date": "2026-12-19",
       "time": "21:00",
@@ -70,18 +35,6 @@
       "tags": "experimental, drone, noise",
       "source": "asimmetric.de",
       "url": "https://asimmetric.de/#:~:text=Myrtus%20Sessio%202%20mit%20N%2BBaltzer%20%26%20Karla%20Jacobe",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-25",
-      "time": "12:00",
-      "title": "Dark Storm Festival (25.12.2026)",
-      "venue": "Stadthalle",
-      "city": "Chemnitz",
-      "tags": "festival, dark electro, ebm, gothic",
-      "source": "darkstorm-festival.de",
-      "url": "https://www.darkstorm-festival.de/",
-      "type": "festival",
       "scene": "darkwave"
     },
     {
@@ -303,6 +256,18 @@
     {
       "date": "2027-01-30",
       "time": "19:00",
+      "title": "Four Imaginary Boys",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "19:00",
       "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
       "venue": "MTC",
       "city": "Köln",
@@ -333,7 +298,7 @@
       "type": "concert",
       "tags": "post-punk, new wave, wave, goth",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Federale",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Federale",
       "scene": "darkwave"
     },
     {
@@ -361,16 +326,16 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-02-12",
-      "time": "12:00",
-      "title": "Grauzone Festival (12.–14.02.2027)",
-      "venue": "Paard & Innenstadt",
-      "city": "Den Haag",
-      "tags": "festival, post-punk, darkwave, coldwave",
-      "source": "grauzonefestival.nl",
-      "url": "https://www.grauzonefestival.nl/",
-      "type": "festival",
-      "scene": "darkwave"
+      "date": "2027-02-11",
+      "time": "19:00",
+      "title": "Chat Pile",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner, fuzz, doom",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-02-14",
@@ -405,7 +370,7 @@
       "type": "concert",
       "tags": "post punk, art punk",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dana",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dana",
       "scene": "darkwave"
     },
     {
@@ -501,7 +466,7 @@
       "type": "concert",
       "tags": "art-punk, wave",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Bahnhof%20Motte",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Bahnhof%20Motte",
       "scene": "darkwave"
     },
     {
@@ -526,18 +491,6 @@
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-03-12",
-      "time": "12:00",
-      "title": "EoNLY Festival (12.–13.03.2027)",
-      "venue": "Altes Stadtbad",
-      "city": "Leipzig",
-      "tags": "festival, ebm, dark electro, wave",
-      "source": "eonly-festival.de",
-      "url": "https://www.eonly-festival.de/",
-      "type": "festival",
       "scene": "darkwave"
     },
     {
@@ -585,7 +538,7 @@
       "type": "concert",
       "tags": "stoner rock, stoner-rock, stoner, doom",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Capacopter",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=8&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Capacopter",
       "scene": "psych"
     },
     {
@@ -598,18 +551,6 @@
       "tags": "post-punk, goth",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-03-20-end-of-green",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-03-20",
-      "time": "12:00",
-      "title": "E-Tropolis Festival (20.03.2027)",
-      "venue": "Turbinenhalle",
-      "city": "Oberhausen",
-      "tags": "festival, ebm, industrial, dark electro",
-      "source": "etropolis-festival.de",
-      "url": "https://www.etropolis-festival.de/",
-      "type": "festival",
       "scene": "darkwave"
     },
     {
@@ -672,18 +613,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-03-27",
-      "time": "12:00",
-      "title": "Dark East Festival (27.03.2027)",
-      "venue": "East Club",
-      "city": "Bischofswerda",
-      "tags": "festival, gothic, ebm, industrial",
-      "source": "tixforgigs.com",
-      "url": "https://www.tixforgigs.com/de-DE/Event/75462/dark-east-festival-2027-the-forest-awakens-east-club-bischofswerda",
-      "type": "festival",
-      "scene": "darkwave"
-    },
-    {
       "date": "2027-04-01",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -710,6 +639,18 @@
     {
       "date": "2027-04-14",
       "time": "19:00",
+      "title": "NOUVELLE VAGUE",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "new wave, wave",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/nouvelle-vague",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
       "title": "World News – Germany 2027 Tour - KÖLN I MTC Club",
       "venue": "MTC",
       "city": "Köln",
@@ -717,6 +658,18 @@
       "tags": "post-punk, shoegaze",
       "source": "mtc-cologne.de",
       "url": "https://www.mtc-cologne.de/live-shows#:~:text=World%20News%20%E2%80%93%20Germany%202027%20Tour%20-%20K%C3%96LN%20I%20MTC%20Club",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-16",
+      "time": "19:00",
+      "title": "KARINA ROSE & CRYSTAL F Gerade aus starren Tour 2027 Fr. 16.04.2027 Einlass 19 Uhr, Beginn",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "post-punk",
+      "source": "gebaeude9.de",
+      "url": "https://www.gebaeude9.de/karina-rose-4-27.html",
       "scene": "darkwave"
     },
     {
@@ -766,18 +719,6 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-05-12-1000mods",
       "scene": "psych"
-    },
-    {
-      "date": "2027-05-14",
-      "time": "12:00",
-      "title": "Wave-Gotik-Treffen (WGT) (14.–17.05.2027)",
-      "venue": "Diverse Locations",
-      "city": "Leipzig",
-      "tags": "festival, gothic, darkwave, ebm, post-punk",
-      "source": "wave-gotik-treffen.de",
-      "url": "https://www.wave-gotik-treffen.de/",
-      "type": "festival",
-      "scene": "darkwave"
     },
     {
       "date": "2027-05-15",
@@ -864,42 +805,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-07-24",
-      "time": "12:00",
-      "title": "Amphi Festival (24.–25.07.2027)",
-      "venue": "Tanzbrunnen",
-      "city": "Köln",
-      "tags": "festival, gothic, ebm, darkwave",
-      "source": "amphi-festival.de",
-      "url": "https://www.amphi-festival.de/",
-      "type": "festival",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-08-07",
-      "time": "12:00",
-      "title": "M'era Luna (07.–08.08.2027)",
-      "venue": "Flugplatz",
-      "city": "Hildesheim",
-      "tags": "festival, gothic, darkwave, ebm",
-      "source": "meraluna.de",
-      "url": "https://www.meraluna.de/",
-      "type": "festival",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-08-12",
-      "time": "12:00",
-      "title": "Stella Nomine Festival (12.–14.08.2027)",
-      "venue": "Freilichtbühne",
-      "city": "Torgau",
-      "tags": "festival, gothic, dark folk, darkwave",
-      "source": "stella-nomine-festival.com",
-      "url": "https://www.stella-nomine-festival.com/",
-      "type": "festival",
-      "scene": "darkwave"
-    },
-    {
       "date": "2027-08-17",
       "time": "--:--",
       "title": "Carlswerk Victoria // The Cult // 17.08.2027",
@@ -909,6 +814,30 @@
       "tags": "post-punk",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-08-17-the-cult",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-09-25",
+      "time": "18:00",
+      "title": "THE MISSION",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/the-mission-1",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-10-06",
+      "time": "19:00",
+      "title": "MOI DIX MOIS",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "gothic",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/moi-dix-mois",
+      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -922,18 +851,6 @@
       "source": "clubbahnhofehrenfeld.de",
       "url": "https://www.clubbahnhofehrenfeld.de/events/12076/13-11-2027-conic-rose-5055638-2",
       "scene": "psych"
-    },
-    {
-      "date": "2027-11-26",
-      "time": "12:00",
-      "title": "Plage Noire (26.–27.11.2027)",
-      "venue": "Weissenhäuser Strand",
-      "city": "Wangels",
-      "tags": "festival, gothic, darkwave, ebm",
-      "source": "plagenoire.de",
-      "url": "https://www.plagenoire.de/",
-      "type": "festival",
-      "scene": "darkwave"
     }
   ]
 }
