@@ -53,7 +53,7 @@ DARKWAVE_CORE_TERMS = {
     "noise-rock", "noise rock", "noise-punk", "noise punk",
     "harsh noise", "power electronics",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
-    "just like heaven",
+    "just like heaven",}
 import unicodedata
 
 # Optionale Venue-Aliase, falls zwei Scraper denselben Club leicht anders schreiben
