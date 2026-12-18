@@ -229,22 +229,37 @@ def scrape():
             if not title or not raw_date:
                 continue
 
+            if is_party_page:
+                log(f"  [LMH Party Debug] Titel='{title}' | Datum='{raw_date}' | Ort='{raw_loc}'")
+
             blob = f"{title}\n{desc}"
             low_blob = blob.lower()
             if any(w in low_blob for w in ("wird verlegt", "verlegt auf", "abgesagt", "cancelled")):
+                if is_party_page:
+                    log(f"    -> Raus wegen Verlegung/Absage: {title}")
                 continue
             if any(bad in low_blob for bad in STRICT_BLACKLIST):
+                if is_party_page:
+                    log(f"    -> Raus wegen STRICT_BLACKLIST: {title}")
                 continue
 
             if not _is_in_live_music_hall(title, raw_loc):
+                if is_party_page:
+                    log(f"    -> Raus wegen Location: {title} ({raw_loc})")
                 continue
 
             date_str, time_str = _parse_wix_date_parts(raw_date)
             if not is_valid_event_date(date_str):
+                if is_party_page:
+                    log(f"    -> Raus wegen Datum: {title} ({raw_date} -> {date_str})")
                 continue
 
             matched, hits = check_match(blob, title=title)
-            if not matched:
+            if is_party_page:
+                log(f"    -> check_match: matched={matched}, hits={hits}")
+                if not hits:
+                    hits = ["party"]
+            elif not matched:
                 continue
 
             key = (date_str, title.lower())
