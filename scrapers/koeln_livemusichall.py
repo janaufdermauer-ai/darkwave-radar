@@ -42,14 +42,15 @@ _PARTY_INCLUDE_RE = re.compile(
     r"\b("
     r"depeche mode|darkwave|dark wave|post-?punk|coldwave|goth|gothic|"
     r"wave|synth|ebm|industrial|new wave|ndw|batcave|minimal|futurepop|"
-    r"alternative|indie|grunge|shoegaze|psych|stoner|doom|fuzz|80'?s|90'?s"
+    r"shoegaze|psych|stoner|doom|fuzz"
     r")\b",
     re.I,
 )
 _PARTY_EXCLUDE_RE = re.compile(
     r"\b("
     r"mamma mia|disney|abifun|bravo|karneval|shrek|daytime|schlager|"
-    r"hip[- ]?hop|rnb|r&b|reggaeton|ballermann|kinder|ü30|ü40|köln xxl|bed by 10pm"
+    r"hip[- ]?hop|rnb|r&b|reggaeton|ballermann|kinder|ü30|ü40|köln xxl|"
+    r"bed by 10pm|alternative 90"
     r")\b",
     re.I,
 )
