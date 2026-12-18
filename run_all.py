@@ -43,7 +43,6 @@ SCRAPERS = [
     koeln_mtc.scrape,
     koeln_cbe.scrape,
     koeln_helios37.scrape,
-    festivals.scrape,
 ]
 
 
