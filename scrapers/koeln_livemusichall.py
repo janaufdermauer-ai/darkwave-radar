@@ -13,7 +13,10 @@ from common import (
     log,
 )
 
-URL = "https://www.livemusichall.de/veranstaltungen"
+URLS = [
+    ("https://www.livemusichall.de/veranstaltungen", False),
+    ("https://www.livemusichall.de/parties", True),
+]
 
 _MONTHS = {
     "jan": "01", "januar": "01",
@@ -56,7 +59,7 @@ def _find_event_frame(page):
     return page.main_frame
 
 
-def _fetch_overview_html(attempts=2):
+def _fetch_overview_html(url, attempts=2):
     last_err = None
     for attempt in range(1, attempts + 1):
         try:
@@ -71,9 +74,9 @@ def _fetch_overview_html(attempts=2):
                 page.set_default_timeout(15000)
 
                 try:
-                    page.goto(URL, wait_until="domcontentloaded", timeout=20000)
+                    page.goto(url, wait_until="domcontentloaded", timeout=20000)
                 except Exception as nav_err:
-                    log(f"  [Live Music Hall] Navigation-Hinweis: {nav_err}")
+                    log(f"  [Live Music Hall] Navigation-Hinweis ({url}): {nav_err}")
 
                 page.wait_for_selector('li[data-hook="event-list-item"]', timeout=12000)
                 page.wait_for_timeout(600)
@@ -99,7 +102,7 @@ def _fetch_overview_html(attempts=2):
                         btn = target_frame.get_by_role("button", name=re.compile(r"Mehr laden", re.I))
 
                     if btn.count() == 0:
-                        log(f"  [Live Music Hall] Kein 'Mehr laden'-Button mehr (nach {step - 1} Klicks).")
+                        log(f"  [Live Music Hall] Kein 'Mehr laden'-Button mehr ({url}, nach {step - 1} Klicks).")
                         break
 
                     prev_count = target_frame.locator('li[data-hook="event-list-item"]').count()
@@ -110,9 +113,9 @@ def _fetch_overview_html(attempts=2):
                             timeout=6000,
                         )
                         new_count = target_frame.locator('li[data-hook="event-list-item"]').count()
-                        log(f"  [Live Music Hall] Mehr laden #{step}: {prev_count} -> {new_count} Items")
+                        log(f"  [Live Music Hall] Mehr laden #{step} ({url}): {prev_count} -> {new_count} Items")
                     except Exception as click_err:
-                        log(f"  [Live Music Hall] Mehr laden Stopp bei Schritt {step}: {click_err}")
+                        log(f"  [Live Music Hall] Mehr laden Stopp bei Schritt {step} ({url}): {click_err}")
                         break
 
                 html = target_frame.content()
@@ -123,11 +126,11 @@ def _fetch_overview_html(attempts=2):
                 return html
         except Exception as e:
             last_err = e
-            log(f"  [Live Music Hall] Versuch {attempt}/{attempts} fehlgeschlagen: {e}")
+            log(f"  [Live Music Hall] Versuch {attempt}/{attempts} fehlgeschlagen ({url}): {e}")
             if attempt < attempts:
                 time.sleep(2)
 
-    raise RuntimeError(f"Playwright-Fehler Live Music Hall: {last_err}")
+    raise RuntimeError(f"Playwright-Fehler Live Music Hall ({url}): {last_err}")
 
 
 def _parse_wix_date_parts(raw_text, fallback_year=2026):
@@ -169,7 +172,7 @@ def _is_in_live_music_hall(title, location_text):
     return True
 
 
-def _build_tags_str(hits, title, desc, time_str):
+def _build_tags_str(hits, title, desc, time_str, is_party_page=False):
     tags_list = list(dict.fromkeys(hits))
     start_hour = -1
     if time_str and ":" in time_str:
@@ -179,83 +182,91 @@ def _build_tags_str(hits, title, desc, time_str):
             start_hour = -1
 
     blob_lower = f"{title} {desc}".lower()
-    is_party = (start_hour >= 22 or 0 <= start_hour <= 4) or any(w in blob_lower for w in _PARTY_KEYWORDS)
+    is_party = (
+        is_party_page
+        or (start_hour >= 22 or 0 <= start_hour <= 4)
+        or any(w in blob_lower for w in _PARTY_KEYWORDS)
+    )
     if is_party and "party" not in [t.lower() for t in tags_list]:
         tags_list.append("party")
 
-    return ", ".join(tags_list)[:120]
+    return ", ".join(tags_list)[:120], is_party
 
 
 def scrape():
     log("\n=== LIVE MUSIC HALL KÖLN (livemusichall.de) ===")
-    try:
-        html = _fetch_overview_html(attempts=2)
-    except Exception as e:
-        log(f"  [Live Music Hall Playwright-Fehler] {e}")
-        return []
-
-    soup = BeautifulSoup(html, "html.parser")
-    items = soup.select('li[data-hook="event-list-item"]')
-    log(f"  [Live Music Hall] {len(items)} event-list-item Elemente insgesamt geladen.")
-
     results = []
     seen = set()
 
-    for item in items:
-        title_el = item.select_one('[data-hook="ev-list-item-title"]')
-        date_el = item.select_one('[data-hook="date"]') or item.select_one('[data-hook="ev-full-date-location"]')
-        loc_el = item.select_one('[data-hook="ev-full-date-location"]') or item.select_one('[data-hook="location"]')
-        desc_el = item.select_one('[data-hook="ev-list-item-description"]')
-        link_el = (
-            item.select_one('a[href*="/event-details/"][href]')
-            or item.select_one('a[data-hook="ev-rsvp-button"][href]')
-            or item.select_one('a[href*="/events/"][href]')
-        )
-
-        title = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else ""
-        raw_date = " ".join(date_el.get_text(" ", strip=True).split()) if date_el else ""
-        raw_loc = " ".join(loc_el.get_text(" ", strip=True).split()) if loc_el else ""
-        desc = " ".join(desc_el.get_text(" ", strip=True).split()) if desc_el else ""
-        ev_url = urljoin(URL, link_el["href"].strip()) if link_el else URL
-
-        if not title or not raw_date:
+    for url, is_party_page in URLS:
+        try:
+            html = _fetch_overview_html(url, attempts=2)
+        except Exception as e:
+            log(f"  [Live Music Hall Playwright-Fehler] {e}")
             continue
 
-        blob = f"{title}\n{desc}"
-        low_blob = blob.lower()
-        if any(w in low_blob for w in ("wird verlegt", "verlegt auf", "abgesagt", "cancelled")):
-            continue
-        if any(bad in low_blob for bad in STRICT_BLACKLIST):
-            continue
+        soup = BeautifulSoup(html, "html.parser")
+        items = soup.select('li[data-hook="event-list-item"]')
+        log(f"  [Live Music Hall] {len(items)} event-list-item Elemente geladen ({url}).")
 
-        if not _is_in_live_music_hall(title, raw_loc):
-            continue
+        for item in items:
+            title_el = item.select_one('[data-hook="ev-list-item-title"]')
+            date_el = item.select_one('[data-hook="date"]') or item.select_one('[data-hook="ev-full-date-location"]')
+            loc_el = item.select_one('[data-hook="ev-full-date-location"]') or item.select_one('[data-hook="location"]')
+            desc_el = item.select_one('[data-hook="ev-list-item-description"]')
+            link_el = (
+                item.select_one('a[href*="/event-details/"][href]')
+                or item.select_one('a[data-hook="ev-rsvp-button"][href]')
+                or item.select_one('a[href*="/events/"][href]')
+            )
 
-        date_str, time_str = _parse_wix_date_parts(raw_date)
-        if not is_valid_event_date(date_str):
-            continue
+            title = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else ""
+            raw_date = " ".join(date_el.get_text(" ", strip=True).split()) if date_el else ""
+            raw_loc = " ".join(loc_el.get_text(" ", strip=True).split()) if loc_el else ""
+            desc = " ".join(desc_el.get_text(" ", strip=True).split()) if desc_el else ""
+            ev_url = urljoin(url, link_el["href"].strip()) if link_el else url
 
-        matched, hits = check_match(blob, title=title)
-        if not matched:
-            continue
+            if not title or not raw_date:
+                continue
 
-        key = (date_str, title.lower())
-        if key in seen:
-            continue
-        seen.add(key)
+            blob = f"{title}\n{desc}"
+            low_blob = blob.lower()
+            if any(w in low_blob for w in ("wird verlegt", "verlegt auf", "abgesagt", "cancelled")):
+                continue
+            if any(bad in low_blob for bad in STRICT_BLACKLIST):
+                continue
 
-        tags_str = _build_tags_str(hits, title, desc, time_str)
-        log(f"  [Live Music Hall] {date_str} | {title} -> TREFFER ({tags_str})")
-        results.append({
-            "date": date_str,
-            "time": time_str,
-            "title": title[:160],
-            "venue": "Live Music Hall",
-            "city": "Köln",
-            "tags": tags_str,
-            "source": "livemusichall.de",
-            "url": ev_url,
-        })
+            if not _is_in_live_music_hall(title, raw_loc):
+                continue
+
+            date_str, time_str = _parse_wix_date_parts(raw_date)
+            if not is_valid_event_date(date_str):
+                continue
+
+            matched, hits = check_match(blob, title=title)
+            if not matched:
+                continue
+
+            key = (date_str, title.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+
+            tags_str, is_party = _build_tags_str(hits, title, desc, time_str, is_party_page=is_party_page)
+            log(f"  [Live Music Hall] {date_str} | {title} -> TREFFER ({tags_str})")
+            entry = {
+                "date": date_str,
+                "time": time_str,
+                "title": title[:160],
+                "venue": "Live Music Hall",
+                "city": "Köln",
+                "tags": tags_str,
+                "source": "livemusichall.de",
+                "url": ev_url,
+            }
+            if is_party:
+                entry["type"] = "PARTY"
+            results.append(entry)
 
     results.sort(key=lambda x: (x["date"], x["time"]))
     return results
