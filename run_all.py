@@ -19,7 +19,6 @@ from scrapers import (
     koeln_mtc,
     koeln_cbe,
     koeln_helios37,
-    festivals,
 )
 
 # Leer lassen [] für ALLE Venues.
