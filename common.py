@@ -53,20 +53,7 @@ DARKWAVE_CORE_TERMS = {
     "noise-rock", "noise rock", "noise-punk", "noise punk",
     "harsh noise", "power electronics",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
-    "just like heaven",}
-import unicodedata
-
-# Optionale Venue-Aliase, falls zwei Scraper denselben Club leicht anders schreiben
-VENUE_ALIASES = {
-    "gebaeude 9": "gebaude 9",
-    "gebäude 9": "gebaude 9",
-    "carlswerk victoria": "carlswerk victoria",
-    "carlswerk": "carlswerk victoria",
-    "sonic ballroom": "sonic ballroom",
-    "kult41": "kult41",
-    "kult 41": "kult41",
-    "asimetric bar": "asimetric bar",
-    "asimetric": "asimetric bar",
+    "just like heaven",
 }
 
 DARKWAVE_WEAK_TERMS = {
@@ -111,10 +98,6 @@ PSYCH_KEYWORDS = [
     "prog rock", "progressive rock",
     "psychedelic", "stoner", "fuzz", "doom", "drone",
 ]
-def _strip_accents(text: str) -> str:
-    s = unicodedata.normalize("NFD", text or "")
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    return s.lower().replace("å", "a").replace("ø", "o").replace("ß", "ss")
 
 PSYCH_BANDS = [
     "green lung", "colour haze", "kadavar", "all them witches", "king buffalo",
@@ -150,9 +133,6 @@ PSYCH_WEAK_TERMS = {
     "prog rock",
     "progressive rock",
 }
-def normalize_venue(venue: str) -> str:
-    v = re.sub(r"[^a-z0-9]+", " ", _strip_accents(venue)).strip()
-    return VENUE_ALIASES.get(v, v)
 
 PSYCH_EXCLUDE_TERMS = (
     "post punk", "post-punk", "synthpop", "synth-pop", "ebm", "dark electro", "minimal wave", "coldwave", "cold wave",
@@ -164,14 +144,6 @@ PSYCH_EXCLUDE_TERMS = (
 # Gemeinsame Basis-Listen (für Rückwärtskompatibilität & schnelle Checks)
 KEYWORDS = list(dict.fromkeys(DARKWAVE_KEYWORDS + PSYCH_KEYWORDS))
 BAND_WHITELIST = list(dict.fromkeys(DARKWAVE_BANDS + PSYCH_BANDS))
-def _clean_title_tokens(title: str) -> tuple[str, str]:
-    """
-    Liefert (vollstaendiger_titel_normalisiert, hauptact_normalisiert).
-    Entfernt dabei Ortszusätze in Klammern wie [Haugesund] oder (UK).
-    """
-    s = _strip_accents(title)
-    s = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", s)
-    full_norm = re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 AMBIGUOUS_BANDS = {
     "health", "trust", "low", "air", "spleen", "editors", "suicide",
@@ -229,9 +201,6 @@ MONTHS = {
     "august": 8, "aug": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
     "november": 11, "nov": 11, "dezember": 12, "dez": 12,
 }
-    lead_raw = re.split(r"\s*(?:/|\+|&|,|feat\.|with|support:?|special guest)\s*", s)[0]
-    lead_norm = re.sub(r"[^a-z0-9]+", " ", lead_raw).strip()
-    return full_norm, lead_norm
 
 NOW = datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
@@ -239,9 +208,6 @@ MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
 _ARTIST_CACHE = None
-def _is_party_title(title: str) -> bool:
-    t = _strip_accents(title)
-    return bool(re.search(r"\b(party|dj|clubnacht|tanz|disco|aftershow)\b", t))
 
 _TITLE_NOISE_RE = re.compile(
     r"\s*(?:[-–—|/:]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
@@ -251,9 +217,6 @@ _TITLE_NOISE_RE = re.compile(
 
 def is_valid_event_date(date_str):
     if not date_str or "????" in date_str:
-def _is_same_event(ev_a: dict, ev_b: dict) -> bool:
-    """Prüft konservativ, ob zwei Einträge eindeutig dasselbe Event beschreiben."""
-    if (ev_a.get("date") or "").strip() != (ev_b.get("date") or "").strip():
         return False
     return TODAY <= date_str <= MAX_FUTURE_DATE
 
@@ -451,8 +414,6 @@ def classify_event_type(title, text="", tags=None, source=""):
 # ==============================================================================
 # AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> BANDCAMP -> WIKIDATA)
 # ==============================================================================
-    if normalize_venue(ev_a.get("venue", "")) != normalize_venue(ev_b.get("venue", "")):
-        return False
 
 def _load_artist_cache():
     global _ARTIST_CACHE
@@ -466,12 +427,7 @@ def _load_artist_cache():
         else:
             _ARTIST_CACHE = {}
     return _ARTIST_CACHE
-    # Konzert und Party am selben Abend im selben Laden nicht versehentlich verschmelzen
-    if _is_party_title(ev_a.get("title", "")) != _is_party_title(ev_b.get("title", "")):
-        return False
 
-    full_a, lead_a = _clean_title_tokens(ev_a.get("title", ""))
-    full_b, lead_b = _clean_title_tokens(ev_b.get("title", ""))
 
 def save_artist_cache():
     if _ARTIST_CACHE is not None:
@@ -480,22 +436,13 @@ def save_artist_cache():
             os.makedirs(parent, exist_ok=True)
         with open(ARTIST_CACHE_FILE, "w", encoding="utf-8") as f:
             json.dump(_ARTIST_CACHE, f, ensure_ascii=False, indent=2)
-    if not full_a or not full_b:
-        return False
 
-    # 1. Vollständiger bereinigter Titel identisch
-    if full_a == full_b:
-        return True
 
 def extract_clean_artist_name(title):
     t = re.sub(r"^(?:club\s+volta|carlswerk\s+victoria)\s*//\s*", "", str(title or "").strip(), flags=re.I)
     t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
     return t
-    # 2. Hauptact identisch (mind. 3 Zeichen, um Zufallstreffer zu vermeiden)
-    if len(lead_a) >= 3 and lead_a == lead_b:
-        return True
 
-    return False
 
 def extract_candidate_artists(title):
     raw = extract_clean_artist_name(title)
@@ -509,16 +456,9 @@ def extract_candidate_artists(title):
         first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:•")
         if len(first_act) >= 2 and first_act not in candidates:
             candidates.append(first_act)
-def _has_real_url(ev: dict) -> bool:
-    u = (ev.get("url") or "").strip()
-    return bool(u) and u != "#" and "duckduckgo.com" not in u
 
     return candidates[:2]
 
-def _pick_better_event(existing: dict, candidate: dict) -> dict:
-    """Behält den hochwertigeren Eintrag (Direkt-URL > Uhrzeit > Tags) und ergänzt fehlende Felder."""
-    ex_url = _has_real_url(existing)
-    ca_url = _has_real_url(candidate)
 
 def _lookup_bandcamp_genres(artist):
     genres = []
@@ -531,23 +471,9 @@ def _lookup_bandcamp_genres(artist):
         )
         if not r.ok:
             return []
-    if ca_url and not ex_url:
-        winner, loser = dict(candidate), existing
-    elif ex_url and not ca_url:
-        winner, loser = dict(existing), candidate
-    else:
-        ex_score = (1 if existing.get("time") else 0) + len(existing.get("tags") or "")
-        ca_score = (1 if candidate.get("time") else 0) + len(candidate.get("tags") or "")
-        winner, loser = (dict(candidate), existing) if ca_score > ex_score else (dict(existing), candidate)
 
         soup = BeautifulSoup(r.text, "html.parser")
         target_low = artist.strip().lower()
-    if not winner.get("time") and loser.get("time"):
-        winner["time"] = loser["time"]
-    if not winner.get("tags") and loser.get("tags"):
-        winner["tags"] = loser["tags"]
-    if not _has_real_url(winner) and _has_real_url(loser):
-        winner["url"] = loser["url"]
 
         for res in soup.select("li.searchresult"):
             heading_el = res.select_one(".heading a") or res.select_one(".heading")
@@ -556,7 +482,6 @@ def _lookup_bandcamp_genres(artist):
             found_name = " ".join(heading_el.get_text(" ", strip=True).split()).lower()
             if found_name != target_low:
                 continue
-    return winner
 
             genre_el = res.select_one(".genre")
             if genre_el:
@@ -571,16 +496,8 @@ def _lookup_bandcamp_genres(artist):
                     tag = part.strip().lower()
                     if tag:
                         genres.append(tag)
-def deduplicate_events(events: list[dict]) -> list[dict]:
-    """Entfernt ausschließlich eindeutig doppelte Events über alle Scraper hinweg."""
-    unique: list[dict] = []
 
             if genres:
-    for ev in events:
-        matched_idx = None
-        for idx, existing in enumerate(unique):
-            if _is_same_event(existing, ev):
-                matched_idx = idx
                 break
 
         time.sleep(0.2)
@@ -700,10 +617,7 @@ def save_events_json(events, filename="events.json"):
                     ev.get("title", ""),
                     tags=ev.get("tags", ""),
                 )
-        if matched_idx is None:
             unique.append(ev)
-        else:
-            unique[matched_idx] = _pick_better_event(unique[matched_idx], ev)
 
     unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
     output = {
