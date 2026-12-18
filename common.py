@@ -1,11 +1,14 @@
 from datetime import datetime
+import json
+import re
+import unicodedata
+from pathlib import Path
+
 
 def log(msg: str) -> None:
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] {msg}", flush=True)
 
-import re
-import unicodedata
 
 # Optionale Venue-Aliase, falls zwei Scraper denselben Club leicht anders schreiben
 VENUE_ALIASES = {
@@ -126,3 +129,11 @@ def deduplicate_events(events: list[dict]) -> list[dict]:
             unique[matched_idx] = _pick_better_event(unique[matched_idx], ev)
 
     return unique
+
+
+def save_events_json(events: list[dict], path: str = "events.json") -> None:
+    target = Path(path)
+    target.write_text(
+        json.dumps(events, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
