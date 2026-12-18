@@ -38,6 +38,21 @@ _WIX_DATE_RE = re.compile(
     re.I,
 )
 _PARTY_KEYWORDS = ("party", "dj", "clubnacht", "dance", "disco", "aftershow")
+_PARTY_INCLUDE_RE = re.compile(
+    r"\b("
+    r"depeche mode|darkwave|dark wave|post-?punk|coldwave|goth|gothic|"
+    r"wave|synth|ebm|industrial|new wave|ndw|batcave|minimal|futurepop|"
+    r"alternative|indie|grunge|shoegaze|psych|stoner|doom|fuzz|80'?s|90'?s"
+    r")\b",
+    re.I,
+)
+_PARTY_EXCLUDE_RE = re.compile(
+    r"\b("
+    r"mamma mia|disney|abifun|bravo|karneval|shrek|daytime|schlager|"
+    r"hip[- ]?hop|rnb|r&b|reggaeton|ballermann|kinder|ü30|ü40|köln xxl|bed by 10pm"
+    r")\b",
+    re.I,
+)
 _RELOCATED_MARKERS = (
     "verlegt in",
     "im helios37",
@@ -161,10 +176,12 @@ def _parse_wix_date_parts(raw_text, fallback_year=2026):
     return "", ""
 
 
-def _is_in_live_music_hall(title, location_text):
+def _is_in_live_music_hall(title, location_text, is_party_page=False):
     t_low = title.lower()
     if any(marker in t_low for marker in _RELOCATED_MARKERS):
         return False
+    if is_party_page:
+        return True
     if location_text:
         loc_low = location_text.lower()
         if "live music hall" not in loc_low and "lichtstraße 30" not in loc_low:
@@ -229,38 +246,30 @@ def scrape():
             if not title or not raw_date:
                 continue
 
-            if is_party_page:
-                log(f"  [LMH Party Debug] Titel='{title}' | Datum='{raw_date}' | Ort='{raw_loc}'")
-
             blob = f"{title}\n{desc}"
             low_blob = blob.lower()
             if any(w in low_blob for w in ("wird verlegt", "verlegt auf", "abgesagt", "cancelled")):
-                if is_party_page:
-                    log(f"    -> Raus wegen Verlegung/Absage: {title}")
                 continue
             if any(bad in low_blob for bad in STRICT_BLACKLIST):
-                if is_party_page:
-                    log(f"    -> Raus wegen STRICT_BLACKLIST: {title}")
                 continue
 
-            if not _is_in_live_music_hall(title, raw_loc):
-                if is_party_page:
-                    log(f"    -> Raus wegen Location: {title} ({raw_loc})")
+            if not _is_in_live_music_hall(title, raw_loc, is_party_page=is_party_page):
                 continue
 
             date_str, time_str = _parse_wix_date_parts(raw_date)
             if not is_valid_event_date(date_str):
-                if is_party_page:
-                    log(f"    -> Raus wegen Datum: {title} ({raw_date} -> {date_str})")
                 continue
 
-            matched, hits = check_match(blob, title=title)
             if is_party_page:
-                log(f"    -> check_match: matched={matched}, hits={hits}")
+                if _PARTY_EXCLUDE_RE.search(blob) or not _PARTY_INCLUDE_RE.search(blob):
+                    continue
+                matched, hits = check_match(blob, title=title)
                 if not hits:
                     hits = ["party"]
-            elif not matched:
-                continue
+            else:
+                matched, hits = check_match(blob, title=title)
+                if not matched:
+                    continue
 
             key = (date_str, title.lower())
             if key in seen:
