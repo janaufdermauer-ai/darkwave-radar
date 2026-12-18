@@ -1,5 +1,5 @@
 {
-  "updated_at": "18.12.2026, 11:49 Uhr",
+  "updated_at": "18.12.2026, 11:58 Uhr",
   "events": [
     {
       "date": "2026-12-19",
@@ -38,6 +38,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2026-12-26",
+      "time": "23:00",
+      "title": "DEPECHE MODE – PARTY FOR THE LIVING",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "party",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/depeche-mode-party-for-the-living-8",
+      "type": "PARTY",
+      "scene": "darkwave"
+    },
+    {
       "date": "2026-12-27",
       "time": "17:00",
       "title": "Plusminty",
@@ -47,6 +59,18 @@
       "tags": "post-punk, no wave, wave",
       "source": "asimmetric.de",
       "url": "https://asimmetric.de/#:~:text=Plusminty",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "23:00",
+      "title": "ALTERNATIVE 90'S",
+      "venue": "Live Music Hall",
+      "city": "Köln",
+      "tags": "party",
+      "source": "livemusichall.de",
+      "url": "https://www.livemusichall.de/event-details/alternative-90s-17",
+      "type": "PARTY",
       "scene": "darkwave"
     },
     {
