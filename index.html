@@ -860,7 +860,7 @@
           <button class="filter-btn active" data-type="ALL">Alle</button>
           <button class="filter-btn" data-type="CONCERT">Konzerte</button>
           <button class="filter-btn" data-type="PARTY">Party / DJ</button>
-          <button class="filter-btn" data-type="FESTIVAL">Festivals</button>
+          <!-- <button class="filter-btn" data-type="FESTIVAL">Festivals</button> -->
         </div>
 
         <div class="btn-group" id="utilityFilterGroup">
@@ -1108,7 +1108,7 @@
 
       if (ev.type) {
         const t = String(ev.type).toUpperCase();
-        if (t === "FESTIVAL") return "FESTIVAL";
+        // if (t === "FESTIVAL") return "FESTIVAL";
         if (t === "PARTY") {
           if (!hasExplicitPartyWord && CONCERT_SIGNALS_RE.test(title)) {
             return "CONCERT";
@@ -1118,13 +1118,13 @@
         if (t === "CONCERT") return "CONCERT";
       }
 
-      if (
-        tags.includes("festival") ||
-        title.includes("festival") ||
-        title.includes("wave-gotik-treffen")
-      ) {
-        return "FESTIVAL";
-      }
+      // if (
+      //   tags.includes("festival") ||
+      //   title.includes("festival") ||
+      //   title.includes("wave-gotik-treffen")
+      // ) {
+      //   return "FESTIVAL";
+      // }
       if (
         hasExplicitPartyWord ||
         tags.includes("dj") ||
@@ -1182,7 +1182,7 @@
         ALL: "Alle",
         CONCERT: "Konzerte",
         PARTY: "Party / DJ",
-        FESTIVAL: "Festivals",
+        // FESTIVAL: "Festivals",
       };
 
       document.querySelectorAll("#typeFilter .filter-btn").forEach(btn => {
