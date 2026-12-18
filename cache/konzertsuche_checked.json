@@ -463,5 +463,154 @@
   "https://www.konzertsuche.de/konzert/ami-warning-club-bahnhof-ehrenfeld-cbe-13-maerz": {
     "ts": 1797589888.8973846,
     "event": null
+  },
+  "https://www.konzertsuche.de/konzert/dicht-ergreifend-die-kantine-18-februar": {
+    "ts": 1797590963.6761549,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bibiza-stadtgarten-24-april": {
+    "ts": 1797590966.5574155,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/evnne-die-kantine-19-februar": {
+    "ts": 1797590969.0899193,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/isak-danielson-stadtgarten-koeln-27-april": {
+    "ts": 1797590972.8140182,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kate-voegele-yuca-15-maerz": {
+    "ts": 1797590975.4683158,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/achtung-baby-die-kantine-19-februar": {
+    "ts": 1797590978.0142238,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/birdpen-jaki-klub-im-stadtgarten-4-mai": {
+    "ts": 1797590981.0946107,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/yosho-yuca-16-maerz": {
+    "ts": 1797590984.1125226,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kovacs-die-kantine-yard-club-21-februar": {
+    "ts": 1797590986.5513709,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/felipe-baldomir-stadtgarten-koeln-6-mai": {
+    "ts": 1797590989.245024,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kahraman-deniz-club-bahnhof-ehrenfeld-16-maerz": {
+    "ts": 1797590992.0885568,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tutti-bounce-yard-club-22-februar": {
+    "ts": 1797590994.6672766,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/paul-smith-stadtgarten-koeln-8-mai": {
+    "ts": 1797590998.249186,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/thylacine-club-bahnhof-ehrenfeld-18-maerz": {
+    "ts": 1797591001.3703127,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/michael-schulte-carlswerk-victoria-23-februar": {
+    "ts": 1797591004.4183276,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/abigail-lapell-jaki-klub-im-stadtgarten-3-juni": {
+    "ts": 1797591007.6846116,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jace-yuca-19-maerz": {
+    "ts": 1797591009.8035758,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/casey-lowery-die-kantine-24-februar": {
+    "ts": 1797591012.5685744,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/el-flecha-negra-jaki-klub-im-stadtgarten-14-oktober": {
+    "ts": 1797591015.4221768,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/moses-boyd-club-bahnhof-ehrenfeld-21-maerz": {
+    "ts": 1797591017.7398221,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/mad-caddies-die-kantine-24-februar": {
+    "ts": 1797591021.4819543,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/razz-club-bahnhof-ehrenfeld-24-maerz": {
+    "ts": 1797591023.8738158,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kuult-die-kantine-26-februar": {
+    "ts": 1797591026.474639,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/dan-croll-yuca-24-maerz": {
+    "ts": 1797591028.7364233,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bernth-die-kantine-26-februar": {
+    "ts": 1797591031.2815747,
+    "event": {
+      "date": "2027-02-26",
+      "time": "19:00",
+      "title": "Bernth",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "progressive rock, stoner, fuzz, doom",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/bernth-die-kantine-26-februar"
+    }
+  },
+  "https://www.konzertsuche.de/konzert/bexblu-paul-stephan-world-tour-cologne-yuca-27-maerz": {
+    "ts": 1797591033.820238,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/haiden-henderson-die-kantine-28-februar": {
+    "ts": 1797591036.4036732,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/prettyfacecapi-club-bahnhof-ehrenfeld-27-maerz": {
+    "ts": 1797591038.8602142,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tx2-die-kantine-2-maerz": {
+    "ts": 1797591041.1497383,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/9-jahre-chin-chin-seven-sins-club-bahnhof-ehrenfeld-28-maerz": {
+    "ts": 1797591043.6555216,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/the-menzingers-the-flatliners-die-kantine-3-maerz": {
+    "ts": 1797591047.1253896,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/brooke-combe-club-bahnhof-ehrenfeld-29-maerz": {
+    "ts": 1797591049.6952178,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jake-vaadeland-die-kantine-4-maerz": {
+    "ts": 1797591052.5612762,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/erda-club-bahnhof-ehrenfeld-30-maerz": {
+    "ts": 1797591055.3986096,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/anna-grey-die-kantine-4-maerz": {
+    "ts": 1797591058.0499208,
+    "event": null
   }
 }

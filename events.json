@@ -1,5 +1,5 @@
 {
-  "updated_at": "18.12.2026, 10:28 Uhr",
+  "updated_at": "18.12.2026, 10:47 Uhr",
   "events": [
     {
       "date": "2026-12-19",
@@ -468,6 +468,18 @@
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Bahnhof%20Motte",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-02-26",
+      "time": "19:00",
+      "title": "Bernth",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "progressive rock, stoner, fuzz, doom",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/bernth-die-kantine-26-februar",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-02-27",
