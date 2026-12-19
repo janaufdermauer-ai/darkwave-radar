@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>Datenschutz · Szene-Radar Rheinland</title>
+  <style>
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-500.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-700.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #0b0b0d;
+      --surface: #131316;
+      --border: #2c2c35;
+      --text: #f3f2ee;
+      --text-soft: #dcdad4;
+      --muted: #9896a3;
+      --radius: 3px;
+      --font-main: 'futura-pt', 'Futura PT', 'Futura', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-main); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .back-link {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius);
+    }
+
+    .back-link:hover { color: var(--text); border-color: var(--text); }
+
+    main {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    p { color: var(--muted); margin-bottom: 10px; }
+    a { color: var(--text-soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a class="brand" href="index.html">SZENE-RADAR RHEINLAND</a>
+      <a class="back-link" href="index.html">← Zurück</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Datenschutzerklärung</h1>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
+        [Dein Vor- und Nachname], [Deine Straße und Hausnummer], [PLZ Ort]<br />
+        E-Mail: <a href="mailto:[deine-email@beispiel.de]">[deine-email@beispiel.de]</a>
+      </p>
+
+      <h2>2. Hosting (GitHub Pages)</h2>
+      <p>
+        Diese Website wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet.
+        Beim Aufruf der Website werden durch den Hoster automatisch technische Informationen (z. B. IP-Adresse, Zeitpunkt des Zugriffs, Browsertyp)
+        in Server-Logfiles verarbeitet, um den sicheren Betrieb der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+
+      <h2>3. Lokaler Speicher (localStorage)</h2>
+      <p>
+        Diese Website setzt keine Tracking-Cookies und nutzt kein Analyse-Tool.
+        Lediglich deine gewählte Ansicht (Darkwave vs. Psych/Stoner) sowie deine gemerkten Termine (Merkliste)
+        werden ausschließlich lokal im Browser über <code>localStorage</code> gespeichert und nicht an einen Server übertragen.
+      </p>
+
+      <h2>4. Schriftarten</h2>
+      <p>
+        Die verwendeten Schriftarten (Jost) werden lokal von diesem Server geladen. Es findet keine Verbindung zu externen Schriftarten-Diensten wie Google Fonts statt.
+      </p>
+
+      <h2>5. Externe Links</h2>
+      <p>
+        Bei einem Klick auf einen externen Link (z. B. zu Veranstaltern, Bandcamp oder YouTube) verlässt du diese Website.
+        Für die Datenverarbeitung auf den Zielseiten sind die jeweiligen Anbieter verantwortlich.
+      </p>
+
+      <h2>6. Deine Rechte</h2>
+      <p>
+        Du hast im Rahmen der DSGVO jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung
+        deiner personenbezogenen Daten sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
