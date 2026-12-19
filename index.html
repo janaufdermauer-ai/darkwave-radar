@@ -45,8 +45,8 @@
       --festival-soft: var(--ochre-soft);
       --festival-border: var(--ochre-border);
     }
-    
-@font-face {
+
+    @font-face {
       font-family: 'Jost';
       font-style: normal;
       font-weight: 400;
@@ -74,7 +74,7 @@
       font-display: swap;
       src: url('fonts/jost-v20-latin-700.woff2') format('woff2');
     }
-    
+
     body.mood-psych {
       --bg: #0c0b09;
       --surface: #151310;
@@ -764,11 +764,32 @@
     .community-footer {
       text-align: center;
       margin-top: 24px;
-      padding: 8px 4px;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
+      padding: 12px 4px 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      margin-top: 4px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      border-bottom-color: var(--text);
     }
 
     @media (max-width: 680px) {
@@ -913,7 +934,15 @@
     </section>
 
     <main id="eventsContainer"></main>
-    <div class="community-footer">Unofficial Community Guide · Köln / Bonn &amp; Rheinland</div>
+    <footer class="community-footer">
+      <div>Unofficial Community Guide · Köln / Bonn &amp; Rheinland</div>
+      <div>Alle Angaben ohne Gewähr – bitte vor dem Besuch direkt beim Veranstalter prüfen.</div>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <span>·</span>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </footer>
   </div>
 
   <script>
