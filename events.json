@@ -1,5 +1,5 @@
 {
-  "updated_at": "18.12.2026, 12:04 Uhr",
+  "updated_at": "19.12.2026, 06:24 Uhr",
   "events": [
     {
       "date": "2026-12-19",
@@ -94,7 +94,7 @@
       "type": "concert",
       "tags": "post punk",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Korte%20Am%20Nil",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=2&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Korte%20Am%20Nil",
       "scene": "darkwave"
     },
     {
@@ -166,7 +166,7 @@
       "type": "concert",
       "tags": "psychedelic, fuzz",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=The%20Travis%20Bickle%20Experience",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=The%20Travis%20Bickle%20Experience",
       "scene": "psych"
     },
     {
