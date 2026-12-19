@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>Impressum · Szene-Radar Rheinland</title>
+  <style>
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-500.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Jost';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/jost-v15-latin-700.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #0b0b0d;
+      --surface: #131316;
+      --border: #2c2c35;
+      --text: #f3f2ee;
+      --text-soft: #dcdad4;
+      --muted: #9896a3;
+      --radius: 3px;
+      --font-main: 'futura-pt', 'Futura PT', 'Futura', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-main); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+      padding: 0 0 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin-bottom: 24px;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .back-link {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius);
+    }
+
+    .back-link:hover { color: var(--text); border-color: var(--text); }
+
+    main {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    p { color: var(--muted); margin-bottom: 10px; }
+    a { color: var(--text-soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a class="brand" href="index.html">SZENE-RADAR RHEINLAND</a>
+      <a class="back-link" href="index.html">← Zurück</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Impressum</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        [Dein Vor- und Nachname]<br />
+        [Deine Straße und Hausnummer]<br />
+        [PLZ Ort]<br />
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:[deine-email@beispiel.de]">[deine-email@beispiel.de]</a>
+      </p>
+
+      <h2>Haftung für Inhalte &amp; Termine</h2>
+      <p>
+        Szene-Radar Rheinland ist ein nicht-kommerzielles Community-Projekt.
+        Alle Angaben zu Terminen, Uhrzeiten, Veranstaltungsorten und Tickets erfolgen ohne Gewähr.
+        Bitte prüfe vor dem Besuch einer Veranstaltung stets die aktuellen Informationen direkt beim jeweiligen Veranstalter oder Club.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Seite enthält Links zu externen Websites Dritter (z. B. Clubs, Ticketanbieter, Bandcamp, YouTube),
+        auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.
+      </p>
+
+      <h2>Veranstaltung entfernen oder korrigieren</h2>
+      <p>
+        Wenn du Veranstalter oder Künstler bist und einen Eintrag korrigieren oder entfernen lassen möchtest,
+        schreib einfach eine kurze E-Mail an die oben genannte Adresse.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
