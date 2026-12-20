@@ -1,30 +1,6 @@
 {
-  "updated_at": "19.12.2026, 06:24 Uhr",
+  "updated_at": "20.12.2026, 06:25 Uhr",
   "events": [
-    {
-      "date": "2026-12-19",
-      "time": "21:00",
-      "title": "DEVOTIONAL Depeche Mode Special",
-      "venue": "Namenlos",
-      "city": "Bonn",
-      "type": "party",
-      "tags": "dark wave, new wave, wave, ebm",
-      "source": "Qrush",
-      "url": "https://qrushapp.de/eventfinder/bonn/events/devotional-depeche-mode-special-191226",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "23:00",
-      "title": "SPLEEN",
-      "venue": "MTC",
-      "city": "Köln",
-      "type": "party",
-      "tags": "spleen, party",
-      "source": "mtc-cologne.de",
-      "url": "https://www.mtc-cologne.de/about#:~:text=SPLEEN",
-      "scene": "darkwave"
-    },
     {
       "date": "2026-12-21",
       "time": "20:00",
@@ -214,7 +190,7 @@
       "type": "concert",
       "tags": "post-punk, experimental, deathrock",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Whippets",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Whippets",
       "scene": "darkwave"
     },
     {
@@ -418,7 +394,7 @@
       "type": "festival",
       "tags": "post-punk, experimental, psychedelic, doom",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Glut",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Glut",
       "scene": "both"
     },
     {
@@ -528,6 +504,18 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-03-13-trentemller",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-03-13",
+      "time": "18:00",
+      "title": "King Buffalo",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner metal, psychedelic, stoner, Ref: king buffalo",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-03-13",
