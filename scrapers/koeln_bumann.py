@@ -1,12 +1,11 @@
 import re
 from urllib.parse import urljoin
-from bs4 import BeautifulSoup
 from common import (
     STRICT_BLACKLIST,
     check_match,
     extract_date,
     extract_time,
-    fetch_html,
+    fetch_soup,
     is_valid_event_date,
     log,
 )
@@ -100,13 +99,10 @@ def scrape():
     seen = set()
 
     for url, is_party_page in URLS:
-        try:
-            html = fetch_html(url)
-        except Exception as e:
-            log(f"  [Bumann & Sohn Fehler] {url}: {e}")
+        soup = fetch_soup(url, timeout=15)
+        if not soup:
             continue
 
-        soup = BeautifulSoup(html, "html.parser")
         upcoming = soup.select(".eventlist--upcoming article.eventlist-event")
         log(f"  [Bumann & Sohn] {len(upcoming)} Upcoming-Events geladen ({url}).")
 
