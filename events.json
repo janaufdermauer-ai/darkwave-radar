@@ -1,5 +1,5 @@
 {
-  "updated_at": "21.12.2026, 06:51 Uhr",
+  "updated_at": "21.12.2026, 10:50 Uhr",
   "events": [
     {
       "date": "2026-12-21",
@@ -338,6 +338,18 @@
       "scene": "psych"
     },
     {
+      "date": "2027-02-11",
+      "time": "19:00",
+      "title": "BEAKS",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "post-punk, experimental",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/beaks",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-02-14",
       "time": "--:--",
       "title": "LIZZIE AND THE BANSHEES (UK)",
@@ -360,6 +372,18 @@
       "url": "https://www.konzertsuche.de/konzert/uncle-acid-conan-earth-tongue-die-kantine-15-februar",
       "type": "party",
       "scene": "psych"
+    },
+    {
+      "date": "2027-02-16",
+      "time": "19:00",
+      "title": "UGLY",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "post-rock",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/ugly",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-16",
@@ -602,6 +626,18 @@
       "scene": "psych"
     },
     {
+      "date": "2027-03-24",
+      "time": "19:00",
+      "title": "THE DHARMA CHAIN",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "shoegaze",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/the-dharma-chain",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-03-25",
       "time": "19:00",
       "title": "EMMA RUTH RUNDLE These Killing Times Tour 2027 Do. 25.03.2027 Einlass 19 Uhr, Beginn 20 Uh",
@@ -649,6 +685,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-03-30",
+      "time": "19:00",
+      "title": "TAKESHI'S CASHEW",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "krautrock",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/takeshis-cashew",
+      "type": "concert",
+      "scene": "psych"
+    },
+    {
       "date": "2027-04-01",
       "time": "19:00",
       "title": "Gothic Tumult",
@@ -657,6 +705,18 @@
       "tags": "post-punk, darkwave, new wave, wave",
       "source": "Kult41",
       "url": "https://kult41.de/events/gothic-tumult-23",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-06",
+      "time": "19:00",
+      "title": "PALES",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "industrial, noise",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/pales",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -671,6 +731,18 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-04-10-flower-face",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-11",
+      "time": "19:00",
+      "title": "DILES QUE NO ME MATEN",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "art rock, krautrock",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/diles-que-no-me-maten",
+      "type": "concert",
+      "scene": "both"
     },
     {
       "date": "2027-04-14",
@@ -695,6 +767,18 @@
       "source": "mtc-cologne.de",
       "url": "https://www.mtc-cologne.de/live-shows#:~:text=World%20News%20%E2%80%93%20Germany%202027%20Tour%20-%20K%C3%96LN%20I%20MTC%20Club",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-14",
+      "time": "19:00",
+      "title": "FOMIES",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "heavy psych, krautrock, garage rock, psychedelic, fuzz",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/fomies",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-04-16",
@@ -729,6 +813,18 @@
       "tags": "ebm, industrial",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler",
+      "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-22",
+      "time": "19:00",
+      "title": "M(H)AOL",
+      "venue": "Bumann & Sohn",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "bumannundsohn.de",
+      "url": "https://www.bumannundsohn.de/live/2027/mhaol",
       "type": "concert",
       "scene": "darkwave"
     },
