@@ -1,5 +1,5 @@
 {
-  "updated_at": "20.12.2026, 06:25 Uhr",
+  "updated_at": "21.12.2026, 06:51 Uhr",
   "events": [
     {
       "date": "2026-12-21",
@@ -108,6 +108,18 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-01-20-black-veil-brides",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-20",
+      "time": "20:00",
+      "title": "Smokemaster [Köln] / Taihr [Köln]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "progressive rock, psychedelic",
+      "source": "sonic-ballroom.de",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Smokemaster",
+      "scene": "psych"
     },
     {
       "date": "2027-01-23",
@@ -363,14 +375,14 @@
     },
     {
       "date": "2027-02-17",
-      "time": "--:--",
-      "title": "JAKUZI",
-      "venue": "YUCA",
+      "time": "19:00",
+      "title": "Jakuzi",
+      "venue": "Club Bahnhof Ehrenfeld",
       "city": "Köln",
-      "type": "festival",
-      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
-      "source": "clubbahnhofehrenfeld.de",
-      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
+      "tags": "post-punk, darkwave, new wave, wave, synthpop, dreampop",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/jakuzi-yuca-17-februar",
+      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -575,6 +587,18 @@
       "tags": "space-rock, Ref: slift",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/slift-3-27.html",
+      "scene": "psych"
+    },
+    {
+      "date": "2027-03-22",
+      "time": "20:00",
+      "title": "Nadja [Berlin] / MoE [Oslo]",
+      "venue": "Sonic Ballroom",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "doom metal, doom",
+      "source": "sonic-ballroom.de",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
       "scene": "psych"
     },
     {
