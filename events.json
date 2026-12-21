@@ -1,5 +1,5 @@
 {
-  "updated_at": "21.12.2026, 10:50 Uhr",
+  "updated_at": "21.12.2026, 11:03 Uhr",
   "events": [
     {
       "date": "2026-12-21",
@@ -588,6 +588,18 @@
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=8&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Capacopter",
       "scene": "psych"
+    },
+    {
+      "date": "2027-03-19",
+      "time": "21:00",
+      "title": "THE HAUNTED YOUTH — Boys Cry Too Spring Tour",
+      "venue": "Bürgerhaus Stollwerck",
+      "city": "Köln",
+      "tags": "dream pop",
+      "source": "buergerhaus-stollwerck.de",
+      "url": "https://www.buergerhaus-stollwerck.de/veranstaltungen/the-haunted-youth-boys-cry-too-spring-tour/",
+      "type": "concert",
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-20",
