@@ -19,6 +19,7 @@ from scrapers import (
     koeln_mtc,
     koeln_cbe,
     koeln_helios37,
+    koeln_bumann,
 )
 
 # Leer lassen [] für ALLE Venues.
@@ -43,6 +44,7 @@ SCRAPERS = [
     koeln_mtc.scrape,
     koeln_cbe.scrape,
     koeln_helios37.scrape,
+    koeln_bumann.scrape,
 ]
 
 
