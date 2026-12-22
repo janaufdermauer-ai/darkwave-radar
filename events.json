@@ -1,18 +1,6 @@
 {
-  "updated_at": "21.12.2026, 11:03 Uhr",
+  "updated_at": "22.12.2026, 06:37 Uhr",
   "events": [
-    {
-      "date": "2026-12-21",
-      "time": "20:00",
-      "title": "Myrtus Sessio 2 mit N+Baltzer & Karla Jacobe",
-      "venue": "Asimmetric Bar",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "experimental, drone, noise",
-      "source": "asimmetric.de",
-      "url": "https://asimmetric.de/#:~:text=Myrtus%20Sessio%202%20mit%20N%2BBaltzer%20%26%20Karla%20Jacobe",
-      "scene": "darkwave"
-    },
     {
       "date": "2026-12-26",
       "time": "23:00",
@@ -71,18 +59,6 @@
       "tags": "post punk",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=2&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Korte%20Am%20Nil",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-15",
-      "time": "19:00",
-      "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "post punk, gothic, Ref: joy division",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -158,6 +134,18 @@
       "scene": "psych"
     },
     {
+      "date": "2027-01-23",
+      "time": "23:00",
+      "title": "17 JAHRE TRÄNENTRINKER - Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "post punk, dark wave, wave, gothic, ebm, dark electro, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/17-jahre-tranentrinker-party",
+      "type": "party",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-01-24",
       "time": "19:00",
       "title": "SKYJOGGERS · IN DEN GARAGEN",
@@ -168,18 +156,6 @@
       "source": "helios37.de",
       "url": "https://www.helios37.de/event-details/skyjoggers-in-den-garagen",
       "scene": "psych"
-    },
-    {
-      "date": "2027-01-25",
-      "time": "19:00",
-      "title": "The Ocean, A.A. Williams Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "gothic, progressive rock, stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar",
-      "type": "party",
-      "scene": "both"
     },
     {
       "date": "2027-01-27",
@@ -256,18 +232,6 @@
     {
       "date": "2027-01-30",
       "time": "19:00",
-      "title": "Four Imaginary Boys",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "gothic",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-30",
-      "time": "19:00",
       "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
       "venue": "MTC",
       "city": "Köln",
@@ -328,18 +292,6 @@
     {
       "date": "2027-02-11",
       "time": "19:00",
-      "title": "Chat Pile",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
-      "date": "2027-02-11",
-      "time": "19:00",
       "title": "BEAKS",
       "venue": "Bumann & Sohn",
       "city": "Köln",
@@ -360,18 +312,6 @@
       "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/",
       "type": "concert",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-02-15",
-      "time": "19:00",
-      "title": "UNCLE ACID & THE DEADBEATS, Conan Special Guest, Earth Tongue Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, fuzz, doom, Ref: uncle acid",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/uncle-acid-conan-earth-tongue-die-kantine-15-februar",
-      "type": "party",
-      "scene": "psych"
     },
     {
       "date": "2027-02-16",
@@ -399,14 +339,14 @@
     },
     {
       "date": "2027-02-17",
-      "time": "19:00",
-      "title": "Jakuzi",
-      "venue": "Club Bahnhof Ehrenfeld",
+      "time": "--:--",
+      "title": "JAKUZI",
+      "venue": "YUCA",
       "city": "Köln",
-      "tags": "post-punk, darkwave, new wave, wave, synthpop, dreampop",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/jakuzi-yuca-17-februar",
-      "type": "concert",
+      "type": "festival",
+      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
       "scene": "darkwave"
     },
     {
@@ -458,6 +398,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-02-19",
+      "time": "23:00",
+      "title": "HEXX — by Miss Riotgrrrl",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "darkwave, coldwave, ebm, dark electro, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/hexx-by-miss-riotgrrrl-1",
+      "type": "party",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-02-20",
       "time": "20:00",
       "title": "Tube Alloys [Los Angeles] / Manic Liberation [Köln]",
@@ -494,18 +446,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-02-26",
-      "time": "19:00",
-      "title": "Bernth",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "progressive rock, stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/bernth-die-kantine-26-februar",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
       "date": "2027-02-27",
       "time": "19:00",
       "title": "THIS ETERNAL DECAY & SILENT RUNNERS",
@@ -540,18 +480,6 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-03-13-trentemller",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-03-13",
-      "time": "18:00",
-      "title": "King Buffalo",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, Ref: king buffalo",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz",
-      "type": "concert",
-      "scene": "psych"
     },
     {
       "date": "2027-03-13",
@@ -632,10 +560,10 @@
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "type": "concert",
-      "tags": "doom metal, doom",
+      "tags": "avant-garde, experimental, shoegaze, industrial",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
-      "scene": "psych"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-24",
@@ -853,6 +781,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-05-09",
+      "time": "19:00",
+      "title": "A PLACE TO BURY STRANGERS special guest: COSEY MUELLER So. 09.05.2027 Einlass 19 Uhr, Begi",
+      "venue": "Gebäude 9",
+      "city": "Köln",
+      "type": "party",
+      "tags": "noise rock, noise",
+      "source": "gebaeude9.de",
+      "url": "https://www.gebaeude9.de/aptbs-5-27.html",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-05-12",
       "time": "--:--",
       "title": "Club Volta // 1000mods // 12.05.2027",
@@ -935,6 +875,18 @@
       "source": "clubbahnhofehrenfeld.de",
       "url": "https://www.clubbahnhofehrenfeld.de/events/12163/11-06-2027-rock-to-mode-5111851-2",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-06-21",
+      "time": "--:--",
+      "title": "Club Volta // Bongzilla // 21.06.2027",
+      "venue": "Club Volta",
+      "city": "Köln",
+      "type": "concert",
+      "tags": "stoner rock, stoner metal, doom metal, sludge, sludge metal, stoner, doom",
+      "source": "carlswerk-victoria.com",
+      "url": "https://carlswerk-victoria.com/event/2027-06-21-bongzilla",
+      "scene": "psych"
     },
     {
       "date": "2027-07-01",
