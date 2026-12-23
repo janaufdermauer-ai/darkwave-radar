@@ -646,5 +646,58 @@
   "https://www.konzertsuche.de/konzert/timey-club-bahnhof-ehrenfeld-27-februar": {
     "ts": 1797836041.0936778,
     "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bad-company-die-kantine-28-januar": {
+    "ts": 1798007954.4322133,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz-1": {
+    "ts": 1798007957.0536735,
+    "event": {
+      "date": "2027-03-13",
+      "time": "19:00",
+      "title": "King Buffalo, Spirit Mother",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner metal, psychedelic, stoner, Ref: king buffalo",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz-1"
+    }
+  },
+  "https://www.konzertsuche.de/konzert/jaki-presents-delight-with-kiosk-force-cosmo-jaki-29-dezember": {
+    "ts": 1798007959.7460225,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tom-tom-discotec-presents-domingo-de-cumbia-jaki-23-januar": {
+    "ts": 1798007962.5724375,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tom-tom-discotec-presents-frente-salsero-en-la-recocha-jaki-30-januar": {
+    "ts": 1798007965.4999564,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/slum-village-yuca-30-maerz": {
+    "ts": 1798007968.2414744,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/stella-lefty-die-kantine-14-maerz": {
+    "ts": 1798007970.8808358,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/roc-marciano-yuca-5-april": {
+    "ts": 1798007972.9767904,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tesseract-die-kantine-15-maerz": {
+    "ts": 1798007975.5342028,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/luiza-yuca-8-april": {
+    "ts": 1798007978.2448037,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/luna-simao-yuca-9-april": {
+    "ts": 1798007980.7541826,
+    "event": null
   }
 }
