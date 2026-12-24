@@ -1,5 +1,5 @@
 {
-  "updated_at": "23.12.2026, 06:37 Uhr",
+  "updated_at": "24.12.2026, 06:39 Uhr",
   "events": [
     {
       "date": "2026-12-26",
@@ -62,18 +62,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-01-15",
-      "time": "19:00",
-      "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "post punk, gothic, Ref: joy division",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
       "date": "2027-01-16",
       "time": "--:--",
       "title": "FALSE LEFTY",
@@ -106,7 +94,7 @@
       "type": "concert",
       "tags": "progressive rock, psychedelic",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Smokemaster",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=2&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Smokemaster",
       "scene": "psych"
     },
     {
@@ -168,18 +156,6 @@
       "source": "helios37.de",
       "url": "https://www.helios37.de/event-details/skyjoggers-in-den-garagen",
       "scene": "psych"
-    },
-    {
-      "date": "2027-01-25",
-      "time": "19:00",
-      "title": "The Ocean, A.A. Williams Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "gothic, progressive rock, stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar",
-      "type": "party",
-      "scene": "both"
     },
     {
       "date": "2027-01-27",
@@ -256,18 +232,6 @@
     {
       "date": "2027-01-30",
       "time": "19:00",
-      "title": "Four Imaginary Boys",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "gothic",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/four-imaginary-boys-die-kantine-30-januar",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-30",
-      "time": "19:00",
       "title": "HARMFUL / MTC / KÖLN / LIVE 2027",
       "venue": "MTC",
       "city": "Köln",
@@ -328,18 +292,6 @@
     {
       "date": "2027-02-11",
       "time": "19:00",
-      "title": "Chat Pile",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
-      "date": "2027-02-11",
-      "time": "19:00",
       "title": "BEAKS",
       "venue": "Bumann & Sohn",
       "city": "Köln",
@@ -360,18 +312,6 @@
       "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/",
       "type": "concert",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-02-15",
-      "time": "19:00",
-      "title": "UNCLE ACID & THE DEADBEATS, Conan Special Guest, Earth Tongue Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, fuzz, doom, Ref: uncle acid",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/uncle-acid-conan-earth-tongue-die-kantine-15-februar",
-      "type": "party",
-      "scene": "psych"
     },
     {
       "date": "2027-02-16",
@@ -399,14 +339,14 @@
     },
     {
       "date": "2027-02-17",
-      "time": "19:00",
-      "title": "Jakuzi",
-      "venue": "Club Bahnhof Ehrenfeld",
+      "time": "--:--",
+      "title": "JAKUZI",
+      "venue": "YUCA",
       "city": "Köln",
-      "tags": "post-punk, darkwave, new wave, wave, synthpop, dreampop",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/jakuzi-yuca-17-februar",
-      "type": "concert",
+      "type": "festival",
+      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
       "scene": "darkwave"
     },
     {
@@ -454,7 +394,7 @@
       "type": "concert",
       "tags": "post-punk, ndw",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=B%C3%A4rchen%20Und%20Die%20Milchbubis",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=B%C3%A4rchen%20Und%20Die%20Milchbubis",
       "scene": "darkwave"
     },
     {
@@ -506,18 +446,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-02-26",
-      "time": "19:00",
-      "title": "Bernth",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "progressive rock, stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/bernth-die-kantine-26-februar",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
       "date": "2027-02-27",
       "time": "19:00",
       "title": "THIS ETERNAL DECAY & SILENT RUNNERS",
@@ -538,7 +466,7 @@
       "type": "concert",
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
       "scene": "darkwave"
     },
     {
@@ -566,18 +494,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-03-13",
-      "time": "19:00",
-      "title": "King Buffalo, Spirit Mother",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, Ref: king buffalo",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz-1",
-      "type": "concert",
-      "scene": "psych"
-    },
-    {
       "date": "2027-03-18",
       "time": "--:--",
       "title": "Carlswerk Victoria // Carpenter Brut // 18.03.2027",
@@ -592,7 +508,7 @@
     {
       "date": "2027-03-18",
       "time": "20:00",
-      "title": "Capacopter [Mannheim]",
+      "title": "Capacopter [Mannheim] / Ledfield [Köln]",
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "type": "concert",
@@ -646,7 +562,7 @@
       "type": "concert",
       "tags": "avant-garde, experimental, shoegaze, industrial",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=8&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
       "scene": "darkwave"
     },
     {
