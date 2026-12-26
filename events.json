@@ -1,5 +1,5 @@
 {
-  "updated_at": "25.12.2026, 06:42 Uhr",
+  "updated_at": "26.12.2026, 06:26 Uhr",
   "events": [
     {
       "date": "2026-12-26",
@@ -59,18 +59,6 @@
       "tags": "post punk",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=2&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Korte%20Am%20Nil",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-15",
-      "time": "19:00",
-      "title": "Transmission - The Sound of Joy Division – LOVE WILL TEAR US APART TOUR 2027",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "post punk, gothic, Ref: joy division",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/transmission-the-sound-of-joy-division-die-kantine-15-januar",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -168,18 +156,6 @@
       "source": "helios37.de",
       "url": "https://www.helios37.de/event-details/skyjoggers-in-den-garagen",
       "scene": "psych"
-    },
-    {
-      "date": "2027-01-25",
-      "time": "19:00",
-      "title": "The Ocean, A.A. Williams Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "gothic, progressive rock, stoner, fuzz, doom",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/the-ocean-die-kantine-25-januar",
-      "type": "party",
-      "scene": "both"
     },
     {
       "date": "2027-01-27",
@@ -338,18 +314,6 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-02-15",
-      "time": "19:00",
-      "title": "UNCLE ACID & THE DEADBEATS, Conan Special Guest, Earth Tongue Special Guest",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, Ref: uncle acid",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/uncle-acid-conan-earth-tongue-die-kantine-15-februar",
-      "type": "party",
-      "scene": "psych"
-    },
-    {
       "date": "2027-02-16",
       "time": "19:00",
       "title": "UGLY",
@@ -375,14 +339,14 @@
     },
     {
       "date": "2027-02-17",
-      "time": "19:00",
-      "title": "Jakuzi",
-      "venue": "Club Bahnhof Ehrenfeld",
+      "time": "--:--",
+      "title": "JAKUZI",
+      "venue": "YUCA",
       "city": "Köln",
-      "tags": "post-punk, darkwave, new wave, wave, synthpop, dreampop",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/jakuzi-yuca-17-februar",
-      "type": "concert",
+      "type": "festival",
+      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
+      "source": "clubbahnhofehrenfeld.de",
+      "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
       "scene": "darkwave"
     },
     {
@@ -528,18 +492,6 @@
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/30-jahre-Underdog-Recordstore-2027.html",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-03-13",
-      "time": "19:00",
-      "title": "King Buffalo, Spirit Mother",
-      "venue": "Die Kantine",
-      "city": "Köln",
-      "tags": "stoner metal, psychedelic, stoner, Ref: king buffalo",
-      "source": "konzertsuche.de",
-      "url": "https://www.konzertsuche.de/konzert/king-buffalo-die-kantine-13-maerz-1",
-      "type": "concert",
-      "scene": "psych"
     },
     {
       "date": "2027-03-18",
