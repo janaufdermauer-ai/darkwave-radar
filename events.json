@@ -1,5 +1,5 @@
 {
-  "updated_at": "27.12.2026, 06:26 Uhr",
+  "updated_at": "27.12.2026, 17:42 Uhr",
   "events": [
     {
       "date": "2026-12-27",
@@ -230,6 +230,18 @@
       "scene": "darkwave"
     },
     {
+      "date": "2027-01-29",
+      "time": "23:00",
+      "title": "NEON PARADISE – Syntwave/Cyberpunk Party",
+      "venue": "Blue Shell",
+      "city": "Köln",
+      "tags": "synthwave, party",
+      "source": "blue-shell.de",
+      "url": "https://www.blue-shell.de/events/neon-paradise-syntwave-cyberpunk-party",
+      "type": "party",
+      "scene": "darkwave"
+    },
+    {
       "date": "2027-01-30",
       "time": "--:--",
       "title": "Club Volta // Dina Summer & Die Selektion // 30.01.2027",
@@ -312,6 +324,18 @@
       "url": "https://kult41.de/events/gothic-tumult-22",
       "type": "concert",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-02-11",
+      "time": "19:00",
+      "title": "Chat Pile",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner, fuzz, doom",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar",
+      "type": "concert",
+      "scene": "psych"
     },
     {
       "date": "2027-02-11",

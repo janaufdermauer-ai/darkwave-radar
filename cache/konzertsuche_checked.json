@@ -385,5 +385,154 @@
   "https://www.konzertsuche.de/konzert/muireann-bradley-jaki-klub-im-stadtgarten-7-maerz": {
     "ts": 1798352999.2015524,
     "event": null
+  },
+  "https://www.konzertsuche.de/konzert/drew-baldridge-club-bahnhof-ehrenfeld-4-maerz": {
+    "ts": 1798393450.4580545,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tommy-lefroy-die-kantine-9-februar": {
+    "ts": 1798393453.7832487,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/nahko-jaki-klub-im-stadtgarten-12-maerz": {
+    "ts": 1798393456.1797266,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/jorge-vercillo-club-bahnhof-ehrenfeld-5-maerz": {
+    "ts": 1798393458.9971492,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar": {
+    "ts": 1798393461.3954406,
+    "event": {
+      "date": "2027-02-11",
+      "time": "19:00",
+      "title": "Chat Pile",
+      "venue": "Die Kantine",
+      "city": "Köln",
+      "tags": "stoner, fuzz, doom",
+      "source": "konzertsuche.de",
+      "url": "https://www.konzertsuche.de/konzert/chat-pile-die-kantine-11-februar"
+    }
+  },
+  "https://www.konzertsuche.de/konzert/marianne-beaulieu-jaki-klub-im-stadtgarten-14-maerz": {
+    "ts": 1798393463.9573529,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kai-strauss-die-kantine-13-februar": {
+    "ts": 1798393467.027793,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/sylvie-courvoisier-chimaera-stadtgarten-15-maerz": {
+    "ts": 1798393470.3552895,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/twocolors-yuca-6-maerz": {
+    "ts": 1798393473.2332387,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/quadeca-die-kantine-13-februar": {
+    "ts": 1798393476.0532827,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/fred-frith-fremakajo-stadtgarten-20-maerz": {
+    "ts": 1798393479.53217,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/cunninlynguists-yuca-8-maerz": {
+    "ts": 1798393483.173024,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/the-zac-schulze-gang-die-kantine-15-februar": {
+    "ts": 1798393485.5712109,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/die-heiterkeit-jaki-klub-im-stadtgarten-21-maerz": {
+    "ts": 1798393488.2610197,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/chanpan-club-bahnhof-ehrenfeld-9-maerz": {
+    "ts": 1798393491.1425023,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/dicht-ergreifend-die-kantine-18-februar": {
+    "ts": 1798393493.8262413,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/honahlei-jaki-klub-im-stadtgarten-25-maerz": {
+    "ts": 1798393496.7108746,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/maiva-yuca-9-maerz": {
+    "ts": 1798393499.1693313,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/evnne-die-kantine-19-februar": {
+    "ts": 1798393501.5498967,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/luisa-jaki-klub-im-stadtgarten-8-april": {
+    "ts": 1798393504.616653,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/wyngs-yuca-10-maerz": {
+    "ts": 1798393507.5278633,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/achtung-baby-die-kantine-19-februar": {
+    "ts": 1798393510.2795606,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/ash-grunwald-jaki-klub-im-stadtgarten-9-april": {
+    "ts": 1798393513.832138,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/bojan-yuca-12-maerz": {
+    "ts": 1798393516.4797997,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kovacs-die-kantine-yard-club-21-februar": {
+    "ts": 1798393518.9807248,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/botticelli-baby-stadtgarten-koeln-9-april": {
+    "ts": 1798393521.8881116,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kate-voegele-yuca-15-maerz": {
+    "ts": 1798393524.8163948,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/tutti-bounce-yard-club-22-februar": {
+    "ts": 1798393527.535356,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/phil-siemers-stadtgarten-koeln-16-april": {
+    "ts": 1798393530.0301843,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/yosho-yuca-16-maerz": {
+    "ts": 1798393532.6151695,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/michael-schulte-carlswerk-victoria-23-februar": {
+    "ts": 1798393535.3495262,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/prima-queen-jaki-18-april": {
+    "ts": 1798393538.5092027,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kahraman-deniz-club-bahnhof-ehrenfeld-16-maerz": {
+    "ts": 1798393541.1943364,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/casey-lowery-die-kantine-24-februar": {
+    "ts": 1798393544.5128686,
+    "event": null
+  },
+  "https://www.konzertsuche.de/konzert/kim-churchill-jaki-klub-im-stadtgarten-22-april": {
+    "ts": 1798393547.8105447,
+    "event": null
   }
 }
