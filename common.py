@@ -499,7 +499,7 @@ def _lookup_bandcamp_genres(artist):
     try:
         r = requests.get(
             "https://bandcamp.com/search",
-            params={"q": artist, "item_type": "b"},
+            params={"q": artist},
             headers=HEADERS,
             timeout=10,
         )
@@ -508,9 +508,15 @@ def _lookup_bandcamp_genres(artist):
             return []
 
         soup = BeautifulSoup(r.text, "html.parser")
+        results = soup.select("li.searchresult")
+        if not results:
+            title_txt = soup.title.string.strip() if soup.title and soup.title.string else "None"
+            log(f"  [Bandcamp leer] {artist} | len={len(r.text)} | title={title_txt}")
+            return []
+
         target_low = artist.strip().lower()
 
-        for res in soup.select("li.searchresult"):
+        for res in results:
             heading_el = res.select_one(".heading a") or res.select_one(".heading")
             if not heading_el:
                 continue
