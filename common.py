@@ -157,7 +157,7 @@ STRICT_BLACKLIST = (
     "reggae", "rocksteady", "dancehall",
     "metalcore", "deathcore", "screamo",
     "take me out", "modern love", "king kong kicks", "dada dance",
-    "psychobilly", "rockabilly", "schlager", "karneval", "90s party", "90er party", "80s party", "80er party", 
+    "psychobilly", "rockabilly", "schlager", "karneval", "90s party", "90er party", "80s party", "80er party",
 )
 
 _DARKWAVE_EXCLUDE_RE = re.compile(
@@ -207,6 +207,7 @@ TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
+EMPTY_CACHE_TTL_SECONDS = 7 * 24 * 3600
 _ARTIST_CACHE = None
 
 _TITLE_NOISE_RE = re.compile(
@@ -422,7 +423,8 @@ def _load_artist_cache():
             try:
                 with open(ARTIST_CACHE_FILE, "r", encoding="utf-8") as f:
                     _ARTIST_CACHE = json.load(f)
-            except Exception:
+            except Exception as e:
+                log(f"  [Cache Fehler] {ARTIST_CACHE_FILE}: {e}")
                 _ARTIST_CACHE = {}
         else:
             _ARTIST_CACHE = {}
@@ -436,6 +438,17 @@ def save_artist_cache():
             os.makedirs(parent, exist_ok=True)
         with open(ARTIST_CACHE_FILE, "w", encoding="utf-8") as f:
             json.dump(_ARTIST_CACHE, f, ensure_ascii=False, indent=2)
+
+
+def _extract_cache_entry(entry):
+    """Unterstützt alte Listen-Einträge und neue Dict-Einträge mit TTL für leere Treffer."""
+    if isinstance(entry, list):
+        return entry, 0.0
+    if isinstance(entry, dict):
+        genres = entry.get("genres") if isinstance(entry.get("genres"), list) else []
+        checked_at = float(entry.get("checked_at") or 0.0)
+        return genres, checked_at
+    return [], 0.0
 
 
 def extract_clean_artist_name(title):
@@ -460,16 +473,36 @@ def extract_candidate_artists(title):
     return candidates[:2]
 
 
+def _extract_bandcamp_result_genres(res):
+    genres = []
+    genre_el = res.select_one(".genre")
+    if genre_el:
+        g_txt = re.sub(r"^genre:\s*", "", genre_el.get_text(" ", strip=True), flags=re.I).strip().lower()
+        if g_txt:
+            genres.append(g_txt)
+
+    tags_el = res.select_one(".tags")
+    if tags_el:
+        t_txt = re.sub(r"^tags:\s*", "", tags_el.get_text(" ", strip=True), flags=re.I)
+        for part in t_txt.split(","):
+            tag = part.strip().lower()
+            if tag:
+                genres.append(tag)
+    return genres
+
+
 def _lookup_bandcamp_genres(artist):
     genres = []
+    fallback_genres = []
     try:
         r = requests.get(
             "https://bandcamp.com/search",
             params={"q": artist, "item_type": "b"},
             headers=HEADERS,
-            timeout=5,
+            timeout=10,
         )
         if not r.ok:
+            log(f"  [Bandcamp HTTP {r.status_code}] {artist}")
             return []
 
         soup = BeautifulSoup(r.text, "html.parser")
@@ -480,30 +513,20 @@ def _lookup_bandcamp_genres(artist):
             if not heading_el:
                 continue
             found_name = " ".join(heading_el.get_text(" ", strip=True).split()).lower()
-            if found_name != target_low:
+            res_genres = _extract_bandcamp_result_genres(res)
+            if not res_genres:
                 continue
 
-            genre_el = res.select_one(".genre")
-            if genre_el:
-                g_txt = re.sub(r"^genre:\s*", "", genre_el.get_text(" ", strip=True), flags=re.I).strip().lower()
-                if g_txt:
-                    genres.append(g_txt)
-
-            tags_el = res.select_one(".tags")
-            if tags_el:
-                t_txt = re.sub(r"^tags:\s*", "", tags_el.get_text(" ", strip=True), flags=re.I)
-                for part in t_txt.split(","):
-                    tag = part.strip().lower()
-                    if tag:
-                        genres.append(tag)
-
-            if genres:
+            if found_name == target_low:
+                genres = res_genres
                 break
+            if not fallback_genres and target_low in found_name:
+                fallback_genres = res_genres
 
-        time.sleep(0.2)
-    except Exception:
-        pass
-    return genres
+        time.sleep(0.25)
+    except Exception as e:
+        log(f"  [Bandcamp Fehler] {artist}: {e}")
+    return genres or fallback_genres
 
 
 def _lookup_wikidata_genres(artist):
@@ -518,9 +541,10 @@ def _lookup_wikidata_genres(artist):
                 "limit": 3,
             },
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=4,
+            timeout=6,
         )
         if not r.ok:
+            log(f"  [Wikidata HTTP {r.status_code}] {artist}")
             return []
 
         qids = [
@@ -536,7 +560,7 @@ def _lookup_wikidata_genres(artist):
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=4,
+            timeout=6,
         )
         if not ent_r.ok:
             return []
@@ -556,7 +580,7 @@ def _lookup_wikidata_genres(artist):
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
             headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
-            timeout=4,
+            timeout=6,
         )
         if not lbl_r.ok:
             return []
@@ -567,7 +591,8 @@ def _lookup_wikidata_genres(artist):
             if lbl:
                 genres.append(lbl)
         return genres
-    except Exception:
+    except Exception as e:
+        log(f"  [Wikidata Fehler] {artist}: {e}")
         return []
 
 
@@ -577,22 +602,35 @@ def lookup_artist_genres(title):
         return []
 
     cache = _load_artist_cache()
+    now_ts = time.time()
+    cache_dirty = False
 
     for artist in candidates:
         key = artist.lower()
-        if key in cache:
-            genres = cache[key]
+        cached_genres, checked_at = _extract_cache_entry(cache.get(key))
+
+        if cached_genres:
+            genres = cached_genres
+        elif checked_at and (now_ts - checked_at) < EMPTY_CACHE_TTL_SECONDS:
+            genres = []
         else:
             genres = _lookup_bandcamp_genres(artist)
             if not genres:
                 genres = _lookup_wikidata_genres(artist)
             genres = list(dict.fromkeys(genres))
-            cache[key] = genres
-            save_artist_cache()
+            cache[key] = {
+                "genres": genres,
+                "checked_at": now_ts,
+            }
+            cache_dirty = True
 
         if genres:
+            if cache_dirty:
+                save_artist_cache()
             return genres
 
+    if cache_dirty:
+        save_artist_cache()
     return []
 
 
