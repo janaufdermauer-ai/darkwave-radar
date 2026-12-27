@@ -213,4 +213,469 @@ _EMPTY_RETRY_COUNT = 0
 _ARTIST_CACHE = None
 
 _TITLE_NOISE_RE = re.compile(
-    r"\s*(?:[-–—|/:]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*
+    r"\s*(?:[-–—|/:]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
+    re.I,
+)
+
+
+def is_valid_event_date(date_str):
+    if not date_str or "????" in date_str:
+        return False
+    return TODAY <= date_str <= MAX_FUTURE_DATE
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def fetch_soup(url, timeout=12):
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=timeout)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        return BeautifulSoup(r.text, "html.parser")
+    except Exception as e:
+        log(f"  [Fehler] {url}: {e}")
+        return None
+
+
+def clean_main_text(soup):
+    copy = BeautifulSoup(str(soup), "html.parser")
+    for tag in copy(["script", "style", "noscript", "svg", "nav", "footer", "header", "aside"]):
+        tag.decompose()
+    main = copy.find("main") or copy.find("article") or copy.body or copy
+    lines = [line.strip() for line in main.get_text("\n").splitlines() if line.strip()]
+    return "\n".join(lines)
+
+
+def extract_date(text):
+    m = re.search(r"\b(202[5-9])-(\d{2})-(\d{2})\b", text)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.search(r"\b(\d{1,2})\.?\s+([a-zäöü]{3,9})\.?(?:\s+(202[5-9]))?\b", text.lower())
+    if m and m.group(2) in MONTHS:
+        d, mo = int(m.group(1)), MONTHS[m.group(2)]
+        y = int(m.group(3)) if m.group(3) else NOW.year + (1 if mo < NOW.month else 0)
+        if 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(202[5-9]|2[5-9])\b", text)
+    if m:
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if y < 100:
+            y += 2000
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(?!\d)", text)
+    if m:
+        d, mo = int(m.group(1)), int(m.group(2))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            y = NOW.year + (1 if mo < NOW.month else 0)
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    return ""
+
+
+def extract_time(text):
+    m = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", text)
+    if m:
+        return f"{int(m.group(1)):02d}:{m.group(2)}"
+    m = re.search(r"\b([01]?\d|2[0-3])(?:[.:]([0-5]\d))?\s*uhr\b", text, re.IGNORECASE)
+    if m:
+        return f"{int(m.group(1)):02d}:{m.group(2) or '00'}"
+    return "--:--"
+
+
+def extract_json_ld_meta(soup):
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else data.get("@graph", [data])
+        for item in items:
+            if isinstance(item, dict) and "Event" in str(item.get("@type", "")):
+                start = str(item.get("startDate", ""))
+                date = extract_date(start)
+                time_str = extract_time(start[11:16]) if len(start) >= 16 else ""
+                title = re.sub(r"\s+", " ", str(item.get("name", ""))).strip()
+                return title, date, time_str
+    return "", "", ""
+
+
+def match_bands_in_title(title, whitelist=None):
+    clean_title = re.sub(r"\s+", " ", str(title or "")).strip()
+    if not clean_title:
+        return []
+
+    low_title = clean_title.lower()
+    active_list = whitelist if whitelist is not None else BAND_WHITELIST
+    hits = []
+
+    for band in active_list:
+        b = band.strip().lower()
+        if not b:
+            continue
+
+        if not re.search(rf"(?<![\w-]){re.escape(b)}(?![\w-])", low_title):
+            continue
+
+        if b in AMBIGUOUS_BANDS:
+            if not re.match(rf"^(?:club\s+volta\s*//\s*|carlswerk\s+victoria\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|//|$)", low_title):
+                continue
+
+        hits.append(f"Ref: {band}")
+
+    return list(dict.fromkeys(hits))
+
+
+def _match_against_profile(low_text, effective_title, profile):
+    if any(b in low_text for b in STRICT_BLACKLIST):
+        return False, []
+
+    kw_hits = list(dict.fromkeys(
+        kw for kw in profile["keywords"]
+        if re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", low_text)
+    ))
+
+    band_hits = match_bands_in_title(effective_title, whitelist=profile["bands"])
+    has_hard_exclude = bool(profile["exclude_re"].search(low_text))
+
+    if kw_hits or band_hits:
+        strong_hits = [kw for kw in kw_hits if kw.lower() not in profile["weak_terms"]]
+        weak_hits = [kw for kw in kw_hits if kw.lower() in profile["weak_terms"]]
+        if band_hits or strong_hits or len(weak_hits) >= 2:
+            has_core = (
+                bool(band_hits)
+                or len(weak_hits) >= 2
+                or any(kw.lower() in profile["core_terms"] for kw in kw_hits)
+            )
+            if not (has_hard_exclude and not has_core):
+                return True, kw_hits + band_hits
+
+    return False, []
+
+
+def check_match(text, title=None, use_artist_lookup=True):
+    low = text.lower()
+    effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
+
+    dw_ok, dw_hits = _match_against_profile(low, effective_title, DARKWAVE_PROFILE)
+    ps_ok, ps_hits = _match_against_profile(low, effective_title, PSYCH_PROFILE)
+
+    if dw_ok or ps_ok:
+        return True, list(dict.fromkeys(dw_hits + ps_hits))
+
+    if (
+        use_artist_lookup
+        and effective_title
+        and not _NON_BAND_EVENT_RE.search(effective_title)
+    ):
+        ext_genres = lookup_artist_genres(effective_title)
+        if ext_genres:
+            ext_low = f"{effective_title}\n{', '.join(ext_genres)}".lower()
+            dw_ok, dw_hits = _match_against_profile(ext_low, effective_title, DARKWAVE_PROFILE)
+            ps_ok, ps_hits = _match_against_profile(ext_low, effective_title, PSYCH_PROFILE)
+            if dw_ok or ps_ok:
+                return True, list(dict.fromkeys(dw_hits + ps_hits))
+
+    return False, []
+
+
+def classify_event_scene(title, tags=None):
+    """Bestimmt die Welt ('darkwave', 'psych' oder 'both') anhand isolierter Profile."""
+    tag_list = tags if isinstance(tags, list) else (tags.split(",") if isinstance(tags, str) else [])
+    blob_low = f"{title or ''}\n{' '.join(str(t) for t in tag_list)}".lower()
+    eff_title = str(title or "").strip()
+
+    dw_ok, _ = _match_against_profile(blob_low, eff_title, DARKWAVE_PROFILE)
+    ps_ok, _ = _match_against_profile(blob_low, eff_title, PSYCH_PROFILE)
+
+    if dw_ok and ps_ok:
+        return "both"
+    if ps_ok:
+        return "psych"
+    return "darkwave"
+
+
+def classify_event_type(title, text="", tags=None, source=""):
+    """Klassifiziert ein Event strukturell in 'festival', 'party' oder 'concert'."""
+    t = str(title or "").strip()
+    low_t = t.lower()
+    tag_list = tags if isinstance(tags, list) else (tags.split(",") if isinstance(tags, str) else [])
+    low_all = f"{t}\n{text}\n{' '.join(tag_list)}".lower()
+
+    if "festival" in low_all or "wave-gotik-treffen" in low_t:
+        return "festival"
+
+    if _PARTY_KEYWORDS_RE.search(low_t) or any(
+        _PARTY_KEYWORDS_RE.search(str(tag)) for tag in tag_list
+    ):
+        return "party"
+
+    return "concert"
+
+
+# ==============================================================================
+# AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> BANDCAMP -> WIKIDATA)
+# ==============================================================================
+
+def _load_artist_cache():
+    global _ARTIST_CACHE
+    if _ARTIST_CACHE is None:
+        if os.path.exists(ARTIST_CACHE_FILE):
+            try:
+                with open(ARTIST_CACHE_FILE, "r", encoding="utf-8") as f:
+                    _ARTIST_CACHE = json.load(f)
+            except Exception as e:
+                log(f"  [Cache Fehler] {ARTIST_CACHE_FILE}: {e}")
+                _ARTIST_CACHE = {}
+        else:
+            _ARTIST_CACHE = {}
+    return _ARTIST_CACHE
+
+
+def save_artist_cache():
+    if _ARTIST_CACHE is not None:
+        parent = os.path.dirname(ARTIST_CACHE_FILE)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(ARTIST_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(_ARTIST_CACHE, f, ensure_ascii=False, indent=2)
+
+
+def _extract_cache_entry(entry):
+    """Unterstützt alte Listen-Einträge und neue Dict-Einträge mit TTL für leere Treffer."""
+    if isinstance(entry, list):
+        return entry, 0.0
+    if isinstance(entry, dict):
+        genres = entry.get("genres") if isinstance(entry.get("genres"), list) else []
+        checked_at = float(entry.get("checked_at") or 0.0)
+        return genres, checked_at
+    return [], 0.0
+
+
+def extract_clean_artist_name(title):
+    t = re.sub(r"^(?:club\s+volta|carlswerk\s+victoria)\s*//\s*", "", str(title or "").strip(), flags=re.I)
+    t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
+    return t
+
+
+def extract_candidate_artists(title):
+    raw = extract_clean_artist_name(title)
+    if not raw:
+        return []
+
+    candidates = [raw]
+    parts_mit = re.split(r"\b(?:mit|with|w/|feat\.?|ft\.?)\b", raw, flags=re.I)
+    if len(parts_mit) > 1:
+        after_mit = parts_mit[1].strip(" -–—|/:•")
+        first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:•")
+        if len(first_act) >= 2 and first_act not in candidates:
+            candidates.append(first_act)
+
+    return candidates[:2]
+
+
+def _extract_bandcamp_result_genres(res):
+    genres = []
+    genre_el = res.select_one(".genre")
+    if genre_el:
+        g_txt = re.sub(r"^genre:\s*", "", genre_el.get_text(" ", strip=True), flags=re.I).strip().lower()
+        if g_txt:
+            genres.append(g_txt)
+
+    tags_el = res.select_one(".tags")
+    if tags_el:
+        t_txt = re.sub(r"^tags:\s*", "", tags_el.get_text(" ", strip=True), flags=re.I)
+        for part in t_txt.split(","):
+            tag = part.strip().lower()
+            if tag:
+                genres.append(tag)
+    return genres
+
+
+def _lookup_bandcamp_genres(artist):
+    genres = []
+    fallback_genres = []
+    try:
+        r = requests.get(
+            "https://bandcamp.com/search",
+            params={"q": artist, "item_type": "b"},
+            headers=HEADERS,
+            timeout=10,
+        )
+        if not r.ok:
+            log(f"  [Bandcamp HTTP {r.status_code}] {artist}")
+            return []
+
+        soup = BeautifulSoup(r.text, "html.parser")
+        target_low = artist.strip().lower()
+
+        for res in soup.select("li.searchresult"):
+            heading_el = res.select_one(".heading a") or res.select_one(".heading")
+            if not heading_el:
+                continue
+            found_name = " ".join(heading_el.get_text(" ", strip=True).split()).lower()
+            res_genres = _extract_bandcamp_result_genres(res)
+            if not res_genres:
+                continue
+
+            if found_name == target_low:
+                genres = res_genres
+                break
+            if not fallback_genres and target_low in found_name:
+                fallback_genres = res_genres
+
+        time.sleep(0.25)
+    except Exception as e:
+        log(f"  [Bandcamp Fehler] {artist}: {e}")
+    return genres or fallback_genres
+
+
+def _lookup_wikidata_genres(artist):
+    try:
+        r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={
+                "action": "wbsearchentities",
+                "search": artist,
+                "language": "en",
+                "format": "json",
+                "limit": 3,
+            },
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=6,
+        )
+        if not r.ok:
+            log(f"  [Wikidata HTTP {r.status_code}] {artist}")
+            return []
+
+        qids = [
+            item["id"]
+            for item in r.json().get("search", [])
+            if item.get("label", "").strip().lower() == artist.lower()
+            and any(w in item.get("description", "").lower() for w in ("band", "musician", "singer", "project", "duo", "group"))
+        ]
+        if not qids:
+            return []
+
+        ent_r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=6,
+        )
+        if not ent_r.ok:
+            return []
+
+        genre_ids = []
+        for qid in qids[:2]:
+            claims = ent_r.json().get("entities", {}).get(qid, {}).get("claims", {})
+            for claim in claims.get("P136", []):
+                gid = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
+                if gid:
+                    genre_ids.append(gid)
+
+        if not genre_ids:
+            return []
+
+        lbl_r = requests.get(
+            "https://www.wikidata.org/w/api.php",
+            params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
+            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            timeout=6,
+        )
+        if not lbl_r.ok:
+            return []
+
+        genres = []
+        for gid, gdata in lbl_r.json().get("entities", {}).items():
+            lbl = gdata.get("labels", {}).get("en", {}).get("value", "").strip().lower()
+            if lbl:
+                genres.append(lbl)
+        return genres
+    except Exception as e:
+        log(f"  [Wikidata Fehler] {artist}: {e}")
+        return []
+
+
+def lookup_artist_genres(title):
+    global _EMPTY_RETRY_COUNT
+    candidates = extract_candidate_artists(title)
+    if not candidates:
+        return []
+
+    cache = _load_artist_cache()
+    now_ts = time.time()
+    cache_dirty = False
+
+    for artist in candidates:
+        key = artist.lower()
+        raw_entry = cache.get(key)
+        cached_genres, checked_at = _extract_cache_entry(raw_entry)
+
+        # Alte Listeneinträge ohne Timestamp (z.B. "mercy girl": []) einmalig automatisch neu prüfen
+        is_legacy_empty = isinstance(raw_entry, list) and len(raw_entry) == 0
+        is_expired_empty = (not cached_genres) and (
+            is_legacy_empty
+            or checked_at == 0.0
+            or (now_ts - checked_at) >= EMPTY_CACHE_TTL_SECONDS
+        )
+
+        if cached_genres:
+            genres = cached_genres
+        elif is_expired_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
+            _EMPTY_RETRY_COUNT += 1
+            genres = _lookup_bandcamp_genres(artist)
+            if not genres:
+                genres = _lookup_wikidata_genres(artist)
+            genres = list(dict.fromkeys(genres))
+            log(f"  [Lookup] {artist} -> {genres}")
+            cache[key] = {
+                "genres": genres,
+                "checked_at": now_ts,
+            }
+            cache_dirty = True
+        else:
+            genres = []
+
+        if genres:
+            if cache_dirty:
+                save_artist_cache()
+            return genres
+
+    if cache_dirty:
+        save_artist_cache()
+    return []
+
+
+def save_events_json(events, filename="events.json"):
+    unique = []
+    seen = set()
+    for ev in events:
+        ev_date = ev.get("date", "")
+        if not is_valid_event_date(ev_date):
+            continue
+        key = (ev_date, ev.get("title", "").lower())
+        if key not in seen:
+            seen.add(key)
+            if not ev.get("type"):
+                ev["type"] = classify_event_type(
+                    ev.get("title", ""),
+                    tags=ev.get("tags", ""),
+                    source=ev.get("source", ""),
+                )
+            if not ev.get("scene"):
+                ev["scene"] = classify_event_scene(
+                    ev.get("title", ""),
+                    tags=ev.get("tags", ""),
+                )
+            unique.append(ev)
+
+    unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
+    output = {
+        "updated_at": NOW.strftime("%d.%m.%Y, %H:%M Uhr"),
+        "events": unique,
+    }
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    return unique
