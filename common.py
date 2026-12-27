@@ -198,7 +198,7 @@ _PARTY_KEYWORDS_RE = re.compile(
 MONTHS = {
     "januar": 1, "jan": 1, "februar": 2, "feb": 2, "märz": 3, "maerz": 3, "mär": 3,
     "april": 4, "apr": 4, "mai": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
-    "august": 8, "aug": 8, "september": 9, "sep": 9, "oktober": 10, "okt": 10,
+    "august": 8, "aug": 8, "september": 9, "sept": 9, "sep": 9, "oktober": 10, "okt": 10,
     "november": 11, "nov": 11, "dezember": 12, "dez": 12,
 }
 
@@ -207,7 +207,9 @@ TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
-EMPTY_CACHE_TTL_SECONDS = 7 * 24 * 3600
+EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag statt 7 Tage für leere Lookups
+EMPTY_CACHE_RETRY_CAP = 20           # Max. erneute Lookups für leere Einträge pro Run
+_EMPTY_RETRY_COUNT = 0
 _ARTIST_CACHE = None
 
 _TITLE_NOISE_RE = re.compile(
@@ -597,6 +599,7 @@ def _lookup_wikidata_genres(artist):
 
 
 def lookup_artist_genres(title):
+    global _EMPTY_RETRY_COUNT
     candidates = extract_candidate_artists(title)
     if not candidates:
         return []
@@ -607,13 +610,21 @@ def lookup_artist_genres(title):
 
     for artist in candidates:
         key = artist.lower()
-        cached_genres, checked_at = _extract_cache_entry(cache.get(key))
+        raw_entry = cache.get(key)
+        cached_genres, checked_at = _extract_cache_entry(raw_entry)
+
+        # Alte Listeneinträge ohne Timestamp (z.B. "mercy girl": []) einmalig automatisch neu prüfen
+        is_legacy_empty = isinstance(raw_entry, list) and len(raw_entry) == 0
+        is_expired_empty = (not cached_genres) and (
+            is_legacy_empty
+            or checked_at == 0.0
+            or (now_ts - checked_at) >= EMPTY_CACHE_TTL_SECONDS
+        )
 
         if cached_genres:
             genres = cached_genres
-        elif checked_at and (now_ts - checked_at) < EMPTY_CACHE_TTL_SECONDS:
-            genres = []
-        else:
+        elif is_expired_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
+            _EMPTY_RETRY_COUNT += 1
             genres = _lookup_bandcamp_genres(artist)
             if not genres:
                 genres = _lookup_wikidata_genres(artist)
@@ -623,6 +634,8 @@ def lookup_artist_genres(title):
                 "checked_at": now_ts,
             }
             cache_dirty = True
+        else:
+            genres = []
 
         if genres:
             if cache_dirty:
