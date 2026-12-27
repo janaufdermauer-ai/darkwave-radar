@@ -7,22 +7,55 @@
     "alté",
     "contemporary r&b"
   ],
-  "mico": [],
-  "yu": [],
+  "mico": {
+    "genres": [],
+    "checked_at": 1798394702.462529
+  },
+  "yu": {
+    "genres": [],
+    "checked_at": 1798394702.9919355
+  },
   "fassnacht": [],
-  "isaiah rashad": [],
+  "isaiah rashad": {
+    "genres": [],
+    "checked_at": 1798394703.6556551
+  },
   "loss mer singe": [],
-  "delain · special": [],
-  "melrose avenue": [],
-  "whitechapel ·": [],
-  "og lu": [],
-  "ski aggu": [],
-  "masego ·": [],
-  "talco ·": [],
+  "delain · special": {
+    "genres": [],
+    "checked_at": 1798394704.1511562
+  },
+  "melrose avenue": {
+    "genres": [],
+    "checked_at": 1798394704.669732
+  },
+  "whitechapel ·": {
+    "genres": [],
+    "checked_at": 1798394705.171761
+  },
+  "og lu": {
+    "genres": [],
+    "checked_at": 1798394705.703824
+  },
+  "ski aggu": {
+    "genres": [],
+    "checked_at": 1798394706.2537708
+  },
+  "masego ·": {
+    "genres": [],
+    "checked_at": 1798394706.788747
+  },
+  "talco ·": {
+    "genres": [],
+    "checked_at": 1798394707.314773
+  },
   "thundermother": [
     "hard rock"
   ],
-  "sólstafir & enslaved · special": [],
+  "sólstafir & enslaved · special": {
+    "genres": [],
+    "checked_at": 1798394707.824353
+  },
   "amble": [
     "irish folk music",
     "music of ireland"
@@ -40,15 +73,36 @@
     "nu metal",
     "alternative rock"
   ],
-  "eivør · special": [],
+  "eivør · special": {
+    "genres": [],
+    "checked_at": 1798394708.3120916
+  },
   "paul heaton ·": [],
-  "south arcade ·": [],
-  "boondawg": [],
+  "south arcade ·": {
+    "genres": [],
+    "checked_at": 1798394708.8072338
+  },
+  "boondawg": {
+    "genres": [],
+    "checked_at": 1798394709.316568
+  },
   "reggaeville · easter special": [],
-  "dead pioneers · im gebäude 9": [],
-  "waving the guns": [],
-  "tapedeck music fest": [],
-  "tape deck music fest": [],
+  "dead pioneers · im gebäude 9": {
+    "genres": [],
+    "checked_at": 1798394709.8523033
+  },
+  "waving the guns": {
+    "genres": [],
+    "checked_at": 1798394710.3694055
+  },
+  "tapedeck music fest": {
+    "genres": [],
+    "checked_at": 1798394334.7827923
+  },
+  "tape deck music fest": {
+    "genres": [],
+    "checked_at": 1798394710.8940856
+  },
   "pomme": [
     "chanson",
     "folk-pop",
@@ -59,18 +113,39 @@
     "reggae",
     "ska"
   ],
-  "blackout problems": [],
-  "yungmon & lyran dasz": [],
+  "blackout problems": {
+    "genres": [],
+    "checked_at": 1798394711.408034
+  },
+  "yungmon & lyran dasz": {
+    "genres": [],
+    "checked_at": 1798394711.9482074
+  },
   "nouvelle vague": [
     "lounge music",
     "bossa nova",
     "new wave"
   ],
-  "hot water music": [],
-  "rogers": [],
-  "carlo5": [],
-  "wanda": [],
-  "ellice": [],
+  "hot water music": {
+    "genres": [],
+    "checked_at": 1798394712.4326952
+  },
+  "rogers": {
+    "genres": [],
+    "checked_at": 1798394713.352708
+  },
+  "carlo5": {
+    "genres": [],
+    "checked_at": 1798394713.8901818
+  },
+  "wanda": {
+    "genres": [],
+    "checked_at": 1798394714.459575
+  },
+  "ellice": {
+    "genres": [],
+    "checked_at": 1798394715.06965
+  },
   "mon rovîa": [
     "appalachian folk music"
   ],
@@ -83,120 +158,369 @@
     "hard rock",
     "alternative metal"
   ],
-  "joris": [],
-  "vega": [],
-  "elif": [],
-  "6euroneunzig": [],
+  "joris": {
+    "genres": [],
+    "checked_at": 1798394716.108188
+  },
+  "vega": {
+    "genres": [],
+    "checked_at": 1798394716.6452212
+  },
+  "elif": {
+    "genres": [],
+    "checked_at": 1798394717.1644392
+  },
+  "6euroneunzig": {
+    "genres": [],
+    "checked_at": 1798394717.6815526
+  },
   "the mission": [
     "gothic rock"
   ],
-  "the chats": [],
-  "focus.": [],
+  "the chats": {
+    "genres": [],
+    "checked_at": 1798394718.1956627
+  },
+  "focus.": {
+    "genres": [],
+    "checked_at": 1798394718.9322221
+  },
   "kayef": [
     "rapping",
     "pop music"
   ],
-  "enkay": [],
-  "faroon": [],
+  "enkay": {
+    "genres": [],
+    "checked_at": 1798394720.171536
+  },
+  "faroon": {
+    "genres": [],
+    "checked_at": 1798394720.680821
+  },
   "frida gold": [
     "pop music"
   ],
-  "vorverkauf": [],
-  "buster shuffle sa. 09.01.": [],
-  "still talk x catapults sa. 30.01.": [],
-  "carolina deslandes fr. 29.01.": [],
-  "clap your hands say yeah fr. 12.02.": [],
-  "samiam + fragile + arial salad so. 14.02.": [],
-  "one step closer mi. 10.02.": [],
-  "seafret celebrating 10 years of 'tell me it�s real' mi. 17.02.": [],
-  "glasperlenspiel fr. 19.02.": [],
-  "isolation berlin mi. 24.02.": [],
-  "kalandra fr. 26.02.": [],
-  "anaiis so. 28.02.": [],
-  "marika hackman do.11.03.": [],
-  "science slam do. 04.03.": [],
-  "dea matrona hate that i care eu": [],
+  "vorverkauf": {
+    "genres": [],
+    "checked_at": 1798394273.3978276
+  },
+  "buster shuffle sa. 09.01.": {
+    "genres": [],
+    "checked_at": 1798394273.430123
+  },
+  "still talk x catapults sa. 30.01.": {
+    "genres": [],
+    "checked_at": 1798394273.4394424
+  },
+  "carolina deslandes fr. 29.01.": {
+    "genres": [],
+    "checked_at": 1798394273.42533
+  },
+  "clap your hands say yeah fr. 12.02.": {
+    "genres": [],
+    "checked_at": 1798394274.2026155
+  },
+  "samiam + fragile + arial salad so. 14.02.": {
+    "genres": [],
+    "checked_at": 1798394274.2240772
+  },
+  "one step closer mi. 10.02.": {
+    "genres": [],
+    "checked_at": 1798394274.1388586
+  },
+  "seafret celebrating 10 years of 'tell me it�s real' mi. 17.02.": {
+    "genres": [],
+    "checked_at": 1798394274.3664148
+  },
+  "glasperlenspiel fr. 19.02.": {
+    "genres": [],
+    "checked_at": 1798394274.35852
+  },
+  "isolation berlin mi. 24.02.": {
+    "genres": [],
+    "checked_at": 1798394274.5661643
+  },
+  "kalandra fr. 26.02.": {
+    "genres": [],
+    "checked_at": 1798394274.828698
+  },
+  "anaiis so. 28.02.": {
+    "genres": [],
+    "checked_at": 1798394274.8975654
+  },
+  "marika hackman do.11.03.": {
+    "genres": [],
+    "checked_at": 1798394275.0494401
+  },
+  "science slam do. 04.03.": {
+    "genres": [],
+    "checked_at": 1798394275.038824
+  },
+  "dea matrona hate that i care eu": {
+    "genres": [],
+    "checked_at": 1798394275.242596
+  },
   "our mirage": [
     "melodic hardcore"
   ],
-  "pokey lafarge rent money": [],
-  "mallory knox so. 21.03.": [],
+  "pokey lafarge rent money": {
+    "genres": [],
+    "checked_at": 1798394275.5131671
+  },
+  "mallory knox so. 21.03.": {
+    "genres": [],
+    "checked_at": 1798394275.5017226
+  },
   "slift mo 22.03.": [],
-  "paris jackson happiest day of my life": [],
-  "charlotte sands sa. 03.04.": [],
-  "dead pioneers do. 01.04.": [],
-  "hgich.t + acid aftershow": [],
-  "the academic i'm not crying, you are": [],
-  "moonkid der letzte deutsche rockstar sa. 10.04.": [],
-  "say yes dog soft error": [],
-  "jungle by night sa. 17.04.": [],
-  "wrest so. 18.04.": [],
-  "crooks do. 22.04.": [],
-  "moop mama musikmitmaschine27": [],
-  "doctor krapula sa. 08.05.": [],
-  "delta sleep di. 11.05.": [],
-  "textures mi. 05.05.": [],
-  "science slam do. 13.05.": [],
+  "paris jackson happiest day of my life": {
+    "genres": [],
+    "checked_at": 1798394275.7816916
+  },
+  "charlotte sands sa. 03.04.": {
+    "genres": [],
+    "checked_at": 1798394275.7740123
+  },
+  "dead pioneers do. 01.04.": {
+    "genres": [],
+    "checked_at": 1798394275.7621977
+  },
+  "hgich.t + acid aftershow": {
+    "genres": [],
+    "checked_at": 1798394275.995351
+  },
+  "the academic i'm not crying, you are": {
+    "genres": [],
+    "checked_at": 1798394275.9330866
+  },
+  "moonkid der letzte deutsche rockstar sa. 10.04.": {
+    "genres": [],
+    "checked_at": 1798394276.0052512
+  },
+  "say yes dog soft error": {
+    "genres": [],
+    "checked_at": 1798394276.2049215
+  },
+  "jungle by night sa. 17.04.": {
+    "genres": [],
+    "checked_at": 1798394276.4153357
+  },
+  "wrest so. 18.04.": {
+    "genres": [],
+    "checked_at": 1798394276.4892335
+  },
+  "crooks do. 22.04.": {
+    "genres": [],
+    "checked_at": 1798394276.4679942
+  },
+  "moop mama musikmitmaschine27": {
+    "genres": [],
+    "checked_at": 1798394276.6997626
+  },
+  "doctor krapula sa. 08.05.": {
+    "genres": [],
+    "checked_at": 1798394277.1165955
+  },
+  "delta sleep di. 11.05.": {
+    "genres": [],
+    "checked_at": 1798394277.179436
+  },
+  "textures mi. 05.05.": {
+    "genres": [],
+    "checked_at": 1798394276.8291717
+  },
+  "science slam do. 13.05.": {
+    "genres": [],
+    "checked_at": 1798394277.3151007
+  },
   "windhand di. 18.05.": [],
-  "beach bunny out of office": [],
-  "tonbandger�t sa. 09.10.": [],
-  "impressum": [],
-  "datenschutz": [],
-  "anfahrt": [],
-  "racing mount pleasant di. 01.06.": [],
-  "die liga der gew�hnlichen gentlemen fr. 10.09.": [],
-  "bruchbude bis keiner mehr kann": [],
+  "beach bunny out of office": {
+    "genres": [],
+    "checked_at": 1798394277.5285442
+  },
+  "tonbandger�t sa. 09.10.": {
+    "genres": [],
+    "checked_at": 1798394277.807449
+  },
+  "impressum": {
+    "genres": [],
+    "checked_at": 1798394278.2198853
+  },
+  "datenschutz": {
+    "genres": [],
+    "checked_at": 1798394278.3545115
+  },
+  "anfahrt": {
+    "genres": [],
+    "checked_at": 1798394273.437491
+  },
+  "racing mount pleasant di. 01.06.": {
+    "genres": [],
+    "checked_at": 1798394277.4007354
+  },
+  "die liga der gew�hnlichen gentlemen fr. 10.09.": {
+    "genres": [],
+    "checked_at": 1798394277.5977929
+  },
+  "bruchbude bis keiner mehr kann": {
+    "genres": [],
+    "checked_at": 1798394277.8305485
+  },
   "ofw ‧ torpedo mayer ‧ the extras": [],
-  "ready to start": [],
+  "ready to start": {
+    "genres": [],
+    "checked_at": 1798394255.936011
+  },
   "barbarella ‧ tinie creatures ‧ kopfsprung": [],
   "saving ted ‧ castle mountain moon": [],
   "zoolout": [],
-  "discobude presents": [],
-  "silk rabbits": [],
-  "gabba gabba hey": [],
-  "trash island": [],
-  "die lampen ‧ schimpansen ‧ damn good kids": [],
-  "geschlossene gesellschaft": [],
-  "middance crisis": [],
-  "the legendary pink dots": [],
-  "ich mööch zu foß no kölle jon": [],
-  "discobude meets aus die maus": [],
-  "black river delta": [],
+  "discobude presents": {
+    "genres": [],
+    "checked_at": 1798394251.7001991
+  },
+  "silk rabbits": {
+    "genres": [],
+    "checked_at": 1798394252.1688032
+  },
+  "gabba gabba hey": {
+    "genres": [],
+    "checked_at": 1798394252.6950743
+  },
+  "trash island": {
+    "genres": [],
+    "checked_at": 1798394253.3894587
+  },
+  "die lampen ‧ schimpansen ‧ damn good kids": {
+    "genres": [],
+    "checked_at": 1798394254.4156106
+  },
+  "geschlossene gesellschaft": {
+    "genres": [],
+    "checked_at": 1798394254.9340944
+  },
+  "middance crisis": {
+    "genres": [],
+    "checked_at": 1798394255.4567304
+  },
+  "the legendary pink dots": {
+    "genres": [
+      "synth-pop",
+      "gothic rock"
+    ],
+    "checked_at": 1798394258.1054554
+  },
+  "ich mööch zu foß no kölle jon": {
+    "genres": [],
+    "checked_at": 1798394259.079429
+  },
+  "discobude meets aus die maus": {
+    "genres": [],
+    "checked_at": 1798394259.5714052
+  },
+  "black river delta": {
+    "genres": [],
+    "checked_at": 1798394261.5551708
+  },
   "el*ke": [
     "rock music"
   ],
-  "lieder, chansons & rock'n'roll": [],
-  "sack": [],
+  "lieder, chansons & rock'n'roll": {
+    "genres": [],
+    "checked_at": 1798394263.0006237
+  },
+  "sack": {
+    "genres": [],
+    "checked_at": 1798394264.701494
+  },
   "current swell": [
     "indie folk"
   ],
-  "maidance crisis": [],
-  "lachmuschel": [],
-  "solar conquest": [],
-  "sph music masters": [],
-  "legendary pink dods legendary pink dots": [],
-  "soledown": [],
-  "neon paradise": [],
-  "sweet dreams": [],
-  "the odes": [],
+  "maidance crisis": {
+    "genres": [],
+    "checked_at": 1798394266.2139797
+  },
+  "lachmuschel": {
+    "genres": [],
+    "checked_at": 1798394267.7221506
+  },
+  "solar conquest": {
+    "genres": [],
+    "checked_at": 1798394268.2342625
+  },
+  "sph music masters": {
+    "genres": [],
+    "checked_at": 1798394256.4754364
+  },
+  "legendary pink dods legendary pink dots": {
+    "genres": [],
+    "checked_at": 1798394268.7548227
+  },
+  "soledown": {
+    "genres": [],
+    "checked_at": 1798394269.2609315
+  },
+  "neon paradise": {
+    "genres": [],
+    "checked_at": 1798394269.7445476
+  },
+  "sweet dreams": {
+    "genres": [],
+    "checked_at": 1798394270.2458303
+  },
+  "the odes": {
+    "genres": [],
+    "checked_at": 1798394270.743507
+  },
   "bnny": [
     "indie rock"
   ],
-  "discobude": [],
-  "faq": [],
-  "im kult41": [],
+  "discobude": {
+    "genres": [],
+    "checked_at": 1798394271.2368004
+  },
+  "faq": {
+    "genres": [],
+    "checked_at": 1798394273.4016345
+  },
+  "im kult41": {
+    "genres": [],
+    "checked_at": 1798394208.0755568
+  },
   "glitter funk": [],
   "holy bass": [],
-  "probleme im job? kommt zum offenen arbeitsaustausch der fau!": [],
-  "disturbance presents": [],
-  "offenes plenum widersetzen": [],
-  "winter weihnachts küfa": [],
+  "probleme im job? kommt zum offenen arbeitsaustausch der fau!": {
+    "genres": [],
+    "checked_at": 1798394235.926563
+  },
+  "disturbance presents": {
+    "genres": [],
+    "checked_at": 1798394241.6555865
+  },
+  "offenes plenum widersetzen": {
+    "genres": [],
+    "checked_at": 1798394234.7163436
+  },
+  "winter weihnachts küfa": {
+    "genres": [],
+    "checked_at": 1798394245.3269942
+  },
   "radio na na": [],
   "back to the 00s": [],
-  "geilobingo": [],
-  "bernd begemann & die befreiung": [],
-  "electric embrace": [],
-  "queen mahoro": [],
+  "geilobingo": {
+    "genres": [],
+    "checked_at": 1798394280.257348
+  },
+  "bernd begemann & die befreiung": {
+    "genres": [],
+    "checked_at": 1798394280.4138932
+  },
+  "electric embrace": {
+    "genres": [],
+    "checked_at": 1798394281.748554
+  },
+  "queen mahoro": {
+    "genres": [],
+    "checked_at": 1798394283.3649426
+  },
   "samstag, 19. dezember": [],
   "dienstag, 29. dezember": [],
   "donnerstag, 31. dezember": [],
@@ -235,11 +559,17 @@
   "not a christmas evening.": [],
   "wet dream war machine, sicko, wonderful world, dogs out, angel ccaa": [],
   "green lung + high on fire": [],
-  "attack of the mad axeman": [],
+  "attack of the mad axeman": {
+    "genres": [],
+    "checked_at": 1798394331.6117642
+  },
   "luna kills": [],
   "kupfergold": [],
   "ritter lean": [],
-  "razz": [],
+  "razz": {
+    "genres": [],
+    "checked_at": 1798394784.9088805
+  },
   "haiden henderson": [],
   "dan croll": [
     "indie rock"
@@ -250,24 +580,51 @@
   "prettyfacecapi, yungpepsi, freez": [],
   "jake vaadeland & the sturgeon river boys 29,80 € in 85 tagen": [],
   "9 jahre chin chin": [],
-  "brooke combe": [],
+  "brooke combe": {
+    "genres": [],
+    "checked_at": 1798394785.9461389
+  },
   "prettyfacecapi": [],
   "das geheime geheimkonzert": [],
-  "karoshi": [],
-  "guts pie earshot": [],
+  "karoshi": {
+    "genres": [],
+    "checked_at": 1798394666.0225918
+  },
+  "guts pie earshot": {
+    "genres": [],
+    "checked_at": 1798394668.1283817
+  },
   "carlswerk victoria": [],
-  "kavabanga depo kolibri": [],
-  "elvana": [],
-  "sinizter x zombiez": [],
+  "kavabanga depo kolibri": {
+    "genres": [],
+    "checked_at": 1798394681.0256228
+  },
+  "elvana": {
+    "genres": [],
+    "checked_at": 1798394681.2784097
+  },
+  "sinizter x zombiez": {
+    "genres": [],
+    "checked_at": 1798394683.4922397
+  },
   "kingdom of giants": [
     "post-hardcore",
     "metalcore",
     "alternative metal",
     "screamo"
   ],
-  "joy oladokun": [],
-  "yungpalo": [],
-  "flash forward": [],
+  "joy oladokun": {
+    "genres": [],
+    "checked_at": 1798394677.9034958
+  },
+  "yungpalo": {
+    "genres": [],
+    "checked_at": 1798394685.7750764
+  },
+  "flash forward": {
+    "genres": [],
+    "checked_at": 1798394686.2409432
+  },
   "thy art is murder": [
     "deathcore"
   ],
@@ -277,44 +634,122 @@
   "zeltinger band": [
     "kölschrock"
   ],
-  "ramzey": [],
-  "tulpe": [],
-  "erika vikman": [],
+  "ramzey": {
+    "genres": [],
+    "checked_at": 1798394688.362092
+  },
+  "tulpe": {
+    "genres": [],
+    "checked_at": 1798394688.8623314
+  },
+  "erika vikman": {
+    "genres": [],
+    "checked_at": 1798394690.2189355
+  },
   "d'espairsray": [
     "industrial metal"
   ],
-  "haus f": [],
-  "space oddity": [],
-  "this is lorelei": [],
-  "brunke": [],
+  "haus f": {
+    "genres": [],
+    "checked_at": 1798394690.419298
+  },
+  "space oddity": {
+    "genres": [],
+    "checked_at": 1798394690.9334319
+  },
+  "this is lorelei": {
+    "genres": [],
+    "checked_at": 1798394691.0926993
+  },
+  "brunke": {
+    "genres": [],
+    "checked_at": 1798394691.9933295
+  },
   "lost society": [
     "thrash metal",
     "metalcore"
   ],
   "big mike colonia & gianni la bamba": [],
-  "madrigal": [],
-  "the black charade": [],
-  "beslik": [],
+  "madrigal": {
+    "genres": [],
+    "checked_at": 1798394692.8438964
+  },
+  "the black charade": {
+    "genres": [],
+    "checked_at": 1798394693.0057485
+  },
+  "beslik": {
+    "genres": [],
+    "checked_at": 1798394693.0174184
+  },
   "turkish retro night": [],
   "cubbie": [],
   "ragoody orchestra weihnachtskonzert": [],
-  "new years reset": [],
-  "jaln": [],
-  "sph bandcontest": [],
-  "bury the crown +": [],
-  "darius galasi": [],
-  "solowegge in": [],
-  "ripe": [],
-  "simona & katha rosa gehen auf „die frauen die man übersieht“ co": [],
-  "all tha smoke": [],
-  "calibre infinite @ mtc": [],
-  "savage magic euro spring break": [],
-  "jett rebel peace, love & rock´n´roll": [],
-  "dead phoenix": [],
-  "denmantau": [],
+  "new years reset": {
+    "genres": [],
+    "checked_at": 1798394729.0750554
+  },
+  "jaln": {
+    "genres": [],
+    "checked_at": 1798394729.5712566
+  },
+  "sph bandcontest": {
+    "genres": [],
+    "checked_at": 1798394730.107875
+  },
+  "bury the crown +": {
+    "genres": [],
+    "checked_at": 1798394730.6622217
+  },
+  "darius galasi": {
+    "genres": [],
+    "checked_at": 1798394731.6664257
+  },
+  "solowegge in": {
+    "genres": [],
+    "checked_at": 1798394732.6908529
+  },
+  "ripe": {
+    "genres": [],
+    "checked_at": 1798394733.207309
+  },
+  "simona & katha rosa gehen auf „die frauen die man übersieht“ co": {
+    "genres": [],
+    "checked_at": 1798394733.9184358
+  },
+  "all tha smoke": {
+    "genres": [],
+    "checked_at": 1798394734.5130646
+  },
+  "calibre infinite @ mtc": {
+    "genres": [],
+    "checked_at": 1798394735.473744
+  },
+  "savage magic euro spring break": {
+    "genres": [],
+    "checked_at": 1798394737.5394819
+  },
+  "jett rebel peace, love & rock´n´roll": {
+    "genres": [],
+    "checked_at": 1798394738.0871236
+  },
+  "dead phoenix": {
+    "genres": [],
+    "checked_at": 1798394738.6828399
+  },
+  "denmantau": {
+    "genres": [],
+    "checked_at": 1798394739.2159898
+  },
   "maneater": [],
-  "system of a stu": [],
-  "snayx": [],
+  "system of a stu": {
+    "genres": [],
+    "checked_at": 1798394741.2402995
+  },
+  "snayx": {
+    "genres": [],
+    "checked_at": 1798394741.7342558
+  },
   "bitch please. let's rock": [],
   "tba.": [],
   "mtc new year’s eve": [],
@@ -382,7 +817,10 @@
     "stoner metal",
     "sludge metal"
   ],
-  "big mike colonia": [],
+  "big mike colonia": {
+    "genres": [],
+    "checked_at": 1798394679.19146
+  },
   "gianni la bamba": [],
   "simona": [],
   "katha rosa gehen auf „die frauen die man übersieht“ co": [],
@@ -445,7 +883,10 @@
   "não": [],
   "skinny mirror": [],
   "knifemare": [],
-  "trümmertango": [],
+  "trümmertango": {
+    "genres": [],
+    "checked_at": 1798394332.6680567
+  },
   "sólstafir": [
     "black metal"
   ],
@@ -455,7 +896,10 @@
   "underrated vol. iv": [],
   "tära": [],
   "re": [],
-  "one more time 2000s": [],
+  "one more time 2000s": {
+    "genres": [],
+    "checked_at": 1798394772.6442068
+  },
   "güldeste": [],
   "siloé": [
     "pop rock",
@@ -467,40 +911,88 @@
   "hit me hard and soft": [],
   "roda de samba do alemäo": [],
   "one more time x": [],
-  "zate": [],
-  "oscar lindsey": [],
-  "tyler braden": [],
-  "in color": [],
-  "flowerovlove": [],
+  "zate": {
+    "genres": [],
+    "checked_at": 1798394772.118926
+  },
+  "oscar lindsey": {
+    "genres": [],
+    "checked_at": 1798394774.2264102
+  },
+  "tyler braden": {
+    "genres": [],
+    "checked_at": 1798394774.7948039
+  },
+  "in color": {
+    "genres": [],
+    "checked_at": 1798394775.4736736
+  },
+  "flowerovlove": {
+    "genres": [],
+    "checked_at": 1798394775.9654746
+  },
   "keywest": [
     "pop rock"
   ],
-  "patina records": [],
-  "timey": [],
+  "patina records": {
+    "genres": [],
+    "checked_at": 1798394776.507999
+  },
+  "timey": {
+    "genres": [],
+    "checked_at": 1798394777.5289595
+  },
   "wizthemc": [
     "hip-hop",
     "pop rap",
     "afroswing"
   ],
-  "liaze": [],
-  "connor skinner": [],
+  "liaze": {
+    "genres": [],
+    "checked_at": 1798394778.0376372
+  },
+  "connor skinner": {
+    "genres": [],
+    "checked_at": 1798394778.5578482
+  },
   "ramona nerra": [
     "pop music"
   ],
-  "drew baldridge": [],
-  "jorge vercillo": [],
+  "drew baldridge": {
+    "genres": [],
+    "checked_at": 1798394779.2891147
+  },
+  "jorge vercillo": {
+    "genres": [],
+    "checked_at": 1798394780.0104897
+  },
   "twocolors": [
     "electronic dance music",
     "pop music"
   ],
-  "maiva": [],
-  "wyngs": [],
-  "bojan": [],
-  "st. lundi": [],
+  "maiva": {
+    "genres": [],
+    "checked_at": 1798394780.5329373
+  },
+  "wyngs": {
+    "genres": [],
+    "checked_at": 1798394781.0476496
+  },
+  "bojan": {
+    "genres": [],
+    "checked_at": 1798394781.538775
+  },
+  "st. lundi": {
+    "genres": [],
+    "checked_at": 1798394782.0406175
+  },
   "kate voegele": [
     "pop music"
   ],
-  "kahraman deniz": [],
+  "kahraman deniz": {
+    "genres": [],
+    "checked_at": 1798394782.5468805
+  },
   "south arcade": [
     "pop-punk",
     "alternative rock",
@@ -513,10 +1005,22 @@
   "thylacine": [
     "rock music"
   ],
-  "jace": [],
-  "moses boyd": [],
-  "cc on": [],
-  "the next movement": [],
+  "jace": {
+    "genres": [],
+    "checked_at": 1798394783.867068
+  },
+  "moses boyd": {
+    "genres": [],
+    "checked_at": 1798394784.4033077
+  },
+  "cc on": {
+    "genres": [],
+    "checked_at": 1798394785.4418933
+  },
+  "the next movement": {
+    "genres": [],
+    "checked_at": 1798394786.7685876
+  },
   "saul williams": [
     "alternative hip-hop",
     "hip-hop",
@@ -524,62 +1028,170 @@
     "industrial music",
     "electronica"
   ],
-  "betty ford boys": [],
+  "betty ford boys": {
+    "genres": [],
+    "checked_at": 1798394787.325743
+  },
   "alless": [],
-  "pølaroit album": [],
-  "carla ahad": [],
-  "lilli": [],
-  "ian hooper": [],
-  "audio 88": [],
-  "iggi kelly": [],
-  "szn4": [],
-  "daisy grow yellow": [],
-  "valley": [],
+  "pølaroit album": {
+    "genres": [],
+    "checked_at": 1798394788.3706682
+  },
+  "carla ahad": {
+    "genres": [],
+    "checked_at": 1798394789.3554156
+  },
+  "lilli": {
+    "genres": [],
+    "checked_at": 1798394789.8897865
+  },
+  "ian hooper": {
+    "genres": [],
+    "checked_at": 1798394790.429839
+  },
+  "audio 88": {
+    "genres": [],
+    "checked_at": 1798394790.922923
+  },
+  "iggi kelly": {
+    "genres": [],
+    "checked_at": 1798394791.4028852
+  },
+  "szn4": {
+    "genres": [],
+    "checked_at": 1798394792.9227345
+  },
+  "daisy grow yellow": {
+    "genres": [],
+    "checked_at": 1798394793.432461
+  },
+  "valley": {
+    "genres": [],
+    "checked_at": 1798394793.9435868
+  },
   "jadu heart": [
     "electronic music",
     "indie rock"
   ],
-  "booshle g": [],
-  "penelope road": [],
-  "udo west": [],
-  "jolina louise": [],
-  "ibra": [],
-  "john vincent iii": [],
-  "kauta": [],
+  "booshle g": {
+    "genres": [],
+    "checked_at": 1798394794.5455832
+  },
+  "penelope road": {
+    "genres": [],
+    "checked_at": 1798394795.0620623
+  },
+  "udo west": {
+    "genres": [],
+    "checked_at": 1798394795.712496
+  },
+  "jolina louise": {
+    "genres": [],
+    "checked_at": 1798394796.4255917
+  },
+  "ibra": {
+    "genres": [],
+    "checked_at": 1798394796.9286733
+  },
+  "john vincent iii": {
+    "genres": [],
+    "checked_at": 1798394797.4597917
+  },
+  "kauta": {
+    "genres": [],
+    "checked_at": 1798394797.937031
+  },
   "nadja benaissa": [
     "pop music"
   ],
-  "lari luke": [],
-  "leo kaminski": [],
-  "paves 16": [],
-  "bsmg": [],
-  "glengang 030": [],
-  "soffie": [],
+  "lari luke": {
+    "genres": [],
+    "checked_at": 1798394798.4484208
+  },
+  "leo kaminski": {
+    "genres": [],
+    "checked_at": 1798394799.4958305
+  },
+  "paves 16": {
+    "genres": [],
+    "checked_at": 1798394799.9995785
+  },
+  "bsmg": {
+    "genres": [],
+    "checked_at": 1798394800.5099106
+  },
+  "glengang 030": {
+    "genres": [],
+    "checked_at": 1798394801.0151036
+  },
+  "soffie": {
+    "genres": [],
+    "checked_at": 1798394801.5042837
+  },
   "conic rose": [],
   "teuterekordz": [
     "hip-hop",
     "rapping"
   ],
-  "amewu": [],
-  "camel power club": [],
+  "amewu": {
+    "genres": [],
+    "checked_at": 1798394802.606047
+  },
+  "camel power club": {
+    "genres": [],
+    "checked_at": 1798394803.1379466
+  },
   "wylhem": [],
   "tonic walter": [],
   "gregor hägele": [],
   "fejká": [],
-  "knife + sacredsteel + catbreath": [],
-  "knife": [],
+  "knife + sacredsteel + catbreath": {
+    "genres": [],
+    "checked_at": 1798394805.6808624
+  },
+  "knife": {
+    "genres": [],
+    "checked_at": 1798394806.2189624
+  },
   "sacredsteel": [],
   "catbreath": [],
-  "sawyer hill": [],
-  "yu · in der": [],
-  "idolinjo": [],
-  "iskander moon": [],
+  "sawyer hill": {
+    "genres": [],
+    "checked_at": 1798394806.7727098
+  },
+  "yu · in der": {
+    "genres": [],
+    "checked_at": 1798394807.30007
+  },
+  "idolinjo": {
+    "genres": [],
+    "checked_at": 1798394807.781697
+  },
+  "iskander moon": {
+    "genres": [],
+    "checked_at": 1798394808.298703
+  },
   "skyjoggers · in den garagen": [],
-  "elie zoè · neuer termin": [],
-  "lifespark.": [],
-  "marlo": [],
-  "unpeople": [],
-  "kuru": [],
+  "elie zoè · neuer termin": {
+    "genres": [],
+    "checked_at": 1798394808.844528
+  },
+  "lifespark.": {
+    "genres": [],
+    "checked_at": 1798394809.3240662
+  },
+  "marlo": {
+    "genres": [],
+    "checked_at": 1798394809.8257344
+  },
+  "unpeople": {
+    "genres": [],
+    "checked_at": 1798394810.369552
+  },
+  "kuru": {
+    "genres": [],
+    "checked_at": 1798394810.8913782
+  },
   "riserva moac world": [],
   "veganer weihnachts": [],
   "offener kunstraum für autisten und interessierte": [],
@@ -605,38 +1217,110 @@
   "rosenrausch": [],
   "gyogun rend’s": [],
   "marina fages +": [],
-  "jukebox abend in der alten vhs": [],
-  "fehlerfabrik + re": [],
+  "jukebox abend in der alten vhs": {
+    "genres": [],
+    "checked_at": 1798394233.3963432
+  },
+  "fehlerfabrik + re": {
+    "genres": [],
+    "checked_at": 1798394240.4276948
+  },
   "1mega ‧ boell ‧ yoga hilft": [],
   "der to ‧ new gravity ‧ ancr to past": [],
-  "teenage dirtbag": [],
-  "solar conquest ‧ shotgun justice ‧ entera": [],
-  "mary and the sharks": [],
-  "zenbu kimi no sei da ‧ kaqriyoterror": [],
+  "teenage dirtbag": {
+    "genres": [],
+    "checked_at": 1798394257.56491
+  },
+  "solar conquest ‧ shotgun justice ‧ entera": {
+    "genres": [],
+    "checked_at": 1798394260.0474389
+  },
+  "mary and the sharks": {
+    "genres": [],
+    "checked_at": 1798394262.5375767
+  },
+  "zenbu kimi no sei da ‧ kaqriyoterror": {
+    "genres": [],
+    "checked_at": 1798394266.72215
+  },
   "half me so. 13.12.": [],
-  "slow pulp fr. 22.01.": [],
-  "pathfinder & hanzom present carnival": [],
+  "slow pulp fr. 22.01.": {
+    "genres": [],
+    "checked_at": 1798394273.4051785
+  },
+  "pathfinder & hanzom present carnival": {
+    "genres": [],
+    "checked_at": 1798394273.6458154
+  },
   "haller sa. 19.12.": [],
-  "mothica di. 09.02.": [],
-  "mc windhund mo. 15.02.": [],
-  "ocean grove do. 25.02.": [],
-  "boogie belgique so. 02.05.": [],
-  "quicksand so. 16.05.": [],
-  "dueja so. 21.11.": [],
-  "90s kid lite": [],
+  "mothica di. 09.02.": {
+    "genres": [],
+    "checked_at": 1798394274.130201
+  },
+  "mc windhund mo. 15.02.": {
+    "genres": [],
+    "checked_at": 1798394274.3449063
+  },
+  "ocean grove do. 25.02.": {
+    "genres": [],
+    "checked_at": 1798394274.813846
+  },
+  "boogie belgique so. 02.05.": {
+    "genres": [],
+    "checked_at": 1798394276.7067916
+  },
+  "quicksand so. 16.05.": {
+    "genres": [],
+    "checked_at": 1798394277.4037747
+  },
+  "dueja so. 21.11.": {
+    "genres": [],
+    "checked_at": 1798394278.0705554
+  },
+  "90s kid lite": {
+    "genres": [],
+    "checked_at": 1798394281.3566093
+  },
   "bury the crown": [],
   "tanzklub": [],
   "sunglasses at night": [],
   "modern love homecoming special": [],
-  "living on video": [],
-  "90s kid": [],
-  "3 stündsche karneval": [],
-  "silvester im tsunami club": [],
-  "take me out!": [],
-  "flinta* only karneval": [],
-  "modern love frühparty": [],
-  "weiberfastnacht": [],
-  "odd planets": [],
+  "living on video": {
+    "genres": [],
+    "checked_at": 1798394281.8649719
+  },
+  "90s kid": {
+    "genres": [],
+    "checked_at": 1798394281.1674972
+  },
+  "3 stündsche karneval": {
+    "genres": [],
+    "checked_at": 1798394280.2342622
+  },
+  "silvester im tsunami club": {
+    "genres": [],
+    "checked_at": 1798394280.4239476
+  },
+  "take me out!": {
+    "genres": [],
+    "checked_at": 1798394280.3914475
+  },
+  "flinta* only karneval": {
+    "genres": [],
+    "checked_at": 1798394282.08371
+  },
+  "modern love frühparty": {
+    "genres": [],
+    "checked_at": 1798394281.9039683
+  },
+  "weiberfastnacht": {
+    "genres": [],
+    "checked_at": 1798394282.0601335
+  },
+  "odd planets": {
+    "genres": [],
+    "checked_at": 1798394281.9261968
+  },
   "samstag, 12. dezember": [],
   "donnerstag, 17. dezember": [],
   "donnerstag, 07. januar": [],
@@ -657,16 +1341,40 @@
   "winselmutter + narrat + urzirkel": [],
   "ancst, untethered, fleshformed": [],
   "tristis + im wasser + nicht": [],
-  "knife + sacred steel + catbreath": [],
-  "im wasser + anorak + artemis jade + shortstorylong": [],
-  "sixth circle fest xvii": [],
-  "antichrist siege machine": [],
+  "knife + sacred steel + catbreath": {
+    "genres": [],
+    "checked_at": 1798394332.1255896
+  },
+  "im wasser + anorak + artemis jade + shortstorylong": {
+    "genres": [],
+    "checked_at": 1798394333.1830332
+  },
+  "sixth circle fest xvii": {
+    "genres": [],
+    "checked_at": 1798394334.1662254
+  },
+  "antichrist siege machine": {
+    "genres": [],
+    "checked_at": 1798394335.279913
+  },
   "20 jahre edp !": [],
   "petra buchholz, plörre, junior day league": [],
-  "die manfreds + tiptop": [],
-  "yung fsk18": [],
-  "beer bitches": [],
-  "zera": [],
+  "die manfreds + tiptop": {
+    "genres": [],
+    "checked_at": 1798394670.7208962
+  },
+  "yung fsk18": {
+    "genres": [],
+    "checked_at": 1798394674.3481083
+  },
+  "beer bitches": {
+    "genres": [],
+    "checked_at": 1798394680.9543347
+  },
+  "zera": {
+    "genres": [],
+    "checked_at": 1798394681.0563514
+  },
   "yaktak": [
     "pop music"
   ],
@@ -675,26 +1383,47 @@
     "sleaze rock",
     "hard rock"
   ],
-  "david kushner": [],
-  "as everything unfolds": [],
+  "david kushner": {
+    "genres": [],
+    "checked_at": 1798394680.0359006
+  },
+  "as everything unfolds": {
+    "genres": [],
+    "checked_at": 1798394680.6721246
+  },
   "kreator": [
     "thrash metal"
   ],
   "oxo86": [],
-  "erobique": [],
+  "erobique": {
+    "genres": [],
+    "checked_at": 1798394682.6562178
+  },
   "lafee": [
     "pop rock"
   ],
   "timur": [],
-  "club volta": [],
-  "sophia": [],
-  "siovo": [],
+  "club volta": {
+    "genres": [],
+    "checked_at": 1798394682.6069043
+  },
+  "sophia": {
+    "genres": [],
+    "checked_at": 1798394680.0460634
+  },
+  "siovo": {
+    "genres": [],
+    "checked_at": 1798394683.0268102
+  },
   "mastodon": [
     "progressive metal",
     "sludge metal",
     "heavy metal music"
   ],
-  "wilco": [],
+  "wilco": {
+    "genres": [],
+    "checked_at": 1798394683.1663816
+  },
   "anthrax": [
     "thrash metal",
     "heavy metal music",
@@ -705,38 +1434,80 @@
   "michael schulte": [
     "pop music"
   ],
-  "karnevalscamp": [],
-  "ninajirachi": [],
+  "karnevalscamp": {
+    "genres": [],
+    "checked_at": 1798394683.67718
+  },
+  "ninajirachi": {
+    "genres": [],
+    "checked_at": 1798394684.1825998
+  },
   "kamelot": [
     "power metal"
   ],
   "tahnee & juliette": [],
-  "underøath": [],
+  "underøath": {
+    "genres": [],
+    "checked_at": 1798394684.6610806
+  },
   "enemy inside": [
     "dark rock",
     "alternative metal",
     "symphonic metal"
   ],
-  "marcin": [],
-  "luke kidgell": [],
-  "kostümalarm": [],
+  "marcin": {
+    "genres": [],
+    "checked_at": 1798394684.7511458
+  },
+  "luke kidgell": {
+    "genres": [],
+    "checked_at": 1798394685.0254333
+  },
+  "kostümalarm": {
+    "genres": [],
+    "checked_at": 1798394685.231402
+  },
   "dritte wahl": [
     "german punk"
   ],
-  "harte töne": [],
-  "unreal nye": [],
-  "ezra collective": [],
+  "harte töne": {
+    "genres": [],
+    "checked_at": 1798394685.1858861
+  },
+  "unreal nye": {
+    "genres": [],
+    "checked_at": 1798394685.6772256
+  },
+  "ezra collective": {
+    "genres": [],
+    "checked_at": 1798394677.9332988
+  },
   "2raumwohnung": [
     "electropop"
   ],
-  "dead poet society": [],
-  "juli": [],
-  "alizade": [],
-  "pascow": [],
+  "dead poet society": {
+    "genres": [],
+    "checked_at": 1798394686.276655
+  },
+  "juli": {
+    "genres": [],
+    "checked_at": 1798394686.2601056
+  },
+  "alizade": {
+    "genres": [],
+    "checked_at": 1798394686.5532396
+  },
+  "pascow": {
+    "genres": [],
+    "checked_at": 1798394687.1367054
+  },
   "klangphonics": [
     "electronic music"
   ],
-  "dead by april & memphis may fire": [],
+  "dead by april & memphis may fire": {
+    "genres": [],
+    "checked_at": 1798394687.8042996
+  },
   "perkele": [
     "oi!"
   ],
@@ -746,9 +1517,18 @@
     "electro",
     "world music"
   ],
-  "tom hengst": [],
-  "krissy matthews guitarmania": [],
-  "hagane": [],
+  "tom hengst": {
+    "genres": [],
+    "checked_at": 1798394687.811453
+  },
+  "krissy matthews guitarmania": {
+    "genres": [],
+    "checked_at": 1798394688.4268255
+  },
+  "hagane": {
+    "genres": [],
+    "checked_at": 1798394688.5626576
+  },
   "nevermore": [
     "progressive metal",
     "thrash metal",
@@ -758,8 +1538,14 @@
   "moonspell": [
     "gothic metal"
   ],
-  "kati k": [],
-  "buffalo traffic jam": [],
+  "kati k": {
+    "genres": [],
+    "checked_at": 1798394688.7829762
+  },
+  "buffalo traffic jam": {
+    "genres": [],
+    "checked_at": 1798394689.548745
+  },
   "leony": [
     "pop music"
   ],
@@ -770,18 +1556,33 @@
     "folk metal",
     "pirate metal"
   ],
-  "mr. hurley und die pulveraffen": [],
-  "ness": [],
-  "samurai pizza fest ii": [],
+  "mr. hurley und die pulveraffen": {
+    "genres": [],
+    "checked_at": 1798394689.811109
+  },
+  "ness": {
+    "genres": [],
+    "checked_at": 1798394689.8942158
+  },
+  "samurai pizza fest ii": {
+    "genres": [],
+    "checked_at": 1798394690.4139574
+  },
   "schandmaul": [
     "folk rock",
     "medieval folk rock"
   ],
-  "micha": [],
+  "micha": {
+    "genres": [],
+    "checked_at": 1798394690.8168464
+  },
   "bloodred hourglass": [
     "melodic death metal"
   ],
-  "night lovell": [],
+  "night lovell": {
+    "genres": [],
+    "checked_at": 1798394691.988802
+  },
   "madeline juno": [
     "pop music"
   ],
@@ -804,46 +1605,103 @@
     "post-black metal",
     "depressive black metal"
   ],
-  "levin liam": [],
-  "adéla": [],
+  "levin liam": {
+    "genres": [],
+    "checked_at": 1798394677.8669353
+  },
+  "adéla": {
+    "genres": [],
+    "checked_at": 1798394678.484075
+  },
   "catch your breath": [
     "alternative rock"
   ],
   "wage war": [
     "metalcore"
   ],
-  "anda morts": [],
-  "romero": [],
+  "anda morts": {
+    "genres": [],
+    "checked_at": 1798394692.6703975
+  },
+  "romero": {
+    "genres": [],
+    "checked_at": 1798394693.0241053
+  },
   "inna": [
     "dance music"
   ],
-  "raum27": [],
-  "die lärmer": [],
-  "frenzy": [],
+  "raum27": {
+    "genres": [],
+    "checked_at": 1798394693.7153025
+  },
+  "die lärmer": {
+    "genres": [],
+    "checked_at": 1798394693.6600144
+  },
+  "frenzy": {
+    "genres": [],
+    "checked_at": 1798394693.9006321
+  },
   "saga": [
     "progressive rock"
   ],
-  "blanco white": [],
-  "galileo kids": [],
+  "blanco white": {
+    "genres": [],
+    "checked_at": 1798394694.014892
+  },
+  "galileo kids": {
+    "genres": [],
+    "checked_at": 1798394679.5239048
+  },
   "monatik": [
     "pop music"
   ],
-  "cameron whitcomb": [],
+  "cameron whitcomb": {
+    "genres": [],
+    "checked_at": 1798394694.0887964
+  },
   "cascada": [
     "eurotrance"
   ],
-  "dan & phil": [],
+  "dan & phil": {
+    "genres": [],
+    "checked_at": 1798394679.0144987
+  },
   "iron savior + mystic prophecy": [],
-  "masuria x dystekt x tau": [],
+  "masuria x dystekt x tau": {
+    "genres": [],
+    "checked_at": 1798394728.5511627
+  },
   "blacktoothed": [],
-  "lenny fade": [],
-  "give me rain x call it a day x avalanche": [],
-  "roger": [],
-  "together to the stars + aegror + mpak": [],
-  "space of variations & still ember": [],
-  "jeff rey": [],
+  "lenny fade": {
+    "genres": [],
+    "checked_at": 1798394731.1551926
+  },
+  "give me rain x call it a day x avalanche": {
+    "genres": [],
+    "checked_at": 1798394736.046404
+  },
+  "roger": {
+    "genres": [],
+    "checked_at": 1798394736.5204914
+  },
+  "together to the stars + aegror + mpak": {
+    "genres": [],
+    "checked_at": 1798394737.0435147
+  },
+  "space of variations & still ember": {
+    "genres": [],
+    "checked_at": 1798394739.701461
+  },
+  "jeff rey": {
+    "genres": [],
+    "checked_at": 1798394740.2389488
+  },
   "rock til you drop": [],
-  "the headlines": [],
+  "the headlines": {
+    "genres": [],
+    "checked_at": 1798394811.4615095
+  },
   "detlef [": [],
   "the clerks [": [],
   "oiro [düsseldorf]": [],
@@ -851,102 +1709,294 @@
   "black sheriff [": [],
   "kumbia ambassadors [berlin]": [],
   "angelika express [": [],
-  "hop stop banda [": [],
-  "turboboost": [],
-  "the jancee pornick casino [": [],
-  "rat hole [essex]": [],
-  "the satelliters [darmstadt]": [],
-  "dxbxsx [berlin]": [],
-  "banana peel slippers [": [],
+  "hop stop banda [": {
+    "genres": [],
+    "checked_at": 1798394291.8415675
+  },
+  "turboboost": {
+    "genres": [],
+    "checked_at": 1798394292.408671
+  },
+  "the jancee pornick casino [": {
+    "genres": [],
+    "checked_at": 1798394292.8899055
+  },
+  "rat hole [essex]": {
+    "genres": [],
+    "checked_at": 1798394293.4028492
+  },
+  "the satelliters [darmstadt]": {
+    "genres": [],
+    "checked_at": 1798394293.911201
+  },
+  "dxbxsx [berlin]": {
+    "genres": [],
+    "checked_at": 1798394294.413225
+  },
+  "banana peel slippers [": {
+    "genres": [],
+    "checked_at": 1798394294.917138
+  },
   "smokemaster [": [],
-  "fight from within [new york]": [],
-  "yur mum [london]": [],
-  "knochenfabrik [": [],
-  "bubonix [limburg]": [],
-  "the nø [hamburg]": [],
-  "anti anti anti [": [],
-  "pankhurst [italien]": [],
-  "surfer joe [livorno]": [],
-  "snake wine [hammond]": [],
-  "wisecräcker [hannover]": [],
-  "taranja wu [zürich]": [],
-  "dorfterror [oberbillig]": [],
-  "irked [newcastle upon tyne]": [],
-  "be n!ce [london]": [],
-  "eyesores [harderwijk]": [],
+  "fight from within [new york]": {
+    "genres": [],
+    "checked_at": 1798394295.537323
+  },
+  "yur mum [london]": {
+    "genres": [],
+    "checked_at": 1798394296.064904
+  },
+  "knochenfabrik [": {
+    "genres": [],
+    "checked_at": 1798394297.0270717
+  },
+  "bubonix [limburg]": {
+    "genres": [],
+    "checked_at": 1798394297.5722961
+  },
+  "the nø [hamburg]": {
+    "genres": [],
+    "checked_at": 1798394298.0907078
+  },
+  "anti anti anti [": {
+    "genres": [],
+    "checked_at": 1798394298.5876052
+  },
+  "pankhurst [italien]": {
+    "genres": [],
+    "checked_at": 1798394299.060949
+  },
+  "surfer joe [livorno]": {
+    "genres": [],
+    "checked_at": 1798394300.0689776
+  },
+  "snake wine [hammond]": {
+    "genres": [],
+    "checked_at": 1798394300.5576284
+  },
+  "wisecräcker [hannover]": {
+    "genres": [],
+    "checked_at": 1798394302.0758042
+  },
+  "taranja wu [zürich]": {
+    "genres": [],
+    "checked_at": 1798394302.555654
+  },
+  "dorfterror [oberbillig]": {
+    "genres": [],
+    "checked_at": 1798394303.0387976
+  },
+  "irked [newcastle upon tyne]": {
+    "genres": [],
+    "checked_at": 1798394303.519249
+  },
+  "be n!ce [london]": {
+    "genres": [],
+    "checked_at": 1798394303.9974365
+  },
+  "eyesores [harderwijk]": {
+    "genres": [],
+    "checked_at": 1798394301.06386
+  },
   "bahnhof motte [dresden]": [],
-  "sabotage [bielefeld]": [],
+  "sabotage [bielefeld]": {
+    "genres": [],
+    "checked_at": 1798394301.5437217
+  },
   "ballroomblitz! mit roman empire & howie": [],
-  "roman empire": [],
+  "roman empire": {
+    "genres": [],
+    "checked_at": 1798394316.0926676
+  },
   "shake appeal mit frank castro": [],
   "frank castro": [],
   "irish": [],
   "beat your heart out mit phil & tati": [],
   "phil": [],
-  "the sonic boom mit jay triplechair & friends": [],
-  "jay triplechair": [],
+  "the sonic boom mit jay triplechair & friends": {
+    "genres": [],
+    "checked_at": 1798394327.3312325
+  },
+  "jay triplechair": {
+    "genres": [],
+    "checked_at": 1798394320.351966
+  },
   "christkindl": [],
   "sylvesterblitz! mit der schöne nils": [],
-  "der schöne nils": [],
-  "shake appeal mit kevin the k": [],
-  "kevin the k": [],
-  "pass da mic!": [],
-  "ballroomblitz! mit stevie": [],
-  "stevie": [],
-  "shake appeal mit danyell & kevin the k": [],
-  "danyell": [],
-  "ballroomblitz! mit niclas & marnix": [],
-  "niclas": [],
-  "shake appeal mit roman empire & der schöne nils": [],
+  "der schöne nils": {
+    "genres": [],
+    "checked_at": 1798394309.51401
+  },
+  "shake appeal mit kevin the k": {
+    "genres": [],
+    "checked_at": 1798394310.5094717
+  },
+  "kevin the k": {
+    "genres": [],
+    "checked_at": 1798394310.5094717
+  },
+  "pass da mic!": {
+    "genres": [],
+    "checked_at": 1798394311.5119274
+  },
+  "ballroomblitz! mit stevie": {
+    "genres": [],
+    "checked_at": 1798394312.06012
+  },
+  "stevie": {
+    "genres": [],
+    "checked_at": 1798394312.06012
+  },
+  "shake appeal mit danyell & kevin the k": {
+    "genres": [],
+    "checked_at": 1798394313.0619957
+  },
+  "danyell": {
+    "genres": [],
+    "checked_at": 1798394313.0619957
+  },
+  "ballroomblitz! mit niclas & marnix": {
+    "genres": [],
+    "checked_at": 1798394315.0476217
+  },
+  "niclas": {
+    "genres": [],
+    "checked_at": 1798394315.0476217
+  },
+  "shake appeal mit roman empire & der schöne nils": {
+    "genres": [],
+    "checked_at": 1798394316.0926676
+  },
   "ballroomblitz! mit christoph": [],
   "christoph": [],
-  "dynamit jet saloon vol. 7 mit nic pow & kiky kreemcheese": [],
-  "nic pow": [],
+  "dynamit jet saloon vol. 7 mit nic pow & kiky kreemcheese": {
+    "genres": [],
+    "checked_at": 1798394318.1032174
+  },
+  "nic pow": {
+    "genres": [],
+    "checked_at": 1798394318.1032174
+  },
   "ballroomblitz! mit motorschnörres": [],
-  "motorschnörres": [],
-  "the sonic boom mit jay triplechair& friends": [],
-  "ballroomblitz!": [],
-  "shake appeal": [],
-  "shake appeal mit princess tomatoo": [],
-  "princess tomatoo": [],
-  "heckspoiler [oberösterreich]": [],
-  "the offenders [berlin]": [],
-  "galactic superlords [": [],
+  "motorschnörres": {
+    "genres": [],
+    "checked_at": 1798394319.3721318
+  },
+  "the sonic boom mit jay triplechair& friends": {
+    "genres": [],
+    "checked_at": 1798394320.351966
+  },
+  "ballroomblitz!": {
+    "genres": [],
+    "checked_at": 1798394327.9497137
+  },
+  "shake appeal": {
+    "genres": [],
+    "checked_at": 1798394322.4580796
+  },
+  "shake appeal mit princess tomatoo": {
+    "genres": [],
+    "checked_at": 1798394324.1330962
+  },
+  "princess tomatoo": {
+    "genres": [],
+    "checked_at": 1798394324.1330962
+  },
+  "heckspoiler [oberösterreich]": {
+    "genres": [],
+    "checked_at": 1798394304.4999607
+  },
+  "the offenders [berlin]": {
+    "genres": [],
+    "checked_at": 1798394304.9964714
+  },
+  "galactic superlords [": {
+    "genres": [],
+    "checked_at": 1798394305.511462
+  },
   "erda": [],
   "suecide high [brüssel]": [],
   "kiefer": [],
   "saul williams \"leap life\"": [],
-  "marco gianni": [],
-  "piss": [],
-  "vincen garcía": [],
+  "marco gianni": {
+    "genres": [],
+    "checked_at": 1798394682.128177
+  },
+  "piss": {
+    "genres": [],
+    "checked_at": 1798394777.010567
+  },
+  "vincen garcía": {
+    "genres": [],
+    "checked_at": 1798394791.922326
+  },
   "newton faulkner": [
     "folk rock"
   ],
-  "sarach plays cohen": [],
-  "sehnsucht": [],
-  "the good the bad and the zugly fr. 23.04.": [],
-  "ballroomblitz! mit henrik": [],
-  "henrik": [],
-  "shake appeal mit danyell": [],
+  "sarach plays cohen": {
+    "genres": [],
+    "checked_at": 1798394253.9085948
+  },
+  "sehnsucht": {
+    "genres": [],
+    "checked_at": 1798394256.9990842
+  },
+  "the good the bad and the zugly fr. 23.04.": {
+    "genres": [],
+    "checked_at": 1798394276.4844503
+  },
+  "ballroomblitz! mit henrik": {
+    "genres": [],
+    "checked_at": 1798394325.2827547
+  },
+  "henrik": {
+    "genres": [],
+    "checked_at": 1798394325.2827547
+  },
+  "shake appeal mit danyell": {
+    "genres": [],
+    "checked_at": 1798394326.3119574
+  },
   "mehr erfahren →": [],
   "minelli": [
     "dance-pop"
   ],
   "slowly slowly": [],
-  "bac": [],
+  "bac": {
+    "genres": [],
+    "checked_at": 1798394680.5616143
+  },
   "die orsons": [
     "hip-hop"
   ],
-  "overkill": [],
+  "overkill": {
+    "genres": [],
+    "checked_at": 1798394719.6277401
+  },
   "trash em all weihnachtsspecial": [],
   "ladies from the eighties": [],
   "anna grey": [],
-  "matze rossi & band": [],
-  "3 stündchen house": [],
-  "shitake [berlin]": [],
+  "matze rossi & band": {
+    "genres": [],
+    "checked_at": 1798394812.370819
+  },
+  "3 stündchen house": {
+    "genres": [],
+    "checked_at": 1798394280.9367585
+  },
+  "shitake [berlin]": {
+    "genres": [],
+    "checked_at": 1798394305.9871416
+  },
   "capacopter [mannheim]": [],
-  "death by horse [malmö]": [],
-  "bronko [": [],
+  "death by horse [malmö]": {
+    "genres": [],
+    "checked_at": 1798394306.4761271
+  },
+  "bronko [": {
+    "genres": [],
+    "checked_at": 1798394306.9942527
+  },
   "cloē hubbard": [],
   "nep 24,93 € 16 mai": [],
   "kölsche weihnacht": [],
@@ -970,7 +2020,10 @@
     "indie pop"
   ],
   "jamaram meets jahcoustix": [],
-  "2lade": [],
+  "2lade": {
+    "genres": [],
+    "checked_at": 1798394773.6704936
+  },
   "anaïs": [],
   "new year's eve feat. good call & berg2berg jaki · 16 € · 21+ in 17 tagen": [],
   ". good call": [],
@@ -1087,7 +2140,10 @@
     "hip-hop"
   ],
   "paul smith 37,20 € 8 mai": [],
-  "yosho": [],
+  "yosho": {
+    "genres": [],
+    "checked_at": 1798394783.3093216
+  },
   "evnne": [
     "k-pop"
   ],
@@ -1111,26 +2167,83 @@
   "forgotten sons": [],
   "bad company legacy": [],
   "mtc weihnachtsmarkt": [],
-  "kinky circus": [],
-  "mama geht tanzen": [],
-  "rokko weissensee": [],
-  "haqat & cazal": [],
-  "fayan": [],
-  "hippie trim ‧ skirt ‧ steel deal": [],
-  "absolutely paracosm the": [],
-  "kool g rap 40th anniversary": [],
-  "spilif erntezeit": [],
-  "max prosa als ich die stadt verlie�": [],
-  "single.klub": [],
-  "sechs stündchen karneval": [],
-  "beeing boiled": [],
+  "kinky circus": {
+    "genres": [],
+    "checked_at": 1798394771.6378517
+  },
+  "mama geht tanzen": {
+    "genres": [],
+    "checked_at": 1798394773.1487038
+  },
+  "rokko weissensee": {
+    "genres": [],
+    "checked_at": 1798394788.8613036
+  },
+  "haqat & cazal": {
+    "genres": [],
+    "checked_at": 1798394792.418532
+  },
+  "fayan": {
+    "genres": [],
+    "checked_at": 1798394798.9609225
+  },
+  "hippie trim ‧ skirt ‧ steel deal": {
+    "genres": [],
+    "checked_at": 1798394262.0331736
+  },
+  "absolutely paracosm the": {
+    "genres": [],
+    "checked_at": 1798394275.290701
+  },
+  "kool g rap 40th anniversary": {
+    "genres": [],
+    "checked_at": 1798394275.0740008
+  },
+  "spilif erntezeit": {
+    "genres": [],
+    "checked_at": 1798394277.8720136
+  },
+  "max prosa als ich die stadt verlie�": {
+    "genres": [],
+    "checked_at": 1798394278.0129268
+  },
+  "single.klub": {
+    "genres": [],
+    "checked_at": 1798394280.351141
+  },
+  "sechs stündchen karneval": {
+    "genres": [],
+    "checked_at": 1798394280.9693573
+  },
+  "beeing boiled": {
+    "genres": [],
+    "checked_at": 1798394281.3324306
+  },
   "ballroomblitz! mit der graue klaus": [],
-  "der graue klaus": [],
-  "betreutes pogen mit motorschnörres": [],
-  "ballroomblitz! mit anja hellfire": [],
-  "anja hellfire": [],
-  "ballroomblitz! mit niels von der punkstelle": [],
-  "niels von der punkstelle": [],
+  "der graue klaus": {
+    "genres": [],
+    "checked_at": 1798394317.1205244
+  },
+  "betreutes pogen mit motorschnörres": {
+    "genres": [],
+    "checked_at": 1798394319.3721318
+  },
+  "ballroomblitz! mit anja hellfire": {
+    "genres": [],
+    "checked_at": 1798394321.3533165
+  },
+  "anja hellfire": {
+    "genres": [],
+    "checked_at": 1798394321.3533165
+  },
+  "ballroomblitz! mit niels von der punkstelle": {
+    "genres": [],
+    "checked_at": 1798394323.1380107
+  },
+  "niels von der punkstelle": {
+    "genres": [],
+    "checked_at": 1798394323.1380107
+  },
   "queermas": [],
   "four imaginary boys 27,10 € in 43 tagen": [],
   "ceren yuca in 76 tagen": [],
@@ -1171,17 +2284,38 @@
   "emil bulls": [
     "alternative metal"
   ],
-  "s.3000": [],
-  "ein rosenkavalier": [],
-  "knappe": [],
-  "boondawg ·": [],
+  "s.3000": {
+    "genres": [],
+    "checked_at": 1798394679.9378693
+  },
+  "ein rosenkavalier": {
+    "genres": [],
+    "checked_at": 1798394681.9363203
+  },
+  "knappe": {
+    "genres": [],
+    "checked_at": 1798394679.9940052
+  },
+  "boondawg ·": {
+    "genres": [],
+    "checked_at": 1798394715.5941422
+  },
   "moi dix mois": [
     "gothic metal",
     "symphonic metal"
   ],
-  "herz an herz": [],
-  "small things": [],
-  "fiora": [],
+  "herz an herz": {
+    "genres": [],
+    "checked_at": 1798394770.5897648
+  },
+  "small things": {
+    "genres": [],
+    "checked_at": 1798394771.1249015
+  },
+  "fiora": {
+    "genres": [],
+    "checked_at": 1798394812.8793318
+  },
   "isak danielson": [],
   "paul smith": [],
   "mad caddies": [
@@ -1189,10 +2323,16 @@
   ],
   "the menzingers, the flatliners": [],
   "jake vaadeland": [],
-  "die leute lieben das": [],
+  "die leute lieben das": {
+    "genres": [],
+    "checked_at": 1798394677.9266574
+  },
   "bosstime": [],
   "alternative 90's": [],
-  "ballroomblitz! mit der graue klaus & niels von der punkstelle": [],
+  "ballroomblitz! mit der graue klaus & niels von der punkstelle": {
+    "genres": [],
+    "checked_at": 1798394317.1205244
+  },
   "attic 109": [],
   "morgan wallen tribute uk": [],
   "paul heaton": [
@@ -1205,14 +2345,23 @@
   "trentemøller": [
     "electronic music"
   ],
-  "en6o": [],
+  "en6o": {
+    "genres": [],
+    "checked_at": 1798394802.0518515
+  },
   "the ocean + special": [],
   "hazlett": [],
   "nep": [],
   "dominic donner": [],
   "anna erhard": [],
-  "carach angen, ex deo, ignea fr. 07.05.": [],
-  "hoist the colours [los angeles]": [],
+  "carach angen, ex deo, ignea fr. 07.05.": {
+    "genres": [],
+    "checked_at": 1798394276.9009538
+  },
+  "hoist the colours [los angeles]": {
+    "genres": [],
+    "checked_at": 1798394307.5205703
+  },
   "new year's eve feat. good call & berg2berg jaki · 16 € · 21+ in 10 tagen": [],
   "oscar lindsey yuca · 24,70 € in 53 tagen": [],
   "forgotten sons 26,30 € in 33 tagen": [],
@@ -1232,29 +2381,80 @@
     "folk music"
   ],
   "marianne beaulieu": [],
-  "blush always": [],
-  "primitive ring": [],
-  "personal trainer": [],
-  "kamrun qrella group": [],
-  "theodor": [],
-  "shelter boy": [],
-  "brainstory": [],
-  "twisted teens": [],
-  "suzan köcher's suprafon": [],
-  "glühwein bingo": [],
+  "blush always": {
+    "genres": [],
+    "checked_at": 1798394813.8957736
+  },
+  "primitive ring": {
+    "genres": [],
+    "checked_at": 1798394814.4682176
+  },
+  "personal trainer": {
+    "genres": [],
+    "checked_at": 1798394814.9985635
+  },
+  "kamrun qrella group": {
+    "genres": [],
+    "checked_at": 1798394815.6657991
+  },
+  "theodor": {
+    "genres": [],
+    "checked_at": 1798394816.1571634
+  },
+  "shelter boy": {
+    "genres": [],
+    "checked_at": 1798394816.698994
+  },
+  "brainstory": {
+    "genres": [],
+    "checked_at": 1798394817.1924322
+  },
+  "twisted teens": {
+    "genres": [],
+    "checked_at": 1798394817.7044556
+  },
+  "suzan köcher's suprafon": {
+    "genres": [],
+    "checked_at": 1798394818.3865142
+  },
+  "glühwein bingo": {
+    "genres": [],
+    "checked_at": 1798394819.6470375
+  },
   "the high kings": [
     "folk music",
     "country music",
     "celtic music",
     "irish folk music"
   ],
-  "grenzgang": [],
-  "stefan verra": [],
-  "indoor": [],
-  "sasha keable": [],
-  "turnover": [],
-  "nicole jäger": [],
-  "fritz eckenga": [],
+  "grenzgang": {
+    "genres": [],
+    "checked_at": 1798394821.7488904
+  },
+  "stefan verra": {
+    "genres": [],
+    "checked_at": 1798394822.2928236
+  },
+  "indoor": {
+    "genres": [],
+    "checked_at": 1798394822.8181572
+  },
+  "sasha keable": {
+    "genres": [],
+    "checked_at": 1798394823.3455372
+  },
+  "turnover": {
+    "genres": [],
+    "checked_at": 1798394824.0674183
+  },
+  "nicole jäger": {
+    "genres": [],
+    "checked_at": 1798394824.5684087
+  },
+  "fritz eckenga": {
+    "genres": [],
+    "checked_at": 1798394825.0685241
+  },
   "kakkmaddafakka": [
     "indie rock",
     "pop music"
@@ -1264,39 +2464,96 @@
     "indie rock",
     "dream pop"
   ],
-  "liedfett": [],
-  "westside cowboy": [],
+  "liedfett": {
+    "genres": [],
+    "checked_at": 1798394825.6066492
+  },
+  "westside cowboy": {
+    "genres": [],
+    "checked_at": 1798394826.1140401
+  },
   "joker out": [
     "pop rock",
     "rock music"
   ],
-  "fewjar": [],
-  "jonathan zelter": [],
-  "helene bockhorst": [],
+  "fewjar": {
+    "genres": [],
+    "checked_at": 1798394827.318231
+  },
+  "jonathan zelter": {
+    "genres": [],
+    "checked_at": 1798394828.0901692
+  },
+  "helene bockhorst": {
+    "genres": [],
+    "checked_at": 1798394828.6185832
+  },
   "call it a year! vorglühen im namenlos": [],
-  "kennt ihr schon…?": [],
-  "mick flannery europe spring": [],
-  "antje schomaker": [],
-  "harvey brittain": [],
-  "oslo twins": [],
-  "tusker": [],
-  "teer": [],
-  "sylvesterblitz! mit der schöne nils & gitte feeling": [],
+  "kennt ihr schon…?": {
+    "genres": [],
+    "checked_at": 1798394260.5253804
+  },
+  "mick flannery europe spring": {
+    "genres": [],
+    "checked_at": 1798394261.0431185
+  },
+  "antje schomaker": {
+    "genres": [],
+    "checked_at": 1798394263.4832134
+  },
+  "harvey brittain": {
+    "genres": [],
+    "checked_at": 1798394264.1821997
+  },
+  "oslo twins": {
+    "genres": [],
+    "checked_at": 1798394265.1991549
+  },
+  "tusker": {
+    "genres": [],
+    "checked_at": 1798394265.687006
+  },
+  "teer": {
+    "genres": [],
+    "checked_at": 1798394267.1919403
+  },
+  "sylvesterblitz! mit der schöne nils & gitte feeling": {
+    "genres": [],
+    "checked_at": 1798394309.51401
+  },
   "bongzilla": [
     "stoner rock",
     "stoner metal",
     "sludge metal",
     "doom metal"
   ],
-  "funky times in": [],
-  "the great leslie": [],
-  "naxen, maneater, follow the hunt": [],
+  "funky times in": {
+    "genres": [],
+    "checked_at": 1798394732.1814585
+  },
+  "the great leslie": {
+    "genres": [],
+    "checked_at": 1798394734.9972913
+  },
+  "naxen, maneater, follow the hunt": {
+    "genres": [],
+    "checked_at": 1798394740.7404163
+  },
   "slum village": [
     "midwest hip-hop"
   ],
-  "roc marciano": [],
-  "coffee frequency": [],
-  "keine ahnung [": [],
+  "roc marciano": {
+    "genres": [],
+    "checked_at": 1798394787.8222978
+  },
+  "coffee frequency": {
+    "genres": [],
+    "checked_at": 1798394819.1670432
+  },
+  "keine ahnung [": {
+    "genres": [],
+    "checked_at": 1798394296.5476532
+  },
   "tom": [],
   "stella lefty": [
     "country music"
@@ -1312,11 +2569,26 @@
   ],
   "stella lefty, hailey picardi vorband": [],
   "luiza": [],
-  "ballroomblitz! mit der schöne nils": [],
-  "ballroomblitz! mit hendrik": [],
-  "hendrik": [],
-  "king cat rhythm [intern.]": [],
-  "kryk + witchkrieg + schwitzkvsten": [],
+  "ballroomblitz! mit der schöne nils": {
+    "genres": [],
+    "checked_at": 1798394326.8134806
+  },
+  "ballroomblitz! mit hendrik": {
+    "genres": [],
+    "checked_at": 1798394328.4625864
+  },
+  "hendrik": {
+    "genres": [],
+    "checked_at": 1798394328.4625864
+  },
+  "king cat rhythm [intern.]": {
+    "genres": [],
+    "checked_at": 1798394299.599154
+  },
+  "kryk + witchkrieg + schwitzkvsten": {
+    "genres": [],
+    "checked_at": 1798394333.6735268
+  },
   "hüsnü arkan": [],
   "ntx": [
     "k-pop",
@@ -1359,9 +2631,18 @@
   "oskar med k 47,25 € in 77 tagen": [],
   "tord gustavsen, matthias muche, etienne nillesen, constantin herzog": [],
   "jorge rossy, robert landfermann, cornelia nilsson, milena casado": [],
-  "goldenblue": [],
-  "3 stündchen afro house mit room": [],
-  "room": [],
+  "goldenblue": {
+    "genres": [],
+    "checked_at": 1798394281.1444836
+  },
+  "3 stündchen afro house mit room": {
+    "genres": [],
+    "checked_at": 1798394282.6127589
+  },
+  "room": {
+    "genres": [],
+    "checked_at": 1798394282.6127589
+  },
   "new year's eve feat. good call & berg2berg jaki · 16 € · 21+ in 4 tagen": [],
   "oscar lindsey yuca · 24,70 € in 47 tagen": [],
   "jakuzi yuca · 30,30 € in 52 tagen": [],
@@ -1391,10 +2672,22 @@
   "toomanystrikers": [],
   "eivind aarset, wetle holte, erland dahlen, audun erlien": [],
   "ceren": [],
-  "luksan wunder": [],
-  "casual drag [glasgow]": [],
-  "skassapunka [mailand]": [],
-  "the razorblades [marburg]": [],
+  "luksan wunder": {
+    "genres": [],
+    "checked_at": 1798394826.7739074
+  },
+  "casual drag [glasgow]": {
+    "genres": [],
+    "checked_at": 1798394308.0183713
+  },
+  "skassapunka [mailand]": {
+    "genres": [],
+    "checked_at": 1798394308.5142305
+  },
+  "the razorblades [marburg]": {
+    "genres": [],
+    "checked_at": 1798394308.9953065
+  },
   "tommy lefroy, yaang vorband": [],
   "sylvie courvoisier, nasheet waits, kenny wollesen, drew gress, nate wooley, fennesz": [],
   "fred frith, jordan glenn, kasey knudsen, marié abe": [],
@@ -1407,52 +2700,169 @@
   "kim churchill": [
     "traditional folk music"
   ],
-  "headless • the home of core & alternative rock": [],
-  "nickless": [],
-  "donkey kid": [],
-  "what is love": [],
-  "respace ·": [],
-  "skyjoggers": [],
-  "so soon": [],
-  "farveblind": [],
-  "meltt": [],
+  "headless • the home of core & alternative rock": {
+    "genres": [],
+    "checked_at": 1798394834.0098972
+  },
+  "nickless": {
+    "genres": [],
+    "checked_at": 1798394834.5170522
+  },
+  "donkey kid": {
+    "genres": [],
+    "checked_at": 1798394835.2322412
+  },
+  "what is love": {
+    "genres": [],
+    "checked_at": 1798394835.7719927
+  },
+  "respace ·": {
+    "genres": [],
+    "checked_at": 1798394836.2966855
+  },
+  "skyjoggers": {
+    "genres": [],
+    "checked_at": 1798394836.8176308
+  },
+  "so soon": {
+    "genres": [],
+    "checked_at": 1798394837.3442314
+  },
+  "farveblind": {
+    "genres": [],
+    "checked_at": 1798394837.8510103
+  },
+  "meltt": {
+    "genres": [],
+    "checked_at": 1798394838.3762014
+  },
   "prince daddy & the hyena": [
     "pop-punk",
     "power pop",
     "post-hardcore",
     "emo"
   ],
-  "mercy girl": [],
-  "toni mogens": [],
-  "hardfusion": [],
-  "bike routes": [],
-  "liyo": [],
-  "error": [],
+  "mercy girl": {
+    "genres": [],
+    "checked_at": 1798394838.8603284
+  },
+  "toni mogens": {
+    "genres": [],
+    "checked_at": 1798394839.3674817
+  },
+  "hardfusion": {
+    "genres": [],
+    "checked_at": 1798394839.870626
+  },
+  "bike routes": {
+    "genres": [],
+    "checked_at": 1798394840.4172635
+  },
+  "liyo": {
+    "genres": [],
+    "checked_at": 1798394840.9524584
+  },
+  "error": {
+    "genres": [],
+    "checked_at": 1798394841.4651852
+  },
   "percival": [
     "pop music"
   ],
-  "paparazzi": [],
-  "dead butterflies": [],
-  "romes": [],
-  "neøv": [],
-  "sex mask": [],
-  "cosima kiby": [],
-  "eala": [],
-  "papke": [],
-  "papke · zusatzshow": [],
-  "loneley spring": [],
-  "walking on rivers": [],
-  "jule": [],
-  "nightmarer & heræsis": [],
-  "fright years": [],
-  "risky melodie": [],
-  "michèl von wussow ·": [],
-  "last hounds": [],
-  "hanna rautzenberg": [],
-  "mathi": [],
-  "vulvarine ·": [],
-  "die kleptos": [],
-  "fruchtiger beigeschmack": [],
-  "skuppin": [],
-  "roller derby": []
+  "paparazzi": {
+    "genres": [],
+    "checked_at": 1798394841.9889393
+  },
+  "dead butterflies": {
+    "genres": [],
+    "checked_at": 1798394842.4828677
+  },
+  "romes": {
+    "genres": [],
+    "checked_at": 1798394843.012815
+  },
+  "neøv": {
+    "genres": [],
+    "checked_at": 1798394843.5169559
+  },
+  "sex mask": {
+    "genres": [],
+    "checked_at": 1798394844.0485146
+  },
+  "cosima kiby": {
+    "genres": [],
+    "checked_at": 1798394844.5529203
+  },
+  "eala": {
+    "genres": [],
+    "checked_at": 1798394845.1481078
+  },
+  "papke": {
+    "genres": [],
+    "checked_at": 1798394845.6825552
+  },
+  "papke · zusatzshow": {
+    "genres": [],
+    "checked_at": 1798394846.2101002
+  },
+  "loneley spring": {
+    "genres": [],
+    "checked_at": 1798394846.732188
+  },
+  "walking on rivers": {
+    "genres": [],
+    "checked_at": 1798394847.2290266
+  },
+  "jule": {
+    "genres": [],
+    "checked_at": 1798394847.778238
+  },
+  "nightmarer & heræsis": {
+    "genres": [],
+    "checked_at": 1798394848.312225
+  },
+  "fright years": {
+    "genres": [],
+    "checked_at": 1798394848.8273318
+  },
+  "risky melodie": {
+    "genres": [],
+    "checked_at": 1798394849.3418894
+  },
+  "michèl von wussow ·": {
+    "genres": [],
+    "checked_at": 1798394849.8147476
+  },
+  "last hounds": {
+    "genres": [],
+    "checked_at": 1798394850.3458765
+  },
+  "hanna rautzenberg": {
+    "genres": [],
+    "checked_at": 1798394850.8490899
+  },
+  "mathi": {
+    "genres": [],
+    "checked_at": 1798394851.3634202
+  },
+  "vulvarine ·": {
+    "genres": [],
+    "checked_at": 1798394851.8863485
+  },
+  "die kleptos": {
+    "genres": [],
+    "checked_at": 1798394852.3832138
+  },
+  "fruchtiger beigeschmack": {
+    "genres": [],
+    "checked_at": 1798394852.9072213
+  },
+  "skuppin": {
+    "genres": [],
+    "checked_at": 1798394853.4085407
+  },
+  "roller derby": {
+    "genres": [],
+    "checked_at": 1798394854.2298815
+  }
 }
