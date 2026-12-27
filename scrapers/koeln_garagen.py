@@ -113,18 +113,22 @@ def scrape():
 
         date_str, time_str = _parse_date_and_time(date_raw, desc)
         if not is_valid_event_date(date_str):
+            log(f"  [Garagen Datum-Skip] {title} | raw='{date_raw}' -> '{date_str}'")
             continue
 
         blob = "\n".join(x for x in (title, desc) if x)
         low_blob = blob.lower()
 
         if any(w in low_blob for w in ("abgesagt", "cancelled", "ausverkauft", "sold out")):
+            log(f"  [Garagen Status-Skip] {date_str} | {title}")
             continue
         if any(bad in low_blob for bad in STRICT_BLACKLIST):
+            log(f"  [Garagen Blacklist-Skip] {date_str} | {title}")
             continue
 
         matched, hits = check_match(blob, title=title)
         if not matched:
+            log(f"  [Garagen Match-Skip] {date_str} | {title}")
             continue
 
         tags_list = list(dict.fromkeys(hits))
