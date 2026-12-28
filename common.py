@@ -14,6 +14,29 @@ MUSICBRAINZ_HEADERS = {
     "User-Agent": "DarkwaveRadar/1.0 (https://github.com/janaufdermauer-ai/darkwave-radar)"
 }
 
+ESSENTIALS_FILE = "essentials.json"
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def _load_essentials():
+    """Lädt Bandlisten und mehrdeutige Namen aus essentials.json."""
+    if not os.path.exists(ESSENTIALS_FILE):
+        return [], [], set()
+    try:
+        with open(ESSENTIALS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        dw = list(dict.fromkeys(str(b).strip().lower() for b in data.get("darkwave", []) if str(b).strip()))
+        ps = list(dict.fromkeys(str(b).strip().lower() for b in data.get("psych", []) if str(b).strip()))
+        amb = {str(b).strip().lower() for b in data.get("ambiguous", []) if str(b).strip()}
+        return dw, ps, amb
+    except Exception as e:
+        log(f"  [Essentials Fehler] {ESSENTIALS_FILE}: {e}")
+        return [], [], set()
+
+
 # ==============================================================================
 # PROFIL 1: DARKWAVE / POST-PUNK / EBM / SYNTH / WAVE
 # ==============================================================================
@@ -32,17 +55,6 @@ DARKWAVE_KEYWORDS = [
     "harsh noise", "power electronics", "noise", "krautrock",
     "gothic tumult", "a night like this", "dark night awake", "spleen",
     "just like heaven",
-]
-
-DARKWAVE_BANDS = [
-    "and the banshees", "siouxsie",
-    "joy division", "the cure", "bauhaus", "sisters of mercy",
-    "molchat doma", "lebanon hanover", "she past away", "boy harsher",
-    "killing joke", "gang of four", "christian death",
-    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
-    "grauzone", "malaria!", "xmal deutschland",
-    "warhaus", "balthazar", "tindersticks", "nick cave", "timber timbre",
-    "interpol", "editors", "health", "soft kill", "twin tribes",
 ]
 
 DARKWAVE_CORE_TERMS = {
@@ -103,19 +115,6 @@ PSYCH_KEYWORDS = [
     "psychedelic", "stoner", "fuzz", "doom", "drone",
 ]
 
-PSYCH_BANDS = [
-    "green lung", "colour haze", "kadavar", "all them witches", "king buffalo",
-    "elder", "uncle acid", "electric wizard", "sleep", "om", "high on fire",
-    "monolord", "windhand", "pallbearer", "conan", "bongripper", "eyehategod",
-    "kyuss", "fu manchu", "nebula", "brant bjork", "truckfighters", "1000mods",
-    "planet of zeus", "samsara blues experiment", "my sleeping karma",
-    "causa sui", "motorpsycho", "earthless", "kikagaku moyo", "minami deutsch",
-    "king gizzard", "osees", "thee oh sees", "ty segall", "fuzz",
-    "wand", "slift", "black angels", "the black angels", "brian jonestown massacre",
-    "wooden shjips", "moon duo", "dead meadow", "black mountain", "graveyard",
-    "witchcraft", "blues pills", "radio moscow", "earth", "sunn o)))", "boris", "russian circles",
-]
-
 PSYCH_CORE_TERMS = {
     "psych rock", "psych-rock", "psychedelic rock", "neo-psychedelia", "neo psychedelia",
     "heavy psych", "acid rock", "acid-rock", "space rock", "space-rock",
@@ -145,14 +144,12 @@ PSYCH_EXCLUDE_TERMS = (
     "death metal", "black metal", "metalcore", "deathcore", "power metal", "thrash metal", "modern metal",
 )
 
+# Externe Band-Listen aus essentials.json laden
+DARKWAVE_BANDS, PSYCH_BANDS, AMBIGUOUS_BANDS = _load_essentials()
+
 # Gemeinsame Basis-Listen (für Rückwärtskompatibilität & schnelle Checks)
 KEYWORDS = list(dict.fromkeys(DARKWAVE_KEYWORDS + PSYCH_KEYWORDS))
 BAND_WHITELIST = list(dict.fromkeys(DARKWAVE_BANDS + PSYCH_BANDS))
-
-AMBIGUOUS_BANDS = {
-    "health", "trust", "low", "air", "spleen", "editors", "suicide",
-    "sleep", "om", "earth", "fuzz", "wand", "boris", "conan", "elder", "nebula",
-}
 
 STRICT_BLACKLIST = (
     "post-hardcore", "post hardcore", "melodic hardcore",
@@ -227,10 +224,6 @@ def is_valid_event_date(date_str):
     if not date_str or "????" in date_str:
         return False
     return TODAY <= date_str <= MAX_FUTURE_DATE
-
-
-def log(msg):
-    print(msg, flush=True)
 
 
 def fetch_soup(url, timeout=12):
