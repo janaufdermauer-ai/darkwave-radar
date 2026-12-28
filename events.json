@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026, 11:12 Uhr",
+  "updated_at": "28.12.2026, 11:25 Uhr",
   "events": [
     {
       "date": "2027-01-07",
@@ -68,7 +68,7 @@
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "type": "concert",
-      "tags": "progressive rock, psychedelic, Ref: smokemaster",
+      "tags": "progressive rock, psychedelic",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=2&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Smokemaster",
       "scene": "psych"
@@ -79,7 +79,7 @@
       "title": "DEAD LIGHTS - XPQ-21 (Co-Headliner)",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "ebm, Ref: xpq-21, Ref: dead lights",
+      "tags": "ebm",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/dead-lights-xpq-21-co-headliner-1",
       "type": "concert",
@@ -127,22 +127,10 @@
       "title": "SKYJOGGERS · IN DEN GARAGEN",
       "venue": "Garagen Club",
       "city": "Köln",
-      "type": "concert",
-      "tags": "Ref: skyjoggers",
+      "type": "festival",
+      "tags": "space rock",
       "source": "helios37.de",
       "url": "https://www.helios37.de/event-details/skyjoggers-in-den-garagen",
-      "scene": "psych"
-    },
-    {
-      "date": "2027-01-24",
-      "time": "19:00",
-      "title": "SKYJOGGERS",
-      "venue": "Garagen Club",
-      "city": "Köln",
-      "tags": "Ref: skyjoggers",
-      "source": "garagenclub.de",
-      "url": "https://www.garagenclub.de/events/skyjoggers",
-      "type": "concert",
       "scene": "psych"
     },
     {
@@ -152,7 +140,7 @@
       "venue": "Carlswerk Victoria",
       "city": "Köln",
       "type": "concert",
-      "tags": "post-punk, Ref: anne clark",
+      "tags": "post-punk",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-01-27-anne-clark",
       "scene": "darkwave"
@@ -224,7 +212,7 @@
       "venue": "Club Volta",
       "city": "Köln",
       "type": "festival",
-      "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk, Ref: die selektion, Ref: dina summer",
+      "tags": "new wave, wave, synth-pop, goth, ebm, elektro-punk",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-01-30-die-selektion-dina-summer",
       "scene": "darkwave"
@@ -272,7 +260,7 @@
       "venue": "Carlswerk Victoria",
       "city": "Köln",
       "type": "concert",
-      "tags": "post-punk, darkwave, gothic, Ref: she wants revenge",
+      "tags": "post-punk, darkwave, gothic",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-02-03-she-wants-revenge",
       "scene": "darkwave"
@@ -290,40 +278,16 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-02-10",
-      "time": "19:00",
-      "title": "PRIMITIVE RING",
-      "venue": "Bumann & Sohn",
-      "city": "Köln",
-      "tags": "Ref: primitive ring",
-      "source": "bumannundsohn.de",
-      "url": "https://www.bumannundsohn.de/live/2027/primitive-ring",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
       "date": "2027-02-11",
       "time": "19:00",
       "title": "BEAKS",
       "venue": "Bumann & Sohn",
       "city": "Köln",
-      "tags": "post-punk, experimental, Ref: beaks",
+      "tags": "post-punk, experimental",
       "source": "bumannundsohn.de",
       "url": "https://www.bumannundsohn.de/live/2027/beaks",
       "type": "concert",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-02-13",
-      "time": "19:30",
-      "title": "MELTT",
-      "venue": "Garagen Club",
-      "city": "Köln",
-      "tags": "Ref: meltt",
-      "source": "garagenclub.de",
-      "url": "https://www.garagenclub.de/events/meltt",
-      "type": "concert",
-      "scene": "psych"
     },
     {
       "date": "2027-02-14",
@@ -331,21 +295,9 @@
       "title": "LIZZIE AND THE BANSHEES (UK)",
       "venue": "Em Drügge Pitter",
       "city": "Köln",
-      "tags": "postpunk, wave, Ref: and the banshees",
+      "tags": "postpunk, wave",
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/lizzie-and-the-banshees/",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-02-15",
-      "time": "19:00",
-      "title": "MERCY GIRL",
-      "venue": "Garagen Club",
-      "city": "Köln",
-      "tags": "Ref: mercy girl",
-      "source": "garagenclub.de",
-      "url": "https://www.garagenclub.de/events/mercy-girl",
       "type": "concert",
       "scene": "darkwave"
     },
@@ -379,22 +331,10 @@
       "title": "JAKUZI",
       "venue": "YUCA",
       "city": "Köln",
-      "type": "concert",
-      "tags": "Ref: jakuzi",
+      "type": "festival",
+      "tags": "post-punk, darkwave, new wave, wave, synth-pop",
       "source": "clubbahnhofehrenfeld.de",
       "url": "https://www.clubbahnhofehrenfeld.de/events/12129/17-02-2027-jakuzi-5164056",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-02-17",
-      "time": "20:00",
-      "title": "WARHAUS",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "Ref: warhaus",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/warhaus-2",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -415,7 +355,7 @@
       "title": "DARKWAYS & CULT NOIR",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "post-punk, darkwave, goth, Ref: darkways",
+      "tags": "post-punk, darkwave, goth",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/darkways-cult-noir",
       "type": "concert",
@@ -452,7 +392,7 @@
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "type": "concert",
-      "tags": "post-punk, postpunk, industrial, Ref: tube alloys",
+      "tags": "post-punk, postpunk, industrial",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Tube%20Alloys",
       "scene": "darkwave"
@@ -487,7 +427,7 @@
       "title": "THIS ETERNAL DECAY & SILENT RUNNERS",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "post-punk, darkwave, coldwave, new wave, wave, Ref: this eternal decay, Ref: silent runners",
+      "tags": "post-punk, darkwave, coldwave, new wave, wave",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/this-eternal-decay-silent-runners",
       "type": "concert",
@@ -503,18 +443,6 @@
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-03-11",
-      "time": "19:00",
-      "title": "SEX MASK",
-      "venue": "Garagen Club",
-      "city": "Köln",
-      "tags": "Ref: sex mask",
-      "source": "garagenclub.de",
-      "url": "https://www.garagenclub.de/events/sex-mask",
-      "type": "concert",
       "scene": "darkwave"
     },
     {
@@ -584,7 +512,7 @@
       "venue": "Gebäude 9",
       "city": "Köln",
       "type": "concert",
-      "tags": "space-rock, Ref: slift",
+      "tags": "space-rock",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/slift-3-27.html",
       "scene": "psych"
@@ -620,10 +548,10 @@
       "venue": "Gebäude 9",
       "city": "Köln",
       "type": "concert",
-      "tags": "post-rock, Ref: emma ruth rundle",
+      "tags": "post-rock",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/emma-ruth-rundle-3-27.html",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-25",
@@ -631,22 +559,10 @@
       "title": "Emma Ruth Rundle + Cinder Well",
       "venue": "Gebäude 9",
       "city": "Köln",
-      "tags": "post rock, Ref: emma ruth rundle",
+      "tags": "post rock",
       "source": "rhine.askapunk.de",
       "type": "concert",
-      "scene": "both"
-    },
-    {
-      "date": "2027-03-27",
-      "time": "--:--",
-      "title": "Carlswerk Victoria // Mastodon // 27.03.2027",
-      "venue": "Carlswerk Victoria",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "Ref: mastodon",
-      "source": "carlswerk-victoria.com",
-      "url": "https://carlswerk-victoria.com/event/2027-03-27-mastodon",
-      "scene": "psych"
+      "scene": "darkwave"
     },
     {
       "date": "2027-03-27",
@@ -738,7 +654,7 @@
       "title": "FOMIES",
       "venue": "Bumann & Sohn",
       "city": "Köln",
-      "tags": "heavy psych, krautrock, garage rock, psychedelic, fuzz, Ref: fomies",
+      "tags": "heavy psych, krautrock, garage rock, psychedelic, fuzz",
       "source": "bumannundsohn.de",
       "url": "https://www.bumannundsohn.de/live/2027/fomies",
       "type": "concert",
@@ -762,7 +678,7 @@
       "title": "ORANGE SECTOR / ARMAGEDDON DILDOS / KANKA & BODEWELL / TON:FEHLER",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "ebm, industrial, Ref: orange sector, Ref: armageddon dildos",
+      "tags": "ebm, industrial",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler",
       "type": "concert",
@@ -799,10 +715,10 @@
       "venue": "Gebäude 9",
       "city": "Köln",
       "type": "party",
-      "tags": "noise rock, noise, Ref: a place to bury strangers",
+      "tags": "noise rock, noise",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/aptbs-5-27.html",
-      "scene": "both"
+      "scene": "darkwave"
     },
     {
       "date": "2027-05-12",
@@ -811,7 +727,7 @@
       "venue": "Club Volta",
       "city": "Köln",
       "type": "festival",
-      "tags": "stoner rock, 70s rock, psychedelic, stoner, Ref: 1000mods",
+      "tags": "stoner rock, 70s rock, psychedelic, stoner",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-05-12-1000mods",
       "scene": "psych"
@@ -835,7 +751,7 @@
       "venue": "Gebäude 9",
       "city": "Köln",
       "type": "concert",
-      "tags": "fuzz, doom, Ref: windhand",
+      "tags": "fuzz, doom",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/windhand-5-27.html",
       "scene": "psych"
@@ -877,25 +793,13 @@
       "scene": "darkwave"
     },
     {
-      "date": "2027-06-21",
-      "time": "--:--",
-      "title": "Club Volta // Bongzilla // 21.06.2027",
-      "venue": "Club Volta",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "Ref: bongzilla",
-      "source": "carlswerk-victoria.com",
-      "url": "https://carlswerk-victoria.com/event/2027-06-21-bongzilla",
-      "scene": "psych"
-    },
-    {
       "date": "2027-07-01",
       "time": "19:00",
       "title": "TRAITRS Do. 01.07.2027 Einlass 19 Uhr, Beginn 20 Uhr Vvk 28 � + Geb�hren",
       "venue": "Gebäude 9",
       "city": "Köln",
       "type": "concert",
-      "tags": "postpunk, Ref: traitrs",
+      "tags": "postpunk",
       "source": "gebaeude9.de",
       "url": "https://www.gebaeude9.de/traitrs-7-27.html",
       "scene": "darkwave"
@@ -911,30 +815,6 @@
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-08-17-the-cult",
       "scene": "darkwave"
-    },
-    {
-      "date": "2027-09-25",
-      "time": "18:00",
-      "title": "THE MISSION",
-      "venue": "Live Music Hall",
-      "city": "Köln",
-      "tags": "Ref: the mission",
-      "source": "livemusichall.de",
-      "url": "https://www.livemusichall.de/event-details/the-mission-1",
-      "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-09-26",
-      "time": "19:00",
-      "title": "GOZU",
-      "venue": "Garagen Club",
-      "city": "Köln",
-      "tags": "Ref: gozu",
-      "source": "garagenclub.de",
-      "url": "https://www.garagenclub.de/events/gozu",
-      "type": "concert",
-      "scene": "psych"
     },
     {
       "date": "2027-11-13",
