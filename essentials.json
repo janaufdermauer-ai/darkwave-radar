@@ -1,9 +1,28 @@
 {
   "darkwave": [
-    "mercy girl",
-    "sex mask"
+    "and the banshees", "siouxsie",
+    "joy division", "the cure", "bauhaus", "sisters of mercy",
+    "molchat doma", "lebanon hanover", "she past away", "boy harsher",
+    "killing joke", "gang of four", "christian death",
+    "clan of xymox", "front 242", "deutsch-amerikanische freundschaft",
+    "grauzone", "malaria!", "xmal deutschland",
+    "warhaus", "balthazar", "tindersticks", "nick cave", "timber timbre",
+    "interpol", "editors", "health", "soft kill", "twin tribes"
   ],
   "psych": [
-    "meltt"
+    "green lung", "colour haze", "kadavar", "all them witches", "king buffalo",
+    "elder", "uncle acid", "electric wizard", "sleep", "om", "high on fire",
+    "monolord", "windhand", "pallbearer", "conan", "bongripper", "eyehategod",
+    "kyuss", "fu manchu", "nebula", "brant bjork", "truckfighters", "1000mods",
+    "planet of zeus", "samsara blues experiment", "my sleeping karma",
+    "causa sui", "motorpsycho", "earthless", "kikagaku moyo", "minami deutsch",
+    "king gizzard", "osees", "thee oh sees", "ty segall", "fuzz",
+    "wand", "slift", "black angels", "the black angels", "brian jonestown massacre",
+    "wooden shjips", "moon duo", "dead meadow", "black mountain", "graveyard",
+    "witchcraft", "blues pills", "radio moscow", "earth", "sunn o)))", "boris", "russian circles"
+  ],
+  "ambiguous": [
+    "health", "trust", "low", "air", "spleen", "editors", "suicide",
+    "sleep", "om", "earth", "fuzz", "wand", "boris", "conan", "elder", "nebula"
   ]
 }
