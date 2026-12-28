@@ -1,17 +1,12 @@
 import json
 import os
 import re
-import time
 from datetime import datetime, timedelta
 import requests
 from bs4 import BeautifulSoup
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-}
-
-MUSICBRAINZ_HEADERS = {
-    "User-Agent": "DarkwaveRadar/1.0 (https://github.com/janaufdermauer-ai/darkwave-radar)"
 }
 
 ESSENTIALS_FILE = "essentials.json"
@@ -186,11 +181,6 @@ PSYCH_PROFILE = {
     "exclude_re": _PSYCH_EXCLUDE_RE,
 }
 
-_NON_BAND_EVENT_RE = re.compile(
-    r"\b(?:party|clubnacht|disco|dj|karaoke|comedy|kabarett|lesung|poetry\s*slam|quiz|flohmarkt|festival|showcase)\b",
-    re.I,
-)
-
 _PARTY_KEYWORDS_RE = re.compile(
     r"\b(?:party|clubnacht|disco|dj|dj[- ]?set|tanz|tanznacht|aftershow|special|vinyl|floor|80s|90s|80er|90er|night|nacht)\b",
     re.I,
@@ -206,18 +196,6 @@ MONTHS = {
 NOW = datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
-
-ARTIST_CACHE_FILE = "cache/artist_cache.json"
-CACHE_VERSION = 4                    # Bei Logik-Änderungen hochzählen -> leere Einträge werden automatisch neu geprüft
-EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag TTL für leere Lookups
-EMPTY_CACHE_RETRY_CAP = 50           # Max. erneute Lookups pro Run
-_EMPTY_RETRY_COUNT = 0
-_ARTIST_CACHE = None
-
-_TITLE_NOISE_RE = re.compile(
-    r"\s*(?:[-–—|/:·]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
-    re.I,
-)
 
 
 def is_valid_event_date(date_str):
@@ -352,7 +330,7 @@ def _match_against_profile(low_text, effective_title, profile):
     return False, []
 
 
-def check_match(text, title=None, use_artist_lookup=True):
+def check_match(text, title=None, use_artist_lookup=False):
     low = text.lower()
     effective_title = title if title is not None else (text.splitlines()[0] if text.strip() else "")
 
@@ -361,19 +339,6 @@ def check_match(text, title=None, use_artist_lookup=True):
 
     if dw_ok or ps_ok:
         return True, list(dict.fromkeys(dw_hits + ps_hits))
-
-    if (
-        use_artist_lookup
-        and effective_title
-        and not _NON_BAND_EVENT_RE.search(effective_title)
-    ):
-        ext_genres = lookup_artist_genres(effective_title)
-        if ext_genres:
-            ext_low = f"{effective_title}\n{', '.join(ext_genres)}".lower()
-            dw_ok, dw_hits = _match_against_profile(ext_low, effective_title, DARKWAVE_PROFILE)
-            ps_ok, ps_hits = _match_against_profile(ext_low, effective_title, PSYCH_PROFILE)
-            if dw_ok or ps_ok:
-                return True, list(dict.fromkeys(dw_hits + ps_hits))
 
     return False, []
 
@@ -410,239 +375,6 @@ def classify_event_type(title, text="", tags=None, source=""):
         return "party"
 
     return "concert"
-
-
-# ==============================================================================
-# AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> MUSICBRAINZ -> WIKIDATA)
-# ==============================================================================
-
-def _load_artist_cache():
-    global _ARTIST_CACHE
-    if _ARTIST_CACHE is None:
-        if os.path.exists(ARTIST_CACHE_FILE):
-            try:
-                with open(ARTIST_CACHE_FILE, "r", encoding="utf-8") as f:
-                    _ARTIST_CACHE = json.load(f)
-            except Exception as e:
-                log(f"  [Cache Fehler] {ARTIST_CACHE_FILE}: {e}")
-                _ARTIST_CACHE = {}
-        else:
-            _ARTIST_CACHE = {}
-    return _ARTIST_CACHE
-
-
-def save_artist_cache():
-    if _ARTIST_CACHE is not None:
-        parent = os.path.dirname(ARTIST_CACHE_FILE)
-        if parent:
-            os.makedirs(parent, exist_ok=True)
-        with open(ARTIST_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(_ARTIST_CACHE, f, ensure_ascii=False, indent=2)
-
-
-def _extract_cache_entry(entry):
-    """Unterstützt alte Listen-Einträge und neue Dict-Einträge mit TTL und Version."""
-    if isinstance(entry, list):
-        return entry, 0.0, 0
-    if isinstance(entry, dict):
-        genres = entry.get("genres") if isinstance(entry.get("genres"), list) else []
-        checked_at = float(entry.get("checked_at") or 0.0)
-        version = int(entry.get("v") or 1)
-        return genres, checked_at, version
-    return [], 0.0, 0
-
-
-def extract_clean_artist_name(title):
-    t = re.sub(r"^(?:club\s+volta|carlswerk\s+victoria)\s*//\s*", "", str(title or "").strip(), flags=re.I)
-    t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:·•")
-    return t
-
-
-def extract_candidate_artists(title):
-    raw = extract_clean_artist_name(title)
-    if not raw:
-        return []
-
-    candidates = [raw]
-    parts_mit = re.split(r"\b(?:mit|with|w/|feat\.?|ft\.?)\b", raw, flags=re.I)
-    if len(parts_mit) > 1:
-        after_mit = parts_mit[1].strip(" -–—|/:·•")
-        first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:·•")
-        if len(first_act) >= 2 and first_act not in candidates:
-            candidates.append(first_act)
-
-    return candidates[:2]
-
-
-def _lookup_musicbrainz_genres(artist):
-    """Fragt die offizielle MusicBrainz-API nach Artist-Tags/Genres.
-    Gibt eine Liste (auch []) bei gültiger Antwort oder None bei HTTP 503 / Netzwerkfehler zurück.
-    """
-    for attempt in range(2):
-        try:
-            r = requests.get(
-                "https://musicbrainz.org/ws/2/artist/",
-                params={
-                    "query": f'artist:"{artist}"',
-                    "fmt": "json",
-                    "limit": 3,
-                },
-                headers=MUSICBRAINZ_HEADERS,
-                timeout=10,
-            )
-            if r.status_code == 503:
-                if attempt == 0:
-                    time.sleep(2.5)
-                    continue
-                log(f"  [MusicBrainz HTTP 503] {artist} (nicht gecacht)")
-                return None
-
-            time.sleep(1.5)  # Etwas mehr Luft gegen Rate-Limit
-            if not r.ok:
-                log(f"  [MusicBrainz HTTP {r.status_code}] {artist}")
-                return None
-
-            artists = r.json().get("artists", [])
-            target_low = artist.strip().lower()
-            genres = []
-
-            for item in artists:
-                name_low = item.get("name", "").strip().lower()
-                score = int(item.get("score") or 0)
-                if name_low != target_low and score < 90:
-                    continue
-
-                for tag in item.get("tags", []):
-                    tname = tag.get("name", "").strip().lower()
-                    if tname:
-                        genres.append(tname)
-
-                if genres:
-                    break
-            return list(dict.fromkeys(genres))
-        except Exception as e:
-            log(f"  [MusicBrainz Fehler] {artist}: {e}")
-            return None
-    return None
-
-
-def _lookup_wikidata_genres(artist):
-    try:
-        r = requests.get(
-            "https://www.wikidata.org/w/api.php",
-            params={
-                "action": "wbsearchentities",
-                "search": artist,
-                "language": "en",
-                "format": "json",
-                "limit": 3,
-            },
-            headers=MUSICBRAINZ_HEADERS,
-            timeout=6,
-        )
-        if not r.ok:
-            log(f"  [Wikidata HTTP {r.status_code}] {artist}")
-            return []
-
-        qids = [
-            item["id"]
-            for item in r.json().get("search", [])
-            if item.get("label", "").strip().lower() == artist.lower()
-            and any(w in item.get("description", "").lower() for w in ("band", "musician", "singer", "project", "duo", "group"))
-        ]
-        if not qids:
-            return []
-
-        ent_r = requests.get(
-            "https://www.wikidata.org/w/api.php",
-            params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
-            headers=MUSICBRAINZ_HEADERS,
-            timeout=6,
-        )
-        if not ent_r.ok:
-            return []
-
-        genre_ids = []
-        for qid in qids[:2]:
-            claims = ent_r.json().get("entities", {}).get(qid, {}).get("claims", {})
-            for claim in claims.get("P136", []):
-                gid = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
-                if gid:
-                    genre_ids.append(gid)
-
-        if not genre_ids:
-            return []
-
-        lbl_r = requests.get(
-            "https://www.wikidata.org/w/api.php",
-            params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
-            headers=MUSICBRAINZ_HEADERS,
-            timeout=6,
-        )
-        if not lbl_r.ok:
-            return []
-
-        genres = []
-        for gid, gdata in lbl_r.json().get("entities", {}).items():
-            lbl = gdata.get("labels", {}).get("en", {}).get("value", "").strip().lower()
-            if lbl:
-                genres.append(lbl)
-        return genres
-    except Exception as e:
-        log(f"  [Wikidata Fehler] {artist}: {e}")
-        return []
-
-
-def lookup_artist_genres(title):
-    global _EMPTY_RETRY_COUNT
-    candidates = extract_candidate_artists(title)
-    if not candidates:
-        return []
-
-    cache = _load_artist_cache()
-    now_ts = time.time()
-    cache_dirty = False
-
-    for artist in candidates:
-        key = artist.lower()
-        raw_entry = cache.get(key)
-        cached_genres, checked_at, version = _extract_cache_entry(raw_entry)
-
-        is_stale_empty = (not cached_genres) and (
-            version < CACHE_VERSION
-            or checked_at == 0.0
-            or (now_ts - checked_at) >= EMPTY_CACHE_TTL_SECONDS
-        )
-
-        if cached_genres:
-            genres = cached_genres
-        elif is_stale_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
-            _EMPTY_RETRY_COUNT += 1
-            mb_genres = _lookup_musicbrainz_genres(artist)
-            genres = list(mb_genres) if mb_genres else []
-            if not genres:
-                genres = _lookup_wikidata_genres(artist)
-            genres = list(dict.fromkeys(genres))
-            log(f"  [Lookup] {artist} -> {genres}")
-            # Nur cachen, wenn MusicBrainz geantwortet hat (keine 503-Fehler festschreiben)
-            if mb_genres is not None or genres:
-                cache[key] = {
-                    "genres": genres,
-                    "checked_at": now_ts,
-                    "v": CACHE_VERSION,
-                }
-                cache_dirty = True
-        else:
-            genres = []
-
-        if genres:
-            if cache_dirty:
-                save_artist_cache()
-            return genres
-
-    if cache_dirty:
-        save_artist_cache()
-    return []
 
 
 def save_events_json(events, filename="events.json"):
