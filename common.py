@@ -298,7 +298,7 @@ def match_bands_in_title(title, whitelist=None):
             if not re.match(rf"^(?:club\s+volta\s*//\s*|carlswerk\s+victoria\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|//|$)", low_title):
                 continue
 
-        hits.append
+        hits.append(band)
 
     return list(dict.fromkeys(hits))
 
@@ -377,28 +377,51 @@ def classify_event_type(title, text="", tags=None, source=""):
     return "concert"
 
 
+def _dedup_key(ev):
+    ev_date = ev.get("date", "")
+    venue = str(ev.get("venue", "")).strip().lower()
+    title_low = str(ev.get("title", "")).strip().lower()
+
+    for band in BAND_WHITELIST:
+        if re.search(rf"(?<![\w-]){re.escape(band)}(?![\w-])", title_low):
+            return (ev_date, venue, band)
+
+    norm = re.sub(
+        r"\s*(?:[-–—|/:·‧•+]|//|\(|\b(?:live|tour|202\d|einlass|beginn|ausverkauft|sold\s+out|verlegt)\b).*$",
+        "",
+        title_low,
+        flags=re.I,
+    ).strip()
+    return (ev_date, venue, norm)
+
+
 def save_events_json(events, filename="events.json"):
-    unique = []
-    seen = set()
+    seen = {}
     for ev in events:
         ev_date = ev.get("date", "")
         if not is_valid_event_date(ev_date):
             continue
-        key = (ev_date, ev.get("title", "").lower())
+        key = _dedup_key(ev)
         if key not in seen:
-            seen.add(key)
-            if not ev.get("type"):
-                ev["type"] = classify_event_type(
-                    ev.get("title", ""),
-                    tags=ev.get("tags", ""),
-                    source=ev.get("source", ""),
-                )
-            if not ev.get("scene"):
-                ev["scene"] = classify_event_scene(
-                    ev.get("title", ""),
-                    tags=ev.get("tags", ""),
-                )
-            unique.append(ev)
+            seen[key] = ev
+        else:
+            old_ev = seen[key]
+            if "einlass" in old_ev.get("title", "").lower() and "einlass" not in ev.get("title", "").lower():
+                seen[key] = ev
+
+    unique = list(seen.values())
+    for ev in unique:
+        if not ev.get("type"):
+            ev["type"] = classify_event_type(
+                ev.get("title", ""),
+                tags=ev.get("tags", ""),
+                source=ev.get("source", ""),
+            )
+        if not ev.get("scene"):
+            ev["scene"] = classify_event_scene(
+                ev.get("title", ""),
+                tags=ev.get("tags", ""),
+            )
 
     unique.sort(key=lambda x: (x.get("date", ""), x.get("time", "")))
     output = {
