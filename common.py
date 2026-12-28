@@ -9,7 +9,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 }
 
-ESSENTIALS_FILE = "essentials.json"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ESSENTIALS_FILE = os.path.join(BASE_DIR, "essentials.json")
 
 
 def log(msg):
@@ -387,7 +388,7 @@ def _dedup_key(ev):
             return (ev_date, venue, band)
 
     norm = re.sub(
-        r"\s*(?:[-–—|/:·‧•+]|//|\(|\b(?:live|tour|202\d|einlass|beginn|ausverkauft|sold\s+out|verlegt)\b).*$",
+        r"\s*(?:[-–—|/:·‧•+]|//|\(|\b(?:live|tour|202\d|ausverkauft|sold\s+out|verlegt)\b).*$",
         "",
         title_low,
         flags=re.I,
@@ -406,7 +407,7 @@ def save_events_json(events, filename="events.json"):
             seen[key] = ev
         else:
             old_ev = seen[key]
-            if "einlass" in old_ev.get("title", "").lower() and "einlass" not in ev.get("title", "").lower():
+            if len(str(ev.get("title", ""))) < len(str(old_ev.get("title", ""))):
                 seen[key] = ev
 
     unique = list(seen.values())
