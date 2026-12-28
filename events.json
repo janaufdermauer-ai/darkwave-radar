@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026, 11:47 Uhr",
+  "updated_at": "28.12.2026, 13:01 Uhr",
   "events": [
     {
       "date": "2027-01-07",
@@ -47,18 +47,6 @@
       "source": "edp-koeln.de",
       "url": "https://edp-koeln.de/event/false-lefty-3/",
       "type": "concert",
-      "scene": "darkwave"
-    },
-    {
-      "date": "2027-01-20",
-      "time": "--:--",
-      "title": "Carlswerk Victoria // Black Veil Brides // 20.01.2027",
-      "venue": "Carlswerk Victoria",
-      "city": "Köln",
-      "type": "concert",
-      "tags": "gothic",
-      "source": "carlswerk-victoria.com",
-      "url": "https://carlswerk-victoria.com/event/2027-01-20-black-veil-brides",
       "scene": "darkwave"
     },
     {
@@ -115,7 +103,7 @@
       "title": "17 JAHRE TRÄNENTRINKER - Party",
       "venue": "Blue Shell",
       "city": "Köln",
-      "tags": "post punk, dark wave, wave, gothic, ebm, dark electro, party",
+      "tags": "post punk, dark wave, wave, gothic rock, ebm, dark electro, party",
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/17-jahre-tranentrinker-party",
       "type": "party",
@@ -236,7 +224,7 @@
       "venue": "Sonic Ballroom",
       "city": "Köln",
       "type": "festival",
-      "tags": "dark wave, minimal wave, wave, gothic",
+      "tags": "dark wave, minimal wave, wave, ebm",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
       "scene": "darkwave"
@@ -260,7 +248,7 @@
       "venue": "Carlswerk Victoria",
       "city": "Köln",
       "type": "concert",
-      "tags": "post-punk, darkwave, gothic, she wants revenge",
+      "tags": "post-punk, darkwave, gothic rock, she wants revenge",
       "source": "carlswerk-victoria.com",
       "url": "https://carlswerk-victoria.com/event/2027-02-03-she-wants-revenge",
       "scene": "darkwave"
