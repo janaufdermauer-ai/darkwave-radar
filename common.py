@@ -59,7 +59,7 @@ DARKWAVE_CORE_TERMS = {
     "darkwave", "dark wave", "coldwave", "cold wave", "minimal wave",
     "new wave", "ndw", "nndw", "no wave",
     "dark folk", "neofolk",
-    "goth", "gothic", "gothic rock", "deathrock", "batcave",
+    "goth rock", "gothic rock", "gothic wave", "deathrock", "batcave",
     "ebm", "minimal synth", "synth-punk", "synthpunk", "synthwave",
     "dark electro", "shoegaze",
     "noise-rock", "noise rock", "noise-punk", "noise punk",
