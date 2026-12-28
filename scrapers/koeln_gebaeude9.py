@@ -9,7 +9,8 @@ from common import (
     classify_event_type,
 )
 
-URL = "https://www.gebaeude9.de/programmn25.html"
+BASE_URL = "https://www.gebaeude9.de/"
+FALLBACK_URL = "https://www.gebaeude9.de/programmn25.html"
 MAX_WORKERS = 8
 
 IGNORE_PAGES = {
@@ -17,6 +18,19 @@ IGNORE_PAGES = {
     "kontakt.html", "impressum.html", "datenschutz.html", "info.html",
     "anfahrt.html", "tickets.html", "newsletter.html", "gaestebuch.html",
 }
+
+
+def _resolve_program_url():
+    """Sucht den aktuellen Programm-Link auf der Startseite (Fallback: programmn25.html)."""
+    soup = fetch_soup(BASE_URL)
+    if not soup:
+        return FALLBACK_URL
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        text = a.get_text(" ", strip=True).lower()
+        if "programm" in href.lower() or "programm" in text:
+            return urljoin(BASE_URL, href).split("#")[0].split("?")[0]
+    return FALLBACK_URL
 
 
 def _fetch_event_detail(session, url, snippet):
@@ -66,8 +80,9 @@ def _fetch_event_detail(session, url, snippet):
 
 
 def scrape():
-    log(f"\n=== GEBÄUDE 9 KÖLN ({URL}) ===")
-    soup = fetch_soup(URL)
+    url = _resolve_program_url()
+    log(f"\n=== GEBÄUDE 9 KÖLN ({url}) ===")
+    soup = fetch_soup(url)
     if not soup:
         return []
 
@@ -83,7 +98,7 @@ def scrape():
         href = a["href"].strip()
         if href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        full_url = urljoin(URL, href).split("#")[0].split("?")[0]
+        full_url = urljoin(url, href).split("#")[0].split("?")[0]
         if "gebaeude9.de/" not in full_url or not full_url.endswith(".html"):
             continue
 
@@ -110,8 +125,8 @@ def scrape():
     with requests.Session() as session:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             futures = [
-                executor.submit(_fetch_event_detail, session, url, snippet)
-                for url, snippet in event_links
+                executor.submit(_fetch_event_detail, session, ev_url, snippet)
+                for ev_url, snippet in event_links
             ]
             for future in as_completed(futures):
                 item = future.result()
