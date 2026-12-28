@@ -1,6 +1,18 @@
 {
-  "updated_at": "28.12.2026, 10:26 Uhr",
+  "updated_at": "28.12.2026, 10:44 Uhr",
   "events": [
+    {
+      "date": "2027-01-24",
+      "time": "19:00",
+      "title": "SKYJOGGERS",
+      "venue": "Garagen Club",
+      "city": "Köln",
+      "tags": "psychedelic rock, space rock, stoner rock, psychedelic, stoner",
+      "source": "garagenclub.de",
+      "url": "https://www.garagenclub.de/events/skyjoggers",
+      "type": "concert",
+      "scene": "psych"
+    },
     {
       "date": "2027-02-13",
       "time": "19:30",
@@ -24,6 +36,18 @@
       "url": "https://www.garagenclub.de/events/sex-mask",
       "type": "concert",
       "scene": "darkwave"
+    },
+    {
+      "date": "2027-09-26",
+      "time": "19:00",
+      "title": "GOZU",
+      "venue": "Garagen Club",
+      "city": "Köln",
+      "tags": "stoner rock, stoner",
+      "source": "garagenclub.de",
+      "url": "https://www.garagenclub.de/events/gozu",
+      "type": "concert",
+      "scene": "psych"
     }
   ]
 }

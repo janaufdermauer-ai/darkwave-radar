@@ -1,8 +1,8 @@
 {
   "headless • the home of core & alternative rock": {
     "genres": [],
-    "checked_at": 1798453214.044614,
-    "v": 3
+    "checked_at": 1798454675.5885243,
+    "v": 4
   },
   "nickless": {
     "genres": [
@@ -19,8 +19,8 @@
   },
   "what is love": {
     "genres": [],
-    "checked_at": 1798453219.161484,
-    "v": 3
+    "checked_at": 1798454677.7239916,
+    "v": 4
   },
   "respace ·": {
     "genres": [],
@@ -28,9 +28,15 @@
     "v": 2
   },
   "skyjoggers": {
-    "genres": [],
-    "checked_at": 1798453222.5141006,
-    "v": 3
+    "genres": [
+      "rock",
+      "stoner rock",
+      "experimental",
+      "psychedelic rock",
+      "space rock"
+    ],
+    "checked_at": 1798454679.6743383,
+    "v": 4
   },
   "so soon": {
     "genres": [],
@@ -94,9 +100,12 @@
     "checked_at": 1798395427.1845586
   },
   "paparazzi": {
-    "genres": [],
-    "checked_at": 1798453239.212802,
-    "v": 3
+    "genres": [
+      "canada",
+      "quebec"
+    ],
+    "checked_at": 1798454687.890023,
+    "v": 4
   },
   "dead butterflies": {
     "genres": [
@@ -159,8 +168,8 @@
   },
   "eala": {
     "genres": [],
-    "checked_at": 1798453249.253591,
-    "v": 3
+    "checked_at": 1798454689.72463,
+    "v": 4
   },
   "papke": {
     "genres": [
@@ -186,8 +195,8 @@
   },
   "tape deck music fest": {
     "genres": [],
-    "checked_at": 1798453255.9331834,
-    "v": 3
+    "checked_at": 1798454691.6419313,
+    "v": 4
   },
   "jule": {
     "genres": [
@@ -205,8 +214,8 @@
   },
   "fright years": {
     "genres": [],
-    "checked_at": 1798453260.842439,
-    "v": 3
+    "checked_at": 1798454693.857272,
+    "v": 4
   },
   "risky melodie": {
     "genres": [],
@@ -220,8 +229,8 @@
   },
   "last hounds": {
     "genres": [],
-    "checked_at": 1798453265.8266742,
-    "v": 3
+    "checked_at": 1798454695.7972927,
+    "v": 4
   },
   "hanna rautzenberg": {
     "genres": [],
@@ -242,9 +251,14 @@
     "v": 2
   },
   "gozu": {
-    "genres": [],
-    "checked_at": 1798453272.9106889,
-    "v": 3
+    "genres": [
+      "rock",
+      "metal",
+      "stoner rock",
+      "hard rock"
+    ],
+    "checked_at": 1798454697.9907424,
+    "v": 4
   },
   "die kleptos": {
     "genres": [],
