@@ -25,7 +25,7 @@ from scrapers import (
 
 # Leer lassen [] für ALLE Venues.
 # Für isolierte Tests z. B. ["mtc"], [festivals] oder [koeln_livemusichall, koeln_gebaeude9] eintragen
-ONLY_VENUES = [koeln_garagen]
+ONLY_VENUES = []
 
 SCRAPERS = [
     bonn_kult41.scrape,
