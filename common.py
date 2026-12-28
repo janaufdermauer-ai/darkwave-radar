@@ -211,7 +211,7 @@ TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
-CACHE_VERSION = 3                    # Erhöht -> alte Bandcamp-Leereinträge werden automatisch über MusicBrainz neu geprüft
+CACHE_VERSION = 4                    # Erhöht -> alte 503-Leereinträge werden automatisch neu geprüft
 EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag TTL für leere Lookups
 EMPTY_CACHE_RETRY_CAP = 50           # Max. erneute Lookups pro Run
 _EMPTY_RETRY_COUNT = 0
@@ -482,43 +482,55 @@ def extract_candidate_artists(title):
 
 
 def _lookup_musicbrainz_genres(artist):
-    """Fragt die offizielle MusicBrainz-API nach Artist-Tags/Genres (kein API-Key nötig)."""
-    genres = []
-    try:
-        r = requests.get(
-            "https://musicbrainz.org/ws/2/artist/",
-            params={
-                "query": f'artist:"{artist}"',
-                "fmt": "json",
-                "limit": 3,
-            },
-            headers=MUSICBRAINZ_HEADERS,
-            timeout=10,
-        )
-        time.sleep(1.05)  # MusicBrainz Rate-Limit: max 1 Request/Sekunde
-        if not r.ok:
-            log(f"  [MusicBrainz HTTP {r.status_code}] {artist}")
-            return []
+    """Fragt die offizielle MusicBrainz-API nach Artist-Tags/Genres.
+    Gibt eine Liste (auch []) bei gültiger Antwort oder None bei HTTP 503 / Netzwerkfehler zurück.
+    """
+    for attempt in range(2):
+        try:
+            r = requests.get(
+                "https://musicbrainz.org/ws/2/artist/",
+                params={
+                    "query": f'artist:"{artist}"',
+                    "fmt": "json",
+                    "limit": 3,
+                },
+                headers=MUSICBRAINZ_HEADERS,
+                timeout=10,
+            )
+            if r.status_code == 503:
+                if attempt == 0:
+                    time.sleep(2.5)
+                    continue
+                log(f"  [MusicBrainz HTTP 503] {artist} (nicht gecacht)")
+                return None
 
-        artists = r.json().get("artists", [])
-        target_low = artist.strip().lower()
+            time.sleep(1.5)  # Etwas mehr Luft gegen Rate-Limit
+            if not r.ok:
+                log(f"  [MusicBrainz HTTP {r.status_code}] {artist}")
+                return None
 
-        for item in artists:
-            name_low = item.get("name", "").strip().lower()
-            score = int(item.get("score") or 0)
-            if name_low != target_low and score < 90:
-                continue
+            artists = r.json().get("artists", [])
+            target_low = artist.strip().lower()
+            genres = []
 
-            for tag in item.get("tags", []):
-                tname = tag.get("name", "").strip().lower()
-                if tname:
-                    genres.append(tname)
+            for item in artists:
+                name_low = item.get("name", "").strip().lower()
+                score = int(item.get("score") or 0)
+                if name_low != target_low and score < 90:
+                    continue
 
-            if genres:
-                break
-    except Exception as e:
-        log(f"  [MusicBrainz Fehler] {artist}: {e}")
-    return list(dict.fromkeys(genres))
+                for tag in item.get("tags", []):
+                    tname = tag.get("name", "").strip().lower()
+                    if tname:
+                        genres.append(tname)
+
+                if genres:
+                    break
+            return list(dict.fromkeys(genres))
+        except Exception as e:
+            log(f"  [MusicBrainz Fehler] {artist}: {e}")
+            return None
+    return None
 
 
 def _lookup_wikidata_genres(artist):
@@ -613,17 +625,20 @@ def lookup_artist_genres(title):
             genres = cached_genres
         elif is_stale_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
             _EMPTY_RETRY_COUNT += 1
-            genres = _lookup_musicbrainz_genres(artist)
+            mb_genres = _lookup_musicbrainz_genres(artist)
+            genres = list(mb_genres) if mb_genres else []
             if not genres:
                 genres = _lookup_wikidata_genres(artist)
             genres = list(dict.fromkeys(genres))
             log(f"  [Lookup] {artist} -> {genres}")
-            cache[key] = {
-                "genres": genres,
-                "checked_at": now_ts,
-                "v": CACHE_VERSION,
-            }
-            cache_dirty = True
+            # Nur cachen, wenn MusicBrainz geantwortet hat (keine 503-Fehler festschreiben)
+            if mb_genres is not None or genres:
+                cache[key] = {
+                    "genres": genres,
+                    "checked_at": now_ts,
+                    "v": CACHE_VERSION,
+                }
+                cache_dirty = True
         else:
             genres = []
 
