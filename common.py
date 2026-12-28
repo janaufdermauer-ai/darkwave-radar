@@ -207,6 +207,7 @@ TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
+CACHE_VERSION = 2                    # Bei Logik-Änderungen hochzählen -> leere Einträge werden automatisch neu geprüft
 EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag statt 7 Tage für leere Lookups
 EMPTY_CACHE_RETRY_CAP = 50           # Max. erneute Lookups für leere Einträge pro Run
 _EMPTY_RETRY_COUNT = 0
@@ -443,14 +444,15 @@ def save_artist_cache():
 
 
 def _extract_cache_entry(entry):
-    """Unterstützt alte Listen-Einträge und neue Dict-Einträge mit TTL für leere Treffer."""
+    """Unterstützt alte Listen-Einträge und neue Dict-Einträge mit TTL und Version."""
     if isinstance(entry, list):
-        return entry, 0.0
+        return entry, 0.0, 0
     if isinstance(entry, dict):
         genres = entry.get("genres") if isinstance(entry.get("genres"), list) else []
         checked_at = float(entry.get("checked_at") or 0.0)
-        return genres, checked_at
-    return [], 0.0
+        version = int(entry.get("v") or 1)
+        return genres, checked_at, version
+    return [], 0.0, 0
 
 
 def extract_clean_artist_name(title):
@@ -617,19 +619,17 @@ def lookup_artist_genres(title):
     for artist in candidates:
         key = artist.lower()
         raw_entry = cache.get(key)
-        cached_genres, checked_at = _extract_cache_entry(raw_entry)
+        cached_genres, checked_at, version = _extract_cache_entry(raw_entry)
 
-        # Alte Listeneinträge ohne Timestamp (z.B. "mercy girl": []) einmalig automatisch neu prüfen
-        is_legacy_empty = isinstance(raw_entry, list) and len(raw_entry) == 0
-        is_expired_empty = (not cached_genres) and (
-            is_legacy_empty
+        is_stale_empty = (not cached_genres) and (
+            version < CACHE_VERSION
             or checked_at == 0.0
             or (now_ts - checked_at) >= EMPTY_CACHE_TTL_SECONDS
         )
 
         if cached_genres:
             genres = cached_genres
-        elif is_expired_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
+        elif is_stale_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
             _EMPTY_RETRY_COUNT += 1
             genres = _lookup_bandcamp_genres(artist)
             if not genres:
@@ -639,6 +639,7 @@ def lookup_artist_genres(title):
             cache[key] = {
                 "genres": genres,
                 "checked_at": now_ts,
+                "v": CACHE_VERSION,
             }
             cache_dirty = True
         else:
