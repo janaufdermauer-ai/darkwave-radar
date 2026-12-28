@@ -298,7 +298,7 @@ def match_bands_in_title(title, whitelist=None):
             if not re.match(rf"^(?:club\s+volta\s*//\s*|carlswerk\s+victoria\s*//\s*)?{re.escape(b)}(?:\s*[-–—|/:(]|//|$)", low_title):
                 continue
 
-        hits.append(f"Ref: {band}")
+        hits.append
 
     return list(dict.fromkeys(hits))
 
