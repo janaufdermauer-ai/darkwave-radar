@@ -1,23 +1,26 @@
 {
   "headless • the home of core & alternative rock": {
     "genres": [],
-    "checked_at": 1798452944.9200087,
-    "v": 2
+    "checked_at": 1798453214.044614,
+    "v": 3
   },
   "nickless": {
-    "genres": [],
-    "checked_at": 1798452945.0610192,
-    "v": 2
+    "genres": [
+      "switzerland",
+      "singer-songwriter"
+    ],
+    "checked_at": 1798453215.8855846,
+    "v": 3
   },
   "donkey kid": {
     "genres": [],
-    "checked_at": 1798452945.3278055,
-    "v": 2
+    "checked_at": 1798453217.4504883,
+    "v": 3
   },
   "what is love": {
     "genres": [],
-    "checked_at": 1798452945.4865122,
-    "v": 2
+    "checked_at": 1798453219.161484,
+    "v": 3
   },
   "respace ·": {
     "genres": [],
@@ -26,23 +29,32 @@
   },
   "skyjoggers": {
     "genres": [],
-    "checked_at": 1798452945.944453,
-    "v": 2
+    "checked_at": 1798453222.5141006,
+    "v": 3
   },
   "so soon": {
     "genres": [],
-    "checked_at": 1798452946.2549486,
-    "v": 2
+    "checked_at": 1798453224.2171628,
+    "v": 3
   },
   "farveblind": {
     "genres": [],
-    "checked_at": 1798452946.4960113,
-    "v": 2
+    "checked_at": 1798453225.898905,
+    "v": 3
   },
   "meltt": {
-    "genres": [],
-    "checked_at": 1798452946.735188,
-    "v": 2
+    "genres": [
+      "alternative",
+      "folk",
+      "groovy",
+      "psychedelic",
+      "alternative rock",
+      "psychedelic rock",
+      "trippy",
+      "dance rock"
+    ],
+    "checked_at": 1798453227.5537477,
+    "v": 3
   },
   "prince daddy & the hyena": {
     "genres": [
@@ -55,23 +67,25 @@
   },
   "mercy girl": {
     "genres": [],
-    "checked_at": 1798452946.9661195,
-    "v": 2
+    "checked_at": 1798453229.0478797,
+    "v": 3
   },
   "toni mogens": {
     "genres": [],
-    "checked_at": 1798452947.1162362,
-    "v": 2
+    "checked_at": 1798453230.7251468,
+    "v": 3
   },
   "hardfusion": {
     "genres": [],
-    "checked_at": 1798452947.2693315,
-    "v": 2
+    "checked_at": 1798453232.391264,
+    "v": 3
   },
   "error": {
-    "genres": [],
-    "checked_at": 1798452947.8333251,
-    "v": 2
+    "genres": [
+      "new beat"
+    ],
+    "checked_at": 1798453237.6735678,
+    "v": 3
   },
   "percival": {
     "genres": [
@@ -81,53 +95,53 @@
   },
   "paparazzi": {
     "genres": [],
-    "checked_at": 1798452948.0553083,
-    "v": 2
+    "checked_at": 1798453239.212802,
+    "v": 3
   },
   "dead butterflies": {
     "genres": [],
-    "checked_at": 1798452948.2381096,
-    "v": 2
+    "checked_at": 1798453240.934792,
+    "v": 3
   },
   "romes": {
     "genres": [],
-    "checked_at": 1798452948.4417496,
-    "v": 2
+    "checked_at": 1798453242.5987358,
+    "v": 3
   },
   "neøv": {
     "genres": [],
-    "checked_at": 1798452948.637591,
-    "v": 2
+    "checked_at": 1798453244.248099,
+    "v": 3
   },
   "sex mask": {
     "genres": [],
-    "checked_at": 1798452948.816746,
-    "v": 2
+    "checked_at": 1798453245.8933866,
+    "v": 3
   },
   "bike routes": {
     "genres": [],
-    "checked_at": 1798452947.4210238,
-    "v": 2
+    "checked_at": 1798453234.1532156,
+    "v": 3
   },
   "liyo": {
     "genres": [],
-    "checked_at": 1798452947.6543882,
-    "v": 2
+    "checked_at": 1798453235.8692136,
+    "v": 3
   },
   "cosima kiby": {
     "genres": [],
-    "checked_at": 1798452949.033595,
-    "v": 2
+    "checked_at": 1798453247.586845,
+    "v": 3
   },
   "eala": {
     "genres": [],
-    "checked_at": 1798452949.1860318,
-    "v": 2
+    "checked_at": 1798453249.253591,
+    "v": 3
   },
   "papke": {
     "genres": [],
-    "checked_at": 1798452949.3694823,
-    "v": 2
+    "checked_at": 1798453250.933156,
+    "v": 3
   },
   "papke · zusatzshow": {
     "genres": [],
@@ -136,38 +150,42 @@
   },
   "loneley spring": {
     "genres": [],
-    "checked_at": 1798452949.7100964,
-    "v": 2
+    "checked_at": 1798453252.5848613,
+    "v": 3
   },
   "walking on rivers": {
     "genres": [],
-    "checked_at": 1798452949.8698895,
-    "v": 2
+    "checked_at": 1798453254.2288873,
+    "v": 3
   },
   "tape deck music fest": {
     "genres": [],
-    "checked_at": 1798452949.99298,
-    "v": 2
+    "checked_at": 1798453255.9331834,
+    "v": 3
   },
   "jule": {
-    "genres": [],
-    "checked_at": 1798452950.1527739,
-    "v": 2
+    "genres": [
+      "musical",
+      "composer",
+      "songwriter"
+    ],
+    "checked_at": 1798453257.5882206,
+    "v": 3
   },
   "nightmarer & heræsis": {
     "genres": [],
-    "checked_at": 1798452950.309184,
-    "v": 2
+    "checked_at": 1798453259.136746,
+    "v": 3
   },
   "fright years": {
     "genres": [],
-    "checked_at": 1798452950.5351958,
-    "v": 2
+    "checked_at": 1798453260.842439,
+    "v": 3
   },
   "risky melodie": {
     "genres": [],
-    "checked_at": 1798452950.6817515,
-    "v": 2
+    "checked_at": 1798453262.4998791,
+    "v": 3
   },
   "michèl von wussow ·": {
     "genres": [],
@@ -176,18 +194,18 @@
   },
   "last hounds": {
     "genres": [],
-    "checked_at": 1798452950.9239352,
-    "v": 2
+    "checked_at": 1798453265.8266742,
+    "v": 3
   },
   "hanna rautzenberg": {
     "genres": [],
-    "checked_at": 1798452951.112981,
-    "v": 2
+    "checked_at": 1798453267.5139964,
+    "v": 3
   },
   "mathi": {
     "genres": [],
-    "checked_at": 1798452951.2344935,
-    "v": 2
+    "checked_at": 1798453269.1944957,
+    "v": 3
   },
   "vulvarine ·": {
     "genres": [],
@@ -196,27 +214,46 @@
   },
   "gozu": {
     "genres": [],
-    "checked_at": 1798452951.592685,
-    "v": 2
+    "checked_at": 1798453272.9106889,
+    "v": 3
   },
   "die kleptos": {
     "genres": [],
-    "checked_at": 1798452951.7948008,
-    "v": 2
+    "checked_at": 1798453274.5862625,
+    "v": 3
   },
   "fruchtiger beigeschmack": {
     "genres": [],
-    "checked_at": 1798452951.9688878,
-    "v": 2
+    "checked_at": 1798453276.2507284,
+    "v": 3
   },
   "skuppin": {
     "genres": [],
-    "checked_at": 1798452952.1519446,
-    "v": 2
+    "checked_at": 1798453277.9375806,
+    "v": 3
   },
   "roller derby": {
     "genres": [],
-    "checked_at": 1798452952.2950275,
-    "v": 2
+    "checked_at": 1798453279.6348784,
+    "v": 3
+  },
+  "respace": {
+    "genres": [],
+    "checked_at": 1798453220.8552423,
+    "v": 3
+  },
+  "michèl von wussow": {
+    "genres": [],
+    "checked_at": 1798453264.1389284,
+    "v": 3
+  },
+  "vulvarine": {
+    "genres": [
+      "rock music",
+      "rock and roll",
+      "heavy metal music"
+    ],
+    "checked_at": 1798453270.8712163,
+    "v": 3
   }
 }
