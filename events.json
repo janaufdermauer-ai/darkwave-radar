@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026, 10:20 Uhr",
+  "updated_at": "28.12.2026, 10:26 Uhr",
   "events": [
     {
       "date": "2027-02-13",
@@ -12,6 +12,18 @@
       "url": "https://www.garagenclub.de/events/meltt",
       "type": "concert",
       "scene": "psych"
+    },
+    {
+      "date": "2027-03-11",
+      "time": "19:00",
+      "title": "SEX MASK",
+      "venue": "Garagen Club",
+      "city": "Köln",
+      "tags": "post-punk",
+      "source": "garagenclub.de",
+      "url": "https://www.garagenclub.de/events/sex-mask",
+      "type": "concert",
+      "scene": "darkwave"
     }
   ]
 }
