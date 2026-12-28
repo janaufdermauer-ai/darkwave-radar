@@ -120,5 +120,23 @@ def scrape():
                     log(f"  [Gebäude 9] {item['date']} | {item['title']} -> TREFFER ({preview})")
                     results.append(item)
 
+    deduped = {}
+    for item in results:
+        norm_title = re.sub(
+            r"\s*(?:[-–—|/:·‧•+]|//|\(|\b(?:these\s+killing\s+times|live|tour|202\d|einlass|beginn|ausverkauft|sold\s+out|verlegt)\b).*$",
+            "",
+            item["title"],
+            flags=re.I,
+        ).strip().lower()
+        key = (item["date"], norm_title)
+
+        if key not in deduped:
+            deduped[key] = item
+        else:
+            old_item = deduped[key]
+            if "einlass" in old_item["title"].lower() or len(item["title"]) < len(old_item["title"]):
+                deduped[key] = item
+
+    results = list(deduped.values())
     results.sort(key=lambda x: (x["date"], x["time"]))
     return results
