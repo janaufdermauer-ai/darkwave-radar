@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026, 13:01 Uhr",
+  "updated_at": "28.12.2026, 13:09 Uhr",
   "events": [
     {
       "date": "2027-01-07",
@@ -271,11 +271,11 @@
       "title": "PRIMITIVE RING",
       "venue": "Bumann & Sohn",
       "city": "Köln",
-      "tags": "primitive ring",
+      "tags": "fuzz, primitive ring",
       "source": "bumannundsohn.de",
       "url": "https://www.bumannundsohn.de/live/2027/primitive-ring",
       "type": "concert",
-      "scene": "darkwave"
+      "scene": "psych"
     },
     {
       "date": "2027-02-11",
