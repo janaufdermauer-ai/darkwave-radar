@@ -10,6 +10,10 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 }
 
+MUSICBRAINZ_HEADERS = {
+    "User-Agent": "DarkwaveRadar/1.0 (https://github.com/janaufdermauer-ai/darkwave-radar)"
+}
+
 # ==============================================================================
 # PROFIL 1: DARKWAVE / POST-PUNK / EBM / SYNTH / WAVE
 # ==============================================================================
@@ -207,14 +211,14 @@ TODAY = NOW.strftime("%Y-%m-%d")
 MAX_FUTURE_DATE = (NOW + timedelta(days=365)).strftime("%Y-%m-%d")
 
 ARTIST_CACHE_FILE = "cache/artist_cache.json"
-CACHE_VERSION = 2                    # Bei Logik-Änderungen hochzählen -> leere Einträge werden automatisch neu geprüft
-EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag statt 7 Tage für leere Lookups
-EMPTY_CACHE_RETRY_CAP = 50           # Max. erneute Lookups für leere Einträge pro Run
+CACHE_VERSION = 3                    # Erhöht -> alte Bandcamp-Leereinträge werden automatisch über MusicBrainz neu geprüft
+EMPTY_CACHE_TTL_SECONDS = 24 * 3600  # 1 Tag TTL für leere Lookups
+EMPTY_CACHE_RETRY_CAP = 50           # Max. erneute Lookups pro Run
 _EMPTY_RETRY_COUNT = 0
 _ARTIST_CACHE = None
 
 _TITLE_NOISE_RE = re.compile(
-    r"\s*(?:[-–—|/:]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
+    r"\s*(?:[-–—|/:·]|//|\(|\b(?:live|tour|202\d|köln|cologne|bonn|support|guests?|sold out|ausverkauft|verlegt)\b).*$",
     re.I,
 )
 
@@ -416,7 +420,7 @@ def classify_event_type(title, text="", tags=None, source=""):
 
 
 # ==============================================================================
-# AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> BANDCAMP -> WIKIDATA)
+# AUTOMATISCHE GENRE-ANREICHERUNG (CACHE -> MUSICBRAINZ -> WIKIDATA)
 # ==============================================================================
 
 def _load_artist_cache():
@@ -457,7 +461,7 @@ def _extract_cache_entry(entry):
 
 def extract_clean_artist_name(title):
     t = re.sub(r"^(?:club\s+volta|carlswerk\s+victoria)\s*//\s*", "", str(title or "").strip(), flags=re.I)
-    t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:•")
+    t = _TITLE_NOISE_RE.sub("", t).strip(" -–—|/:·•")
     return t
 
 
@@ -469,74 +473,52 @@ def extract_candidate_artists(title):
     candidates = [raw]
     parts_mit = re.split(r"\b(?:mit|with|w/|feat\.?|ft\.?)\b", raw, flags=re.I)
     if len(parts_mit) > 1:
-        after_mit = parts_mit[1].strip(" -–—|/:•")
-        first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:•")
+        after_mit = parts_mit[1].strip(" -–—|/:·•")
+        first_act = re.split(r"\s*(?:&|,|\s\+\s)\s*", after_mit)[0].strip(" -–—|/:·•")
         if len(first_act) >= 2 and first_act not in candidates:
             candidates.append(first_act)
 
     return candidates[:2]
 
 
-def _extract_bandcamp_result_genres(res):
+def _lookup_musicbrainz_genres(artist):
+    """Fragt die offizielle MusicBrainz-API nach Artist-Tags/Genres (kein API-Key nötig)."""
     genres = []
-    genre_el = res.select_one(".genre")
-    if genre_el:
-        g_txt = re.sub(r"^genre:\s*", "", genre_el.get_text(" ", strip=True), flags=re.I).strip().lower()
-        if g_txt:
-            genres.append(g_txt)
-
-    tags_el = res.select_one(".tags")
-    if tags_el:
-        t_txt = re.sub(r"^tags:\s*", "", tags_el.get_text(" ", strip=True), flags=re.I)
-        for part in t_txt.split(","):
-            tag = part.strip().lower()
-            if tag:
-                genres.append(tag)
-    return genres
-
-
-def _lookup_bandcamp_genres(artist):
-    genres = []
-    fallback_genres = []
     try:
         r = requests.get(
-            "https://bandcamp.com/search",
-            params={"q": artist},
-            headers=HEADERS,
+            "https://musicbrainz.org/ws/2/artist/",
+            params={
+                "query": f'artist:"{artist}"',
+                "fmt": "json",
+                "limit": 3,
+            },
+            headers=MUSICBRAINZ_HEADERS,
             timeout=10,
         )
+        time.sleep(1.05)  # MusicBrainz Rate-Limit: max 1 Request/Sekunde
         if not r.ok:
-            log(f"  [Bandcamp HTTP {r.status_code}] {artist}")
+            log(f"  [MusicBrainz HTTP {r.status_code}] {artist}")
             return []
 
-        soup = BeautifulSoup(r.text, "html.parser")
-        results = soup.select("li.searchresult")
-        if not results:
-            title_txt = soup.title.string.strip() if soup.title and soup.title.string else "None"
-            log(f"  [Bandcamp leer] {artist} | len={len(r.text)} | title={title_txt}")
-            return []
-
+        artists = r.json().get("artists", [])
         target_low = artist.strip().lower()
 
-        for res in results:
-            heading_el = res.select_one(".heading a") or res.select_one(".heading")
-            if not heading_el:
-                continue
-            found_name = " ".join(heading_el.get_text(" ", strip=True).split()).lower()
-            res_genres = _extract_bandcamp_result_genres(res)
-            if not res_genres:
+        for item in artists:
+            name_low = item.get("name", "").strip().lower()
+            score = int(item.get("score") or 0)
+            if name_low != target_low and score < 90:
                 continue
 
-            if found_name == target_low:
-                genres = res_genres
+            for tag in item.get("tags", []):
+                tname = tag.get("name", "").strip().lower()
+                if tname:
+                    genres.append(tname)
+
+            if genres:
                 break
-            if not fallback_genres and target_low in found_name:
-                fallback_genres = res_genres
-
-        time.sleep(0.25)
     except Exception as e:
-        log(f"  [Bandcamp Fehler] {artist}: {e}")
-    return genres or fallback_genres
+        log(f"  [MusicBrainz Fehler] {artist}: {e}")
+    return list(dict.fromkeys(genres))
 
 
 def _lookup_wikidata_genres(artist):
@@ -550,7 +532,7 @@ def _lookup_wikidata_genres(artist):
                 "format": "json",
                 "limit": 3,
             },
-            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            headers=MUSICBRAINZ_HEADERS,
             timeout=6,
         )
         if not r.ok:
@@ -569,7 +551,7 @@ def _lookup_wikidata_genres(artist):
         ent_r = requests.get(
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(qids[:2]), "props": "claims", "format": "json"},
-            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            headers=MUSICBRAINZ_HEADERS,
             timeout=6,
         )
         if not ent_r.ok:
@@ -589,7 +571,7 @@ def _lookup_wikidata_genres(artist):
         lbl_r = requests.get(
             "https://www.wikidata.org/w/api.php",
             params={"action": "wbgetentities", "ids": "|".join(dict.fromkeys(genre_ids)), "props": "labels", "languages": "en", "format": "json"},
-            headers={"User-Agent": "DarkwaveRadar/1.0 (https://github.com/darkwave-radar)"},
+            headers=MUSICBRAINZ_HEADERS,
             timeout=6,
         )
         if not lbl_r.ok:
@@ -631,7 +613,7 @@ def lookup_artist_genres(title):
             genres = cached_genres
         elif is_stale_empty and _EMPTY_RETRY_COUNT < EMPTY_CACHE_RETRY_CAP:
             _EMPTY_RETRY_COUNT += 1
-            genres = _lookup_bandcamp_genres(artist)
+            genres = _lookup_musicbrainz_genres(artist)
             if not genres:
                 genres = _lookup_wikidata_genres(artist)
             genres = list(dict.fromkeys(genres))
