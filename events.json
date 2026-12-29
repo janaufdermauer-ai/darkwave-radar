@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026, 13:09 Uhr",
+  "updated_at": "29.12.2026, 06:59 Uhr",
   "events": [
     {
       "date": "2027-01-07",
@@ -11,6 +11,18 @@
       "source": "Kult41",
       "url": "https://kult41.de/events/gothic-tumult-21",
       "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "22:00",
+      "title": "DeMode * Cure * Sisters * The Smiths : PARTY",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "type": "party",
+      "tags": "dark wave, new wave, wave",
+      "source": "Qrush",
+      "url": "https://qrushapp.de/eventfinder/bonn/events/demode-cure-sisters-the-smiths-party-090127",
       "scene": "darkwave"
     },
     {
@@ -227,6 +239,18 @@
       "tags": "dark wave, minimal wave, wave, ebm",
       "source": "sonic-ballroom.de",
       "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "21:00",
+      "title": "ULTRA Depeche Mode SPECIAL",
+      "venue": "Namenlos",
+      "city": "Bonn",
+      "type": "party",
+      "tags": "dark wave, new wave, wave, ebm",
+      "source": "Qrush",
+      "url": "https://qrushapp.de/eventfinder/bonn/events/ultra-depeche-mode-special-300127",
       "scene": "darkwave"
     },
     {
