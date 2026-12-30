@@ -1,6 +1,18 @@
 {
-  "updated_at": "29.12.2026, 06:59 Uhr",
+  "updated_at": "30.12.2026, 06:42 Uhr",
   "events": [
+    {
+      "date": "2027-01-02",
+      "time": "23:00",
+      "title": "NOIR by Kiya Noir & Luke WTF",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "party",
+      "tags": "post-punk, dark wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about#:~:text=NOIR%20by%20Kiya%20Noir%20%26%20Luke%20WTF",
+      "scene": "darkwave"
+    },
     {
       "date": "2027-01-07",
       "time": "19:00",
@@ -35,6 +47,18 @@
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/k-a-l-e-i-d-o-s-c-o-p-e-n-4-winter-special",
       "type": "party",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "23:00",
+      "title": "DARK UNICORN",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "party",
+      "tags": "post punk, new wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about#:~:text=DARK%20UNICORN",
       "scene": "darkwave"
     },
     {
@@ -238,7 +262,7 @@
       "type": "festival",
       "tags": "dark wave, minimal wave, wave, ebm",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Badtime",
       "scene": "darkwave"
     },
     {
@@ -324,6 +348,18 @@
       "url": "https://www.garagenclub.de/events/meltt",
       "type": "concert",
       "scene": "psych"
+    },
+    {
+      "date": "2027-02-13",
+      "time": "23:00",
+      "title": "DARK UNICORN",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "party",
+      "tags": "post punk, new wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about#:~:text=DARK%20UNICORN",
+      "scene": "darkwave"
     },
     {
       "date": "2027-02-14",
@@ -754,6 +790,18 @@
       "source": "blue-shell.de",
       "url": "https://www.blue-shell.de/events/orange-sector-armageddon-dildos-kanka-bodewell-ton-fehler",
       "type": "concert",
+      "scene": "darkwave"
+    },
+    {
+      "date": "2027-04-17",
+      "time": "23:00",
+      "title": "NOIR by Kiya Noir & Luke WTF",
+      "venue": "MTC",
+      "city": "Köln",
+      "type": "party",
+      "tags": "post-punk, dark wave, wave, ebm, dark electro, party",
+      "source": "mtc-cologne.de",
+      "url": "https://www.mtc-cologne.de/about#:~:text=NOIR%20by%20Kiya%20Noir%20%26%20Luke%20WTF",
       "scene": "darkwave"
     },
     {
