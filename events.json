@@ -1,5 +1,5 @@
 {
-  "updated_at": "31.12.2026, 06:43 Uhr",
+  "updated_at": "01.01.2027, 06:46 Uhr",
   "events": [
     {
       "date": "2027-01-02",
@@ -286,7 +286,7 @@
       "type": "concert",
       "tags": "post-punk, new wave, wave, goth",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=4&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Federale",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=3&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Federale",
       "scene": "darkwave"
     },
     {
@@ -466,7 +466,7 @@
       "type": "concert",
       "tags": "post-punk, ndw",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=B%C3%A4rchen%20Und%20Die%20Milchbubis",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=5&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=B%C3%A4rchen%20Und%20Die%20Milchbubis",
       "scene": "darkwave"
     },
     {
@@ -538,7 +538,7 @@
       "type": "concert",
       "tags": "post-punk",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=7&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=6&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Dramatist",
       "scene": "darkwave"
     },
     {
@@ -634,7 +634,7 @@
       "type": "concert",
       "tags": "avant-garde, experimental, shoegaze, industrial",
       "source": "sonic-ballroom.de",
-      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=9&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
+      "url": "https://www.sonic-ballroom.de/index.php/konzerte?ccm_paging_p_b209=8&ccm_order_by_b209=ak_termin&ccm_order_by_direction_b209=asc#:~:text=Nadja",
       "scene": "darkwave"
     },
     {
